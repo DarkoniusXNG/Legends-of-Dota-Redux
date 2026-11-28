@@ -128,6 +128,8 @@ function modifier_multicast_oaa:OnCreated()
     lina_grapefruit = 1,                                 -- DOTA_UNIT_TARGET_TREE
     lina_grapefruit_redux = 1,                           -- DOTA_UNIT_TARGET_TREE
     lone_druid_spirit_bear = 1,                          -- multiple bears?
+    meepo_divided_we_stand = 1,                          -- bugs out
+    meepo_fling_release = 1,                             -- bugs out when out of units?
     meepo_megameepo_fling = 1,                           -- bugs out when out of meepos?
     mirana_leap = 1,                                     -- self grief in most cases
     --monkey_king_boundless_strike = 1,                  -- powerful

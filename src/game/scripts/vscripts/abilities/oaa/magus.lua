@@ -97,6 +97,8 @@ function modifier_magus_oaa:OnCreated()
     lina_coconut_redux = 1,                              -- DOTA_UNIT_TARGET_TREE
     lina_grapefruit = 1,                                 -- DOTA_UNIT_TARGET_TREE
     lina_grapefruit_redux = 1,                           -- DOTA_UNIT_TARGET_TREE
+    meepo_divided_we_stand = 1,                          -- self grief
+    meepo_fling_release = 1,                             -- self grief
     meepo_megameepo_fling = 1,                           -- self grief
     meepo_petrify = 1,                                   -- invulnerability
     monkey_king_primal_spring = 1,                       -- breaks ability

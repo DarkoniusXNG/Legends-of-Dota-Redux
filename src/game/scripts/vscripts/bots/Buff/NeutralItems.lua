@@ -122,7 +122,7 @@ local Tier4NeutralItems = {
 
 local Tier5NeutralItems = {
     -- --[[Force Boots]]           "item_force_boots",
-    --[[Stygian Desolator]]     "item_desolator_2",
+    -- --[[Stygian Desolator]]     "item_desolator_2",         -- removed in 7.42
     -- --[[Seer Stone]]            "item_seer_stone",
     -- --[[Mirror Shield]]         "item_mirror_shield",
     -- --[[Apex]]                  "item_apex",

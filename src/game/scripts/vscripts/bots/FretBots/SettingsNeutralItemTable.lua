@@ -145,7 +145,7 @@ local neutral_items =
 	-- {name="item_mirror_shield",			tier=5,		ranged=1,		melee=1,		roles={2,2,4,0,0},		realName="Mirror Shield"},
 	-- {name="item_pirate_hat",			tier=5,		ranged=1,		melee=1,		roles={4,3,1,0,0},		realName="Pirate Hat"},
 	-- {name="item_seer_stone",			tier=5,		ranged=1,		melee=1,		roles={1,1,2,5,5},		realName="Seer Stone"},
-	{name="item_desolator_2",			tier=5,		ranged=1,		melee=1,		roles={5,1,0,0,0},		realName="Stygian Desolator"},
+	-- {name="item_desolator_2",			tier=5,		ranged=1,		melee=1,		roles={5,1,0,0,0},		realName="Stygian Desolator"},
 	-- {name="item_unwavering_condition",	tier=5,		ranged=1,		melee=1,		roles={1,1,1,1,1},		realName="Unwavering Condition"},
 	--{name="item_ballista",				tier=5,		ranged=5,		melee=0,		roles={1,1,1,0,0},		realName="Ballista"},
 	--{name="item_ex_machina",				tier=5,		ranged=1,		melee=1,		roles={1,1,1,1,1},		realName="Ex Machina"},

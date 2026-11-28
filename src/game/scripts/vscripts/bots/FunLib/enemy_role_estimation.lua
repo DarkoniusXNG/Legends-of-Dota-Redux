@@ -140,7 +140,6 @@ local updateEnemyHeroRolesTime = 0
 local updateEnemyRolesTimeGap = 5
 ItemOffensiveness = {
     item_desolator = 60,
-    item_desolator_2 = 80,
     item_daedalus = 88,
     item_greater_crit = 88,
     item_bfury = 55,

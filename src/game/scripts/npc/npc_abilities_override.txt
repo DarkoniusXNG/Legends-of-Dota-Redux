@@ -2032,19 +2032,26 @@
 
 		"MaxLevel"						"4"
 
-		"AbilityDamage"					"250 280 310 340"
+		"AbilityDamage"					"100 150 200 250" // slams 3 times so poor scaling
 
 		"AbilityValues"
 		{
 			"radius"
 			{
-				"value"			"350"
+				"value"			"550"
 				"affected_by_aoe_increase"		"1"
 			}
-			"movespeed_slow"		"-60"
-			"attack_slow_tooltip"	"-60"
-			"non_hero_duration"		"4.0 5.0 6.0 7.0"
-			"hero_duration"			"2.0 2.5 3.0 3.5"
+			"base_radius"
+			{
+				"value"			"550"
+				"affected_by_aoe_increase"		"1"
+			}
+			"radius_increment_per_pulse"	"-100"
+			"pulse_count"			"3"
+			"pulse_interval"		"0.3"
+			"movespeed_slow"		"-50"
+			"attack_slow_tooltip"	"-50"
+			"duration"				"2.0 2.5 3.0 3.5"
 		}
 	}
 
@@ -5150,12 +5157,6 @@
 	// Tier 5
 
 	"item_force_boots"
-	{
-		"ItemCost"                      "5000"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
-	"item_desolator_2"
 	{
 		"ItemCost"                      "5000"
 		"ItemPurchasable"               "1"

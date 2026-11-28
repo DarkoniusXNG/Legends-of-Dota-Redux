@@ -9,7 +9,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 25.95, ['item_mana_draught'] = 20.91, ['item_misericorde'] = 20.31, ['item_searing_signet'] = 14.08, ['item_essence_ring'] = 12.86, ['item_pogo_stick'] = 5.88},
            [3] = {['item_gunpowder_gauntlets'] = 39.25, ['item_gale_guard'] = 33.41, ['item_jidi_pollen_bag'] = 12.98, ['item_psychic_headband'] = 8.59, ['item_whisper_of_the_dread'] = 5.76},
            [4] = {['item_giant_maul'] = 36.31, ['item_pyrrhic_cloak'] = 28.73, ['item_magnifying_monocle'] = 14.07, ['item_outworld_staff'] = 7.79, ['item_crippling_crossbow'] = 6.74, ['item_dezun_bloodrite'] = 6.34},
-           [5] = {['item_helm_of_the_undying'] = 26.41, ['item_desolator_2'] = 22.35, ['item_fallen_sky'] = 13.21, ['item_minotaur_horn'] = 11.43, ['item_unrelenting_eye'] = 10.45, ['item_demonicon'] = 9.02, ['item_spider_legs'] = 5.61, ['item_divine_regalia'] = 1.52},
+           [5] = {['item_helm_of_the_undying'] = 26.41, ['item_mind_breaker'] = 22.35, ['item_fallen_sky'] = 13.21, ['item_minotaur_horn'] = 11.43, ['item_unrelenting_eye'] = 10.45, ['item_demonicon'] = 9.02, ['item_spider_legs'] = 5.61, ['item_divine_regalia'] = 1.52},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 23.31, ['item_enhancement_alert'] = 23.16, ['item_enhancement_tough'] = 19.86, ['item_enhancement_mystical'] = 18.56, ['item_enhancement_quickened'] = 15.11},
@@ -25,7 +25,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 39.84, ['item_poor_mans_shield'] = 26.43, ['item_essence_ring'] = 12.37, ['item_misericorde'] = 9.53, ['item_mana_draught'] = 8.65, ['item_pogo_stick'] = 3.19},
            [3] = {['item_gale_guard'] = 33.78, ['item_gunpowder_gauntlets'] = 31.9, ['item_whisper_of_the_dread'] = 15.95, ['item_jidi_pollen_bag'] = 12.95, ['item_psychic_headband'] = 5.41},
            [4] = {['item_dezun_bloodrite'] = 31.65, ['item_giant_maul'] = 24.41, ['item_pyrrhic_cloak'] = 21, ['item_magnifying_monocle'] = 11.87, ['item_outworld_staff'] = 7.79, ['item_crippling_crossbow'] = 3.29},
-           [5] = {['item_helm_of_the_undying'] = 25.2, ['item_fallen_sky'] = 17.07, ['item_demonicon'] = 14.95, ['item_minotaur_horn'] = 13.43, ['item_unrelenting_eye'] = 11.29, ['item_desolator_2'] = 11.12, ['item_spider_legs'] = 6.25, ['item_divine_regalia'] = 0.69},
+           [5] = {['item_helm_of_the_undying'] = 25.2, ['item_fallen_sky'] = 17.07, ['item_demonicon'] = 14.95, ['item_minotaur_horn'] = 13.43, ['item_unrelenting_eye'] = 11.29, ['item_mind_breaker'] = 11.12, ['item_spider_legs'] = 6.25, ['item_divine_regalia'] = 0.69},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 32.93, ['item_enhancement_mystical'] = 22.72, ['item_enhancement_tough'] = 19.32, ['item_enhancement_alert'] = 12.54, ['item_enhancement_quickened'] = 12.49},
@@ -41,7 +41,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 32.09, ['item_poor_mans_shield'] = 26.67, ['item_mana_draught'] = 14.29, ['item_searing_signet'] = 12.31, ['item_essence_ring'] = 9.45, ['item_pogo_stick'] = 5.19},
            [3] = {['item_gunpowder_gauntlets'] = 58.54, ['item_gale_guard'] = 21.97, ['item_jidi_pollen_bag'] = 9.77, ['item_whisper_of_the_dread'] = 5.6, ['item_psychic_headband'] = 4.13},
            [4] = {['item_giant_maul'] = 42.54, ['item_pyrrhic_cloak'] = 20.12, ['item_dezun_bloodrite'] = 11.31, ['item_outworld_staff'] = 9.85, ['item_magnifying_monocle'] = 9.51, ['item_crippling_crossbow'] = 6.65},
-           [5] = {['item_desolator_2'] = 27.57, ['item_helm_of_the_undying'] = 26.24, ['item_fallen_sky'] = 10.86, ['item_minotaur_horn'] = 10.81, ['item_unrelenting_eye'] = 9.49, ['item_demonicon'] = 7.62, ['item_spider_legs'] = 5.7, ['item_divine_regalia'] = 1.71},
+           [5] = {['item_mind_breaker'] = 27.57, ['item_helm_of_the_undying'] = 26.24, ['item_fallen_sky'] = 10.86, ['item_minotaur_horn'] = 10.81, ['item_unrelenting_eye'] = 9.49, ['item_demonicon'] = 7.62, ['item_spider_legs'] = 5.7, ['item_divine_regalia'] = 1.71},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 33.92, ['item_enhancement_tough'] = 24.71, ['item_enhancement_brawny'] = 19.18, ['item_enhancement_quickened'] = 11.23, ['item_enhancement_mystical'] = 10.96},
@@ -57,7 +57,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 55, ['item_mana_draught'] = 18.41, ['item_essence_ring'] = 8.96, ['item_pogo_stick'] = 7.23, ['item_misericorde'] = 6.64, ['item_poor_mans_shield'] = 3.76},
            [3] = {['item_whisper_of_the_dread'] = 36.6, ['item_psychic_headband'] = 21.17, ['item_gale_guard'] = 19.29, ['item_gunpowder_gauntlets'] = 18.45, ['item_jidi_pollen_bag'] = 4.5},
            [4] = {['item_magnifying_monocle'] = 36.26, ['item_dezun_bloodrite'] = 26.13, ['item_giant_maul'] = 15.57, ['item_outworld_staff'] = 13.59, ['item_crippling_crossbow'] = 5.91, ['item_pyrrhic_cloak'] = 2.54},
-           [5] = {['item_helm_of_the_undying'] = 27.34, ['item_desolator_2'] = 19.09, ['item_demonicon'] = 18.24, ['item_fallen_sky'] = 9.62, ['item_spider_legs'] = 8.44, ['item_minotaur_horn'] = 7.34, ['item_unrelenting_eye'] = 6.37, ['item_divine_regalia'] = 3.56},
+           [5] = {['item_helm_of_the_undying'] = 27.34, ['item_mind_breaker'] = 19.09, ['item_demonicon'] = 18.24, ['item_fallen_sky'] = 9.62, ['item_spider_legs'] = 8.44, ['item_minotaur_horn'] = 7.34, ['item_unrelenting_eye'] = 6.37, ['item_divine_regalia'] = 3.56},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 38.25, ['item_enhancement_quickened'] = 24.7, ['item_enhancement_alert'] = 20.61, ['item_enhancement_brawny'] = 12.14, ['item_enhancement_tough'] = 4.29},
@@ -73,7 +73,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 52.34, ['item_poor_mans_shield'] = 32.15, ['item_essence_ring'] = 8.51, ['item_searing_signet'] = 3.43, ['item_mana_draught'] = 1.82, ['item_pogo_stick'] = 1.74},
            [3] = {['item_gunpowder_gauntlets'] = 71.68, ['item_gale_guard'] = 19.87, ['item_jidi_pollen_bag'] = 4.43, ['item_whisper_of_the_dread'] = 2.4, ['item_psychic_headband'] = 1.62},
            [4] = {['item_giant_maul'] = 56.74, ['item_crippling_crossbow'] = 11.07, ['item_outworld_staff'] = 10.02, ['item_magnifying_monocle'] = 9.93, ['item_pyrrhic_cloak'] = 8.98, ['item_dezun_bloodrite'] = 3.25},
-           [5] = {['item_desolator_2'] = 33.73, ['item_helm_of_the_undying'] = 28.34, ['item_minotaur_horn'] = 12.41, ['item_unrelenting_eye'] = 9.07, ['item_fallen_sky'] = 6.51, ['item_spider_legs'] = 3.5, ['item_divine_regalia'] = 3.31, ['item_demonicon'] = 3.12},
+           [5] = {['item_mind_breaker'] = 33.73, ['item_helm_of_the_undying'] = 28.34, ['item_minotaur_horn'] = 12.41, ['item_unrelenting_eye'] = 9.07, ['item_fallen_sky'] = 6.51, ['item_spider_legs'] = 3.5, ['item_divine_regalia'] = 3.31, ['item_demonicon'] = 3.12},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 47.85, ['item_enhancement_tough'] = 25.17, ['item_enhancement_brawny'] = 16.68, ['item_enhancement_quickened'] = 5.77, ['item_enhancement_mystical'] = 4.54},
@@ -89,7 +89,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 40.28, ['item_searing_signet'] = 33.69, ['item_poor_mans_shield'] = 8.25, ['item_mana_draught'] = 7.88, ['item_pogo_stick'] = 5.2, ['item_essence_ring'] = 4.71},
            [3] = {['item_gunpowder_gauntlets'] = 56.25, ['item_whisper_of_the_dread'] = 18.3, ['item_gale_guard'] = 13.36, ['item_psychic_headband'] = 8.97, ['item_jidi_pollen_bag'] = 3.12},
            [4] = {['item_giant_maul'] = 43.77, ['item_magnifying_monocle'] = 23.68, ['item_crippling_crossbow'] = 12.28, ['item_outworld_staff'] = 7.97, ['item_dezun_bloodrite'] = 6.3, ['item_pyrrhic_cloak'] = 6.01},
-           [5] = {['item_desolator_2'] = 33.92, ['item_helm_of_the_undying'] = 24.66, ['item_demonicon'] = 10.97, ['item_fallen_sky'] = 9.87, ['item_minotaur_horn'] = 6.91, ['item_unrelenting_eye'] = 5.77, ['item_divine_regalia'] = 4.54, ['item_spider_legs'] = 3.37},
+           [5] = {['item_mind_breaker'] = 33.92, ['item_helm_of_the_undying'] = 24.66, ['item_demonicon'] = 10.97, ['item_fallen_sky'] = 9.87, ['item_minotaur_horn'] = 6.91, ['item_unrelenting_eye'] = 5.77, ['item_divine_regalia'] = 4.54, ['item_spider_legs'] = 3.37},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 48.54, ['item_enhancement_tough'] = 20.03, ['item_enhancement_quickened'] = 12.54, ['item_enhancement_brawny'] = 9.8, ['item_enhancement_mystical'] = 9.08},
@@ -105,7 +105,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 48.77, ['item_essence_ring'] = 17.11, ['item_mana_draught'] = 10.4, ['item_searing_signet'] = 9.52, ['item_misericorde'] = 8.07, ['item_pogo_stick'] = 6.12},
            [3] = {['item_gale_guard'] = 43.09, ['item_gunpowder_gauntlets'] = 25.85, ['item_jidi_pollen_bag'] = 16.54, ['item_whisper_of_the_dread'] = 11.46, ['item_psychic_headband'] = 3.05},
            [4] = {['item_pyrrhic_cloak'] = 35.68, ['item_dezun_bloodrite'] = 24.69, ['item_giant_maul'] = 20.7, ['item_outworld_staff'] = 8.79, ['item_magnifying_monocle'] = 7.74, ['item_crippling_crossbow'] = 2.41},
-           [5] = {['item_helm_of_the_undying'] = 32.09, ['item_minotaur_horn'] = 16.63, ['item_fallen_sky'] = 14.82, ['item_unrelenting_eye'] = 14.51, ['item_desolator_2'] = 8.26, ['item_demonicon'] = 6.64, ['item_spider_legs'] = 6.29, ['item_divine_regalia'] = 0.75},
+           [5] = {['item_helm_of_the_undying'] = 32.09, ['item_minotaur_horn'] = 16.63, ['item_fallen_sky'] = 14.82, ['item_unrelenting_eye'] = 14.51, ['item_mind_breaker'] = 8.26, ['item_demonicon'] = 6.64, ['item_spider_legs'] = 6.29, ['item_divine_regalia'] = 0.75},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 42.33, ['item_enhancement_tough'] = 26.32, ['item_enhancement_mystical'] = 17.68, ['item_enhancement_quickened'] = 10.46, ['item_enhancement_alert'] = 3.21},
@@ -121,7 +121,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 37.78, ['item_mana_draught'] = 19.16, ['item_pogo_stick'] = 18.53, ['item_essence_ring'] = 13.5, ['item_poor_mans_shield'] = 6.6, ['item_misericorde'] = 4.43},
            [3] = {['item_whisper_of_the_dread'] = 33.47, ['item_psychic_headband'] = 26.92, ['item_gale_guard'] = 25.01, ['item_gunpowder_gauntlets'] = 8.54, ['item_jidi_pollen_bag'] = 6.06},
            [4] = {['item_magnifying_monocle'] = 45.92, ['item_outworld_staff'] = 20.06, ['item_dezun_bloodrite'] = 16.2, ['item_giant_maul'] = 7.93, ['item_pyrrhic_cloak'] = 5.43, ['item_crippling_crossbow'] = 4.45},
-           [5] = {['item_helm_of_the_undying'] = 27.12, ['item_demonicon'] = 22.62, ['item_fallen_sky'] = 15.81, ['item_spider_legs'] = 9.92, ['item_minotaur_horn'] = 9.61, ['item_desolator_2'] = 6.79, ['item_unrelenting_eye'] = 6.47, ['item_divine_regalia'] = 1.65},
+           [5] = {['item_helm_of_the_undying'] = 27.12, ['item_demonicon'] = 22.62, ['item_fallen_sky'] = 15.81, ['item_spider_legs'] = 9.92, ['item_minotaur_horn'] = 9.61, ['item_mind_breaker'] = 6.79, ['item_unrelenting_eye'] = 6.47, ['item_divine_regalia'] = 1.65},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 40.85, ['item_enhancement_quickened'] = 31.61, ['item_enhancement_brawny'] = 14.37, ['item_enhancement_alert'] = 8.26, ['item_enhancement_tough'] = 4.92},
@@ -137,7 +137,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 43.75, ['item_pogo_stick'] = 14.34, ['item_misericorde'] = 13.56, ['item_essence_ring'] = 12.64, ['item_poor_mans_shield'] = 9.07, ['item_mana_draught'] = 6.64},
            [3] = {['item_whisper_of_the_dread'] = 26.51, ['item_gunpowder_gauntlets'] = 24.85, ['item_gale_guard'] = 23.7, ['item_psychic_headband'] = 13.84, ['item_jidi_pollen_bag'] = 11.1},
            [4] = {['item_magnifying_monocle'] = 30.58, ['item_giant_maul'] = 22.62, ['item_outworld_staff'] = 16.52, ['item_dezun_bloodrite'] = 14.25, ['item_crippling_crossbow'] = 8.14, ['item_pyrrhic_cloak'] = 7.9},
-           [5] = {['item_helm_of_the_undying'] = 26.45, ['item_fallen_sky'] = 16.87, ['item_desolator_2'] = 14.49, ['item_demonicon'] = 12.32, ['item_minotaur_horn'] = 10.51, ['item_spider_legs'] = 10.15, ['item_unrelenting_eye'] = 7.77, ['item_divine_regalia'] = 1.44},
+           [5] = {['item_helm_of_the_undying'] = 26.45, ['item_fallen_sky'] = 16.87, ['item_mind_breaker'] = 14.49, ['item_demonicon'] = 12.32, ['item_minotaur_horn'] = 10.51, ['item_spider_legs'] = 10.15, ['item_unrelenting_eye'] = 7.77, ['item_divine_regalia'] = 1.44},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 31.37, ['item_enhancement_quickened'] = 29.44, ['item_enhancement_mystical'] = 16.69, ['item_enhancement_brawny'] = 14.82, ['item_enhancement_tough'] = 7.68},
@@ -153,7 +153,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 29.36, ['item_poor_mans_shield'] = 24.26, ['item_misericorde'] = 20.25, ['item_essence_ring'] = 13.21, ['item_mana_draught'] = 7.35, ['item_pogo_stick'] = 5.57},
            [3] = {['item_gunpowder_gauntlets'] = 42.23, ['item_gale_guard'] = 29.54, ['item_whisper_of_the_dread'] = 12.92, ['item_jidi_pollen_bag'] = 11.08, ['item_psychic_headband'] = 4.22},
            [4] = {['item_giant_maul'] = 35.19, ['item_pyrrhic_cloak'] = 25.6, ['item_outworld_staff'] = 11.85, ['item_magnifying_monocle'] = 11.02, ['item_dezun_bloodrite'] = 10.7, ['item_crippling_crossbow'] = 5.63},
-           [5] = {['item_helm_of_the_undying'] = 26.95, ['item_demonicon'] = 17.8, ['item_desolator_2'] = 16.94, ['item_fallen_sky'] = 13.96, ['item_minotaur_horn'] = 10.64, ['item_unrelenting_eye'] = 8.08, ['item_spider_legs'] = 4.72, ['item_divine_regalia'] = 0.91},
+           [5] = {['item_helm_of_the_undying'] = 26.95, ['item_demonicon'] = 17.8, ['item_mind_breaker'] = 16.94, ['item_fallen_sky'] = 13.96, ['item_minotaur_horn'] = 10.64, ['item_unrelenting_eye'] = 8.08, ['item_spider_legs'] = 4.72, ['item_divine_regalia'] = 0.91},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 26.17, ['item_enhancement_alert'] = 24.6, ['item_enhancement_tough'] = 24.38, ['item_enhancement_mystical'] = 13.98, ['item_enhancement_quickened'] = 10.88},
@@ -169,7 +169,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 43.86, ['item_poor_mans_shield'] = 23.01, ['item_searing_signet'] = 14.26, ['item_mana_draught'] = 8.41, ['item_essence_ring'] = 7.56, ['item_pogo_stick'] = 2.89},
            [3] = {['item_gunpowder_gauntlets'] = 53.34, ['item_gale_guard'] = 21.02, ['item_whisper_of_the_dread'] = 10.17, ['item_jidi_pollen_bag'] = 8.61, ['item_psychic_headband'] = 6.86},
            [4] = {['item_giant_maul'] = 45.28, ['item_pyrrhic_cloak'] = 18.56, ['item_magnifying_monocle'] = 10.76, ['item_dezun_bloodrite'] = 10.37, ['item_crippling_crossbow'] = 7.62, ['item_outworld_staff'] = 7.42},
-           [5] = {['item_desolator_2'] = 28.31, ['item_helm_of_the_undying'] = 26.88, ['item_unrelenting_eye'] = 10.83, ['item_minotaur_horn'] = 10.75, ['item_fallen_sky'] = 8.93, ['item_spider_legs'] = 6.92, ['item_demonicon'] = 5.11, ['item_divine_regalia'] = 2.27},
+           [5] = {['item_mind_breaker'] = 28.31, ['item_helm_of_the_undying'] = 26.88, ['item_unrelenting_eye'] = 10.83, ['item_minotaur_horn'] = 10.75, ['item_fallen_sky'] = 8.93, ['item_spider_legs'] = 6.92, ['item_demonicon'] = 5.11, ['item_divine_regalia'] = 2.27},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 35.67, ['item_enhancement_tough'] = 24.14, ['item_enhancement_brawny'] = 17.79, ['item_enhancement_quickened'] = 11.61, ['item_enhancement_mystical'] = 10.79},
@@ -185,7 +185,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 41.77, ['item_misericorde'] = 15.5, ['item_poor_mans_shield'] = 14.8, ['item_essence_ring'] = 12.06, ['item_mana_draught'] = 10.1, ['item_pogo_stick'] = 5.78},
            [3] = {['item_gunpowder_gauntlets'] = 29.97, ['item_gale_guard'] = 25.23, ['item_whisper_of_the_dread'] = 21.31, ['item_psychic_headband'] = 14.75, ['item_jidi_pollen_bag'] = 8.74},
            [4] = {['item_magnifying_monocle'] = 32.74, ['item_giant_maul'] = 28.88, ['item_outworld_staff'] = 13.06, ['item_pyrrhic_cloak'] = 9.19, ['item_dezun_bloodrite'] = 9.16, ['item_crippling_crossbow'] = 6.96},
-           [5] = {['item_helm_of_the_undying'] = 21.98, ['item_desolator_2'] = 20.75, ['item_demonicon'] = 14.77, ['item_fallen_sky'] = 12.9, ['item_minotaur_horn'] = 9.63, ['item_unrelenting_eye'] = 9.43, ['item_spider_legs'] = 8.67, ['item_divine_regalia'] = 1.87},
+           [5] = {['item_helm_of_the_undying'] = 21.98, ['item_mind_breaker'] = 20.75, ['item_demonicon'] = 14.77, ['item_fallen_sky'] = 12.9, ['item_minotaur_horn'] = 9.63, ['item_unrelenting_eye'] = 9.43, ['item_spider_legs'] = 8.67, ['item_divine_regalia'] = 1.87},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_quickened'] = 26.07, ['item_enhancement_mystical'] = 23.41, ['item_enhancement_alert'] = 18.55, ['item_enhancement_brawny'] = 17.45, ['item_enhancement_tough'] = 14.51},
@@ -201,7 +201,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 32.08, ['item_poor_mans_shield'] = 25.77, ['item_misericorde'] = 14.27, ['item_mana_draught'] = 11.7, ['item_essence_ring'] = 11.58, ['item_pogo_stick'] = 4.59},
            [3] = {['item_gunpowder_gauntlets'] = 39.53, ['item_gale_guard'] = 31.19, ['item_jidi_pollen_bag'] = 16.77, ['item_whisper_of_the_dread'] = 10.01, ['item_psychic_headband'] = 2.5},
            [4] = {['item_giant_maul'] = 36.25, ['item_pyrrhic_cloak'] = 26.71, ['item_outworld_staff'] = 13.12, ['item_dezun_bloodrite'] = 11.84, ['item_crippling_crossbow'] = 6.09, ['item_magnifying_monocle'] = 5.99},
-           [5] = {['item_helm_of_the_undying'] = 22.31, ['item_desolator_2'] = 19.34, ['item_fallen_sky'] = 16.16, ['item_minotaur_horn'] = 13.07, ['item_demonicon'] = 13.04, ['item_unrelenting_eye'] = 10.37, ['item_spider_legs'] = 4.42, ['item_divine_regalia'] = 1.29},
+           [5] = {['item_helm_of_the_undying'] = 22.31, ['item_mind_breaker'] = 19.34, ['item_fallen_sky'] = 16.16, ['item_minotaur_horn'] = 13.07, ['item_demonicon'] = 13.04, ['item_unrelenting_eye'] = 10.37, ['item_spider_legs'] = 4.42, ['item_divine_regalia'] = 1.29},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 29.49, ['item_enhancement_tough'] = 23.04, ['item_enhancement_mystical'] = 17.41, ['item_enhancement_alert'] = 15.31, ['item_enhancement_quickened'] = 14.75},
@@ -217,7 +217,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 43.91, ['item_essence_ring'] = 18.76, ['item_searing_signet'] = 11.59, ['item_misericorde'] = 11.43, ['item_mana_draught'] = 10.99, ['item_pogo_stick'] = 3.32},
            [3] = {['item_gale_guard'] = 41.92, ['item_gunpowder_gauntlets'] = 31.24, ['item_jidi_pollen_bag'] = 14.28, ['item_whisper_of_the_dread'] = 9.09, ['item_psychic_headband'] = 3.47},
            [4] = {['item_pyrrhic_cloak'] = 34.11, ['item_giant_maul'] = 29.43, ['item_dezun_bloodrite'] = 14.73, ['item_outworld_staff'] = 9.46, ['item_magnifying_monocle'] = 8.06, ['item_crippling_crossbow'] = 4.21},
-           [5] = {['item_helm_of_the_undying'] = 26.23, ['item_minotaur_horn'] = 17.14, ['item_unrelenting_eye'] = 16.15, ['item_desolator_2'] = 14.58, ['item_fallen_sky'] = 11.64, ['item_spider_legs'] = 6.66, ['item_demonicon'] = 6.15, ['item_divine_regalia'] = 1.46},
+           [5] = {['item_helm_of_the_undying'] = 26.23, ['item_minotaur_horn'] = 17.14, ['item_unrelenting_eye'] = 16.15, ['item_mind_breaker'] = 14.58, ['item_fallen_sky'] = 11.64, ['item_spider_legs'] = 6.66, ['item_demonicon'] = 6.15, ['item_divine_regalia'] = 1.46},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 41.17, ['item_enhancement_tough'] = 21.67, ['item_enhancement_mystical'] = 19.01, ['item_enhancement_quickened'] = 11.14, ['item_enhancement_alert'] = 7},
@@ -233,7 +233,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 45.6, ['item_mana_draught'] = 17.56, ['item_poor_mans_shield'] = 17.52, ['item_searing_signet'] = 10.11, ['item_essence_ring'] = 6.91, ['item_pogo_stick'] = 2.3},
            [3] = {['item_gunpowder_gauntlets'] = 66.99, ['item_gale_guard'] = 19.97, ['item_jidi_pollen_bag'] = 6.89, ['item_whisper_of_the_dread'] = 3.57, ['item_psychic_headband'] = 2.58},
            [4] = {['item_giant_maul'] = 54.34, ['item_pyrrhic_cloak'] = 14, ['item_crippling_crossbow'] = 10.84, ['item_outworld_staff'] = 9.02, ['item_magnifying_monocle'] = 8.53, ['item_dezun_bloodrite'] = 3.27},
-           [5] = {['item_desolator_2'] = 33.56, ['item_helm_of_the_undying'] = 29.13, ['item_minotaur_horn'] = 9.6, ['item_unrelenting_eye'] = 9.41, ['item_fallen_sky'] = 7.82, ['item_demonicon'] = 6.39, ['item_divine_regalia'] = 2.15, ['item_spider_legs'] = 1.95},
+           [5] = {['item_mind_breaker'] = 33.56, ['item_helm_of_the_undying'] = 29.13, ['item_minotaur_horn'] = 9.6, ['item_unrelenting_eye'] = 9.41, ['item_fallen_sky'] = 7.82, ['item_demonicon'] = 6.39, ['item_divine_regalia'] = 2.15, ['item_spider_legs'] = 1.95},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 42.96, ['item_enhancement_tough'] = 23.48, ['item_enhancement_brawny'] = 13.92, ['item_enhancement_mystical'] = 10.37, ['item_enhancement_quickened'] = 9.28},
@@ -249,7 +249,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 51.59, ['item_essence_ring'] = 20.6, ['item_searing_signet'] = 13.23, ['item_pogo_stick'] = 6.01, ['item_misericorde'] = 4.44, ['item_mana_draught'] = 4.12},
            [3] = {['item_gale_guard'] = 47.96, ['item_gunpowder_gauntlets'] = 24.36, ['item_jidi_pollen_bag'] = 17.19, ['item_whisper_of_the_dread'] = 7.85, ['item_psychic_headband'] = 2.64},
            [4] = {['item_pyrrhic_cloak'] = 42.44, ['item_giant_maul'] = 22.73, ['item_dezun_bloodrite'] = 16.34, ['item_outworld_staff'] = 10.23, ['item_magnifying_monocle'] = 4.87, ['item_crippling_crossbow'] = 3.39},
-           [5] = {['item_helm_of_the_undying'] = 24.92, ['item_minotaur_horn'] = 20.32, ['item_unrelenting_eye'] = 16.88, ['item_fallen_sky'] = 15.85, ['item_demonicon'] = 8.19, ['item_spider_legs'] = 7.43, ['item_desolator_2'] = 5.59, ['item_divine_regalia'] = 0.83},
+           [5] = {['item_helm_of_the_undying'] = 24.92, ['item_minotaur_horn'] = 20.32, ['item_unrelenting_eye'] = 16.88, ['item_fallen_sky'] = 15.85, ['item_demonicon'] = 8.19, ['item_spider_legs'] = 7.43, ['item_mind_breaker'] = 5.59, ['item_divine_regalia'] = 0.83},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 44.41, ['item_enhancement_tough'] = 24.59, ['item_enhancement_mystical'] = 15.35, ['item_enhancement_quickened'] = 13.86, ['item_enhancement_alert'] = 1.8},
@@ -265,7 +265,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 47.19, ['item_poor_mans_shield'] = 26.82, ['item_searing_signet'] = 8.76, ['item_mana_draught'] = 6.77, ['item_essence_ring'] = 6.66, ['item_pogo_stick'] = 3.8},
            [3] = {['item_gunpowder_gauntlets'] = 67.6, ['item_gale_guard'] = 18.41, ['item_jidi_pollen_bag'] = 7.38, ['item_psychic_headband'] = 3.8, ['item_whisper_of_the_dread'] = 2.81},
            [4] = {['item_giant_maul'] = 51.29, ['item_pyrrhic_cloak'] = 16.42, ['item_magnifying_monocle'] = 14.33, ['item_crippling_crossbow'] = 7.61, ['item_outworld_staff'] = 6.12, ['item_dezun_bloodrite'] = 4.23},
-           [5] = {['item_desolator_2'] = 27.71, ['item_helm_of_the_undying'] = 21.05, ['item_fallen_sky'] = 12.66, ['item_minotaur_horn'] = 12.61, ['item_unrelenting_eye'] = 9.89, ['item_demonicon'] = 8.78, ['item_spider_legs'] = 5.42, ['item_divine_regalia'] = 1.88},
+           [5] = {['item_mind_breaker'] = 27.71, ['item_helm_of_the_undying'] = 21.05, ['item_fallen_sky'] = 12.66, ['item_minotaur_horn'] = 12.61, ['item_unrelenting_eye'] = 9.89, ['item_demonicon'] = 8.78, ['item_spider_legs'] = 5.42, ['item_divine_regalia'] = 1.88},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 34.69, ['item_enhancement_tough'] = 27.44, ['item_enhancement_brawny'] = 20.5, ['item_enhancement_mystical'] = 9.2, ['item_enhancement_quickened'] = 8.18},
@@ -281,7 +281,7 @@ local heroList = {
            [2] = {['item_essence_ring'] = 23.25, ['item_poor_mans_shield'] = 21.11, ['item_mana_draught'] = 18.08, ['item_searing_signet'] = 15.41, ['item_pogo_stick'] = 12.54, ['item_misericorde'] = 9.61},
            [3] = {['item_gale_guard'] = 39.45, ['item_psychic_headband'] = 21.59, ['item_gunpowder_gauntlets'] = 18.71, ['item_jidi_pollen_bag'] = 14.91, ['item_whisper_of_the_dread'] = 5.34},
            [4] = {['item_magnifying_monocle'] = 27.29, ['item_outworld_staff'] = 21.96, ['item_giant_maul'] = 16.54, ['item_dezun_bloodrite'] = 13.08, ['item_pyrrhic_cloak'] = 12.05, ['item_crippling_crossbow'] = 9.08},
-           [5] = {['item_demonicon'] = 30.55, ['item_helm_of_the_undying'] = 19.33, ['item_fallen_sky'] = 15.88, ['item_desolator_2'] = 12.46, ['item_spider_legs'] = 8.1, ['item_minotaur_horn'] = 7.78, ['item_unrelenting_eye'] = 5.3, ['item_divine_regalia'] = 0.59},
+           [5] = {['item_demonicon'] = 30.55, ['item_helm_of_the_undying'] = 19.33, ['item_fallen_sky'] = 15.88, ['item_mind_breaker'] = 12.46, ['item_spider_legs'] = 8.1, ['item_minotaur_horn'] = 7.78, ['item_unrelenting_eye'] = 5.3, ['item_divine_regalia'] = 0.59},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_quickened'] = 30.73, ['item_enhancement_brawny'] = 24.4, ['item_enhancement_mystical'] = 22.75, ['item_enhancement_alert'] = 11.96, ['item_enhancement_tough'] = 10.16},
@@ -297,7 +297,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 53.65, ['item_searing_signet'] = 17.41, ['item_mana_draught'] = 15.09, ['item_poor_mans_shield'] = 8.42, ['item_essence_ring'] = 3.48, ['item_pogo_stick'] = 1.95},
            [3] = {['item_gunpowder_gauntlets'] = 73.36, ['item_gale_guard'] = 12.92, ['item_psychic_headband'] = 5.47, ['item_jidi_pollen_bag'] = 4.16, ['item_whisper_of_the_dread'] = 4.09},
            [4] = {['item_giant_maul'] = 49.08, ['item_magnifying_monocle'] = 22.56, ['item_crippling_crossbow'] = 15.06, ['item_outworld_staff'] = 6.26, ['item_pyrrhic_cloak'] = 3.72, ['item_dezun_bloodrite'] = 3.32},
-           [5] = {['item_desolator_2'] = 38.43, ['item_helm_of_the_undying'] = 28.04, ['item_unrelenting_eye'] = 8.16, ['item_minotaur_horn'] = 7.39, ['item_demonicon'] = 5.22, ['item_spider_legs'] = 4.7, ['item_fallen_sky'] = 4.53, ['item_divine_regalia'] = 3.54},
+           [5] = {['item_mind_breaker'] = 38.43, ['item_helm_of_the_undying'] = 28.04, ['item_unrelenting_eye'] = 8.16, ['item_minotaur_horn'] = 7.39, ['item_demonicon'] = 5.22, ['item_spider_legs'] = 4.7, ['item_fallen_sky'] = 4.53, ['item_divine_regalia'] = 3.54},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 47.82, ['item_enhancement_tough'] = 23.45, ['item_enhancement_mystical'] = 10.64, ['item_enhancement_quickened'] = 10.35, ['item_enhancement_brawny'] = 7.74},
@@ -313,7 +313,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 48.89, ['item_mana_draught'] = 19.41, ['item_essence_ring'] = 11.58, ['item_pogo_stick'] = 10.21, ['item_poor_mans_shield'] = 7.3, ['item_misericorde'] = 2.6},
            [3] = {['item_whisper_of_the_dread'] = 35.37, ['item_gale_guard'] = 25.77, ['item_psychic_headband'] = 25.23, ['item_gunpowder_gauntlets'] = 7.5, ['item_jidi_pollen_bag'] = 6.14},
            [4] = {['item_magnifying_monocle'] = 38.17, ['item_dezun_bloodrite'] = 29.21, ['item_outworld_staff'] = 15.79, ['item_giant_maul'] = 7.75, ['item_pyrrhic_cloak'] = 5.55, ['item_crippling_crossbow'] = 3.53},
-           [5] = {['item_helm_of_the_undying'] = 28.61, ['item_demonicon'] = 17.57, ['item_fallen_sky'] = 14.25, ['item_spider_legs'] = 10.04, ['item_desolator_2'] = 9.87, ['item_unrelenting_eye'] = 9.31, ['item_minotaur_horn'] = 8.92, ['item_divine_regalia'] = 1.44},
+           [5] = {['item_helm_of_the_undying'] = 28.61, ['item_demonicon'] = 17.57, ['item_fallen_sky'] = 14.25, ['item_spider_legs'] = 10.04, ['item_mind_breaker'] = 9.87, ['item_unrelenting_eye'] = 9.31, ['item_minotaur_horn'] = 8.92, ['item_divine_regalia'] = 1.44},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 38.74, ['item_enhancement_quickened'] = 31.68, ['item_enhancement_brawny'] = 19.2, ['item_enhancement_alert'] = 5.62, ['item_enhancement_tough'] = 4.77},
@@ -329,7 +329,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 30.05, ['item_searing_signet'] = 25.33, ['item_essence_ring'] = 22.03, ['item_mana_draught'] = 11.36, ['item_pogo_stick'] = 7.22, ['item_misericorde'] = 4.02},
            [3] = {['item_gale_guard'] = 32.23, ['item_gunpowder_gauntlets'] = 30.88, ['item_whisper_of_the_dread'] = 14.95, ['item_jidi_pollen_bag'] = 13.72, ['item_psychic_headband'] = 8.22},
            [4] = {['item_dezun_bloodrite'] = 32.26, ['item_giant_maul'] = 20.8, ['item_pyrrhic_cloak'] = 18.71, ['item_magnifying_monocle'] = 13.46, ['item_outworld_staff'] = 12.22, ['item_crippling_crossbow'] = 2.55},
-           [5] = {['item_helm_of_the_undying'] = 26.55, ['item_fallen_sky'] = 19.46, ['item_demonicon'] = 16.17, ['item_minotaur_horn'] = 12.69, ['item_unrelenting_eye'] = 10.36, ['item_desolator_2'] = 7.11, ['item_spider_legs'] = 6.9, ['item_divine_regalia'] = 0.76},
+           [5] = {['item_helm_of_the_undying'] = 26.55, ['item_fallen_sky'] = 19.46, ['item_demonicon'] = 16.17, ['item_minotaur_horn'] = 12.69, ['item_unrelenting_eye'] = 10.36, ['item_mind_breaker'] = 7.11, ['item_spider_legs'] = 6.9, ['item_divine_regalia'] = 0.76},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 35.6, ['item_enhancement_mystical'] = 26.72, ['item_enhancement_quickened'] = 18.21, ['item_enhancement_tough'] = 14.96, ['item_enhancement_alert'] = 4.51},
@@ -345,7 +345,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 44.54, ['item_essence_ring'] = 14.54, ['item_misericorde'] = 14.12, ['item_mana_draught'] = 11.75, ['item_pogo_stick'] = 9.46, ['item_poor_mans_shield'] = 5.59},
            [3] = {['item_gunpowder_gauntlets'] = 25.82, ['item_whisper_of_the_dread'] = 23.96, ['item_gale_guard'] = 23.62, ['item_psychic_headband'] = 19.84, ['item_jidi_pollen_bag'] = 6.77},
            [4] = {['item_magnifying_monocle'] = 33.12, ['item_giant_maul'] = 24.24, ['item_dezun_bloodrite'] = 15.8, ['item_outworld_staff'] = 14.72, ['item_crippling_crossbow'] = 8.75, ['item_pyrrhic_cloak'] = 3.36},
-           [5] = {['item_desolator_2'] = 25.61, ['item_helm_of_the_undying'] = 25.34, ['item_demonicon'] = 13.11, ['item_fallen_sky'] = 10.77, ['item_minotaur_horn'] = 8.66, ['item_spider_legs'] = 7.21, ['item_unrelenting_eye'] = 6.36, ['item_divine_regalia'] = 2.94},
+           [5] = {['item_mind_breaker'] = 25.61, ['item_helm_of_the_undying'] = 25.34, ['item_demonicon'] = 13.11, ['item_fallen_sky'] = 10.77, ['item_minotaur_horn'] = 8.66, ['item_spider_legs'] = 7.21, ['item_unrelenting_eye'] = 6.36, ['item_divine_regalia'] = 2.94},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 33.47, ['item_enhancement_mystical'] = 22.79, ['item_enhancement_quickened'] = 21.53, ['item_enhancement_brawny'] = 13.77, ['item_enhancement_tough'] = 8.45},
@@ -361,7 +361,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 27.51, ['item_misericorde'] = 23.75, ['item_searing_signet'] = 18.58, ['item_mana_draught'] = 14.45, ['item_essence_ring'] = 12.66, ['item_pogo_stick'] = 3.05},
            [3] = {['item_gunpowder_gauntlets'] = 55.34, ['item_gale_guard'] = 28.57, ['item_jidi_pollen_bag'] = 9.92, ['item_whisper_of_the_dread'] = 4.26, ['item_psychic_headband'] = 1.92},
            [4] = {['item_giant_maul'] = 40.01, ['item_pyrrhic_cloak'] = 24.9, ['item_dezun_bloodrite'] = 18.33, ['item_outworld_staff'] = 7.52, ['item_magnifying_monocle'] = 5.29, ['item_crippling_crossbow'] = 3.95},
-           [5] = {['item_helm_of_the_undying'] = 27.58, ['item_desolator_2'] = 25.73, ['item_fallen_sky'] = 14.77, ['item_minotaur_horn'] = 10.83, ['item_unrelenting_eye'] = 9.76, ['item_demonicon'] = 6.75, ['item_spider_legs'] = 3.62, ['item_divine_regalia'] = 0.96},
+           [5] = {['item_helm_of_the_undying'] = 27.58, ['item_mind_breaker'] = 25.73, ['item_fallen_sky'] = 14.77, ['item_minotaur_horn'] = 10.83, ['item_unrelenting_eye'] = 9.76, ['item_demonicon'] = 6.75, ['item_spider_legs'] = 3.62, ['item_divine_regalia'] = 0.96},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_tough'] = 32.7, ['item_enhancement_brawny'] = 29.95, ['item_enhancement_mystical'] = 16.54, ['item_enhancement_alert'] = 11.91, ['item_enhancement_quickened'] = 8.91},
@@ -377,7 +377,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 37.74, ['item_essence_ring'] = 15.37, ['item_mana_draught'] = 15.3, ['item_pogo_stick'] = 12.53, ['item_misericorde'] = 10.83, ['item_poor_mans_shield'] = 8.23},
            [3] = {['item_psychic_headband'] = 26.36, ['item_gale_guard'] = 26.19, ['item_gunpowder_gauntlets'] = 20.73, ['item_whisper_of_the_dread'] = 17.64, ['item_jidi_pollen_bag'] = 9.08},
            [4] = {['item_magnifying_monocle'] = 40.72, ['item_giant_maul'] = 16.78, ['item_outworld_staff'] = 15.72, ['item_dezun_bloodrite'] = 14.2, ['item_crippling_crossbow'] = 6.44, ['item_pyrrhic_cloak'] = 6.14},
-           [5] = {['item_helm_of_the_undying'] = 27.74, ['item_desolator_2'] = 19.13, ['item_demonicon'] = 18.24, ['item_fallen_sky'] = 12.31, ['item_spider_legs'] = 7.4, ['item_minotaur_horn'] = 7.31, ['item_unrelenting_eye'] = 6.53, ['item_divine_regalia'] = 1.34},
+           [5] = {['item_helm_of_the_undying'] = 27.74, ['item_mind_breaker'] = 19.13, ['item_demonicon'] = 18.24, ['item_fallen_sky'] = 12.31, ['item_spider_legs'] = 7.4, ['item_minotaur_horn'] = 7.31, ['item_unrelenting_eye'] = 6.53, ['item_divine_regalia'] = 1.34},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 29.37, ['item_enhancement_quickened'] = 27.6, ['item_enhancement_alert'] = 21.54, ['item_enhancement_brawny'] = 14.79, ['item_enhancement_tough'] = 6.7},
@@ -393,7 +393,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 49.91, ['item_mana_draught'] = 16.07, ['item_essence_ring'] = 15.06, ['item_pogo_stick'] = 12.77, ['item_poor_mans_shield'] = 5.19, ['item_misericorde'] = 1},
            [3] = {['item_psychic_headband'] = 32.73, ['item_gale_guard'] = 29, ['item_whisper_of_the_dread'] = 27.99, ['item_jidi_pollen_bag'] = 5.8, ['item_gunpowder_gauntlets'] = 4.48},
            [4] = {['item_magnifying_monocle'] = 41.04, ['item_dezun_bloodrite'] = 32.05, ['item_outworld_staff'] = 17.86, ['item_pyrrhic_cloak'] = 3.46, ['item_giant_maul'] = 3.36, ['item_crippling_crossbow'] = 2.23},
-           [5] = {['item_helm_of_the_undying'] = 27.81, ['item_demonicon'] = 25.96, ['item_fallen_sky'] = 15.64, ['item_spider_legs'] = 11.34, ['item_minotaur_horn'] = 8.85, ['item_unrelenting_eye'] = 7.01, ['item_desolator_2'] = 2.31, ['item_divine_regalia'] = 1.07},
+           [5] = {['item_helm_of_the_undying'] = 27.81, ['item_demonicon'] = 25.96, ['item_fallen_sky'] = 15.64, ['item_spider_legs'] = 11.34, ['item_minotaur_horn'] = 8.85, ['item_unrelenting_eye'] = 7.01, ['item_mind_breaker'] = 2.31, ['item_divine_regalia'] = 1.07},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 42.61, ['item_enhancement_quickened'] = 33.57, ['item_enhancement_brawny'] = 17.62, ['item_enhancement_alert'] = 3.13, ['item_enhancement_tough'] = 3.07},
@@ -409,7 +409,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 47.92, ['item_essence_ring'] = 15.49, ['item_poor_mans_shield'] = 14.9, ['item_mana_draught'] = 11.42, ['item_misericorde'] = 6.04, ['item_pogo_stick'] = 4.23},
            [3] = {['item_gale_guard'] = 32.95, ['item_whisper_of_the_dread'] = 30.83, ['item_gunpowder_gauntlets'] = 18.03, ['item_psychic_headband'] = 9.58, ['item_jidi_pollen_bag'] = 8.62},
            [4] = {['item_dezun_bloodrite'] = 22.21, ['item_pyrrhic_cloak'] = 20.64, ['item_magnifying_monocle'] = 18.64, ['item_outworld_staff'] = 18.23, ['item_giant_maul'] = 15.87, ['item_crippling_crossbow'] = 4.4},
-           [5] = {['item_helm_of_the_undying'] = 27.7, ['item_fallen_sky'] = 15.73, ['item_unrelenting_eye'] = 12.54, ['item_minotaur_horn'] = 12.43, ['item_demonicon'] = 11.45, ['item_desolator_2'] = 9.33, ['item_spider_legs'] = 9.05, ['item_divine_regalia'] = 1.77},
+           [5] = {['item_helm_of_the_undying'] = 27.7, ['item_fallen_sky'] = 15.73, ['item_unrelenting_eye'] = 12.54, ['item_minotaur_horn'] = 12.43, ['item_demonicon'] = 11.45, ['item_mind_breaker'] = 9.33, ['item_spider_legs'] = 9.05, ['item_divine_regalia'] = 1.77},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 29.25, ['item_enhancement_mystical'] = 27.98, ['item_enhancement_quickened'] = 23.03, ['item_enhancement_tough'] = 11.48, ['item_enhancement_alert'] = 8.25},
@@ -425,7 +425,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 34.83, ['item_poor_mans_shield'] = 25.56, ['item_essence_ring'] = 12.89, ['item_misericorde'] = 10.78, ['item_mana_draught'] = 9.63, ['item_pogo_stick'] = 6.32},
            [3] = {['item_gunpowder_gauntlets'] = 38.07, ['item_gale_guard'] = 30.13, ['item_whisper_of_the_dread'] = 16.17, ['item_jidi_pollen_bag'] = 11.8, ['item_psychic_headband'] = 3.83},
            [4] = {['item_giant_maul'] = 33.85, ['item_pyrrhic_cloak'] = 21.27, ['item_dezun_bloodrite'] = 19.32, ['item_magnifying_monocle'] = 11.17, ['item_outworld_staff'] = 9.86, ['item_crippling_crossbow'] = 4.53},
-           [5] = {['item_helm_of_the_undying'] = 28.14, ['item_fallen_sky'] = 16.77, ['item_minotaur_horn'] = 12.75, ['item_desolator_2'] = 11.39, ['item_unrelenting_eye'] = 10.44, ['item_demonicon'] = 9.83, ['item_spider_legs'] = 9.6, ['item_divine_regalia'] = 1.08},
+           [5] = {['item_helm_of_the_undying'] = 28.14, ['item_fallen_sky'] = 16.77, ['item_minotaur_horn'] = 12.75, ['item_mind_breaker'] = 11.39, ['item_unrelenting_eye'] = 10.44, ['item_demonicon'] = 9.83, ['item_spider_legs'] = 9.6, ['item_divine_regalia'] = 1.08},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 29.13, ['item_enhancement_quickened'] = 21.17, ['item_enhancement_tough'] = 20.06, ['item_enhancement_mystical'] = 18.58, ['item_enhancement_alert'] = 11.06},
@@ -441,7 +441,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 43.66, ['item_poor_mans_shield'] = 26.48, ['item_searing_signet'] = 13, ['item_essence_ring'] = 7.67, ['item_mana_draught'] = 6.3, ['item_pogo_stick'] = 2.89},
            [3] = {['item_gunpowder_gauntlets'] = 64.01, ['item_gale_guard'] = 23.8, ['item_jidi_pollen_bag'] = 6.81, ['item_whisper_of_the_dread'] = 2.7, ['item_psychic_headband'] = 2.67},
            [4] = {['item_giant_maul'] = 47.65, ['item_pyrrhic_cloak'] = 17.46, ['item_magnifying_monocle'] = 15.03, ['item_crippling_crossbow'] = 10.06, ['item_outworld_staff'] = 5.3, ['item_dezun_bloodrite'] = 4.5},
-           [5] = {['item_desolator_2'] = 32.21, ['item_helm_of_the_undying'] = 26.1, ['item_unrelenting_eye'] = 11.71, ['item_minotaur_horn'] = 11.7, ['item_fallen_sky'] = 8.05, ['item_demonicon'] = 4.16, ['item_spider_legs'] = 3.75, ['item_divine_regalia'] = 2.31},
+           [5] = {['item_mind_breaker'] = 32.21, ['item_helm_of_the_undying'] = 26.1, ['item_unrelenting_eye'] = 11.71, ['item_minotaur_horn'] = 11.7, ['item_fallen_sky'] = 8.05, ['item_demonicon'] = 4.16, ['item_spider_legs'] = 3.75, ['item_divine_regalia'] = 2.31},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 39.18, ['item_enhancement_tough'] = 26.78, ['item_enhancement_brawny'] = 19.73, ['item_enhancement_mystical'] = 8.03, ['item_enhancement_quickened'] = 6.28},
@@ -457,7 +457,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 58.79, ['item_mana_draught'] = 14.91, ['item_poor_mans_shield'] = 11.66, ['item_searing_signet'] = 5.47, ['item_pogo_stick'] = 4.77, ['item_essence_ring'] = 4.39},
            [3] = {['item_gunpowder_gauntlets'] = 67.92, ['item_gale_guard'] = 18.25, ['item_psychic_headband'] = 9.27, ['item_whisper_of_the_dread'] = 2.39, ['item_jidi_pollen_bag'] = 2.16},
            [4] = {['item_giant_maul'] = 46.5, ['item_magnifying_monocle'] = 24.93, ['item_crippling_crossbow'] = 16.37, ['item_outworld_staff'] = 7.84, ['item_pyrrhic_cloak'] = 2.38, ['item_dezun_bloodrite'] = 1.98},
-           [5] = {['item_desolator_2'] = 37.83, ['item_helm_of_the_undying'] = 28.38, ['item_minotaur_horn'] = 8.78, ['item_spider_legs'] = 7.51, ['item_unrelenting_eye'] = 7.31, ['item_divine_regalia'] = 4.54, ['item_fallen_sky'] = 3.38, ['item_demonicon'] = 2.28},
+           [5] = {['item_mind_breaker'] = 37.83, ['item_helm_of_the_undying'] = 28.38, ['item_minotaur_horn'] = 8.78, ['item_spider_legs'] = 7.51, ['item_unrelenting_eye'] = 7.31, ['item_divine_regalia'] = 4.54, ['item_fallen_sky'] = 3.38, ['item_demonicon'] = 2.28},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 56.9, ['item_enhancement_tough'] = 19.65, ['item_enhancement_quickened'] = 10.75, ['item_enhancement_mystical'] = 6.64, ['item_enhancement_brawny'] = 6.06},
@@ -473,7 +473,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 43.21, ['item_poor_mans_shield'] = 17.93, ['item_essence_ring'] = 17.45, ['item_mana_draught'] = 11.55, ['item_pogo_stick'] = 6.13, ['item_misericorde'] = 3.74},
            [3] = {['item_whisper_of_the_dread'] = 31.42, ['item_gale_guard'] = 25.6, ['item_gunpowder_gauntlets'] = 18.13, ['item_jidi_pollen_bag'] = 14.7, ['item_psychic_headband'] = 10.16},
            [4] = {['item_pyrrhic_cloak'] = 23.99, ['item_dezun_bloodrite'] = 19.84, ['item_outworld_staff'] = 19.55, ['item_magnifying_monocle'] = 17.01, ['item_giant_maul'] = 16.21, ['item_crippling_crossbow'] = 3.4},
-           [5] = {['item_helm_of_the_undying'] = 26.54, ['item_fallen_sky'] = 23.83, ['item_minotaur_horn'] = 14.04, ['item_demonicon'] = 13.76, ['item_unrelenting_eye'] = 9.59, ['item_desolator_2'] = 5.52, ['item_spider_legs'] = 5.36, ['item_divine_regalia'] = 1.36},
+           [5] = {['item_helm_of_the_undying'] = 26.54, ['item_fallen_sky'] = 23.83, ['item_minotaur_horn'] = 14.04, ['item_demonicon'] = 13.76, ['item_unrelenting_eye'] = 9.59, ['item_mind_breaker'] = 5.52, ['item_spider_legs'] = 5.36, ['item_divine_regalia'] = 1.36},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 37.04, ['item_enhancement_mystical'] = 28.34, ['item_enhancement_tough'] = 15.85, ['item_enhancement_quickened'] = 15.11, ['item_enhancement_alert'] = 3.66},
@@ -489,7 +489,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 44.14, ['item_mana_draught'] = 17.46, ['item_poor_mans_shield'] = 11, ['item_pogo_stick'] = 9.97, ['item_misericorde'] = 8.97, ['item_essence_ring'] = 8.47},
            [3] = {['item_whisper_of_the_dread'] = 35.07, ['item_gunpowder_gauntlets'] = 33.84, ['item_gale_guard'] = 16.44, ['item_psychic_headband'] = 9.37, ['item_jidi_pollen_bag'] = 5.29},
            [4] = {['item_dezun_bloodrite'] = 32.15, ['item_giant_maul'] = 29.32, ['item_magnifying_monocle'] = 17.54, ['item_outworld_staff'] = 11.78, ['item_pyrrhic_cloak'] = 7.32, ['item_crippling_crossbow'] = 1.89},
-           [5] = {['item_helm_of_the_undying'] = 27.56, ['item_fallen_sky'] = 20.56, ['item_desolator_2'] = 12.84, ['item_minotaur_horn'] = 11.22, ['item_demonicon'] = 10.14, ['item_unrelenting_eye'] = 7.96, ['item_spider_legs'] = 7.37, ['item_divine_regalia'] = 2.36},
+           [5] = {['item_helm_of_the_undying'] = 27.56, ['item_fallen_sky'] = 20.56, ['item_mind_breaker'] = 12.84, ['item_minotaur_horn'] = 11.22, ['item_demonicon'] = 10.14, ['item_unrelenting_eye'] = 7.96, ['item_spider_legs'] = 7.37, ['item_divine_regalia'] = 2.36},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 29.44, ['item_enhancement_quickened'] = 22.75, ['item_enhancement_brawny'] = 22.23, ['item_enhancement_tough'] = 21.22, ['item_enhancement_alert'] = 4.36},
@@ -505,7 +505,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 27.98, ['item_poor_mans_shield'] = 24.36, ['item_searing_signet'] = 16.26, ['item_mana_draught'] = 12.42, ['item_essence_ring'] = 10.83, ['item_pogo_stick'] = 8.14},
            [3] = {['item_gunpowder_gauntlets'] = 52.96, ['item_gale_guard'] = 21.85, ['item_whisper_of_the_dread'] = 11.28, ['item_jidi_pollen_bag'] = 8.11, ['item_psychic_headband'] = 5.79},
            [4] = {['item_giant_maul'] = 41.99, ['item_dezun_bloodrite'] = 19.94, ['item_pyrrhic_cloak'] = 14.97, ['item_magnifying_monocle'] = 9.77, ['item_outworld_staff'] = 7.86, ['item_crippling_crossbow'] = 5.46},
-           [5] = {['item_helm_of_the_undying'] = 28.53, ['item_desolator_2'] = 27.19, ['item_fallen_sky'] = 10.71, ['item_minotaur_horn'] = 10.03, ['item_unrelenting_eye'] = 9.03, ['item_spider_legs'] = 6.32, ['item_demonicon'] = 6.23, ['item_divine_regalia'] = 1.95},
+           [5] = {['item_helm_of_the_undying'] = 28.53, ['item_mind_breaker'] = 27.19, ['item_fallen_sky'] = 10.71, ['item_minotaur_horn'] = 10.03, ['item_unrelenting_eye'] = 9.03, ['item_spider_legs'] = 6.32, ['item_demonicon'] = 6.23, ['item_divine_regalia'] = 1.95},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 30.37, ['item_enhancement_quickened'] = 20.61, ['item_enhancement_tough'] = 20.05, ['item_enhancement_brawny'] = 17.66, ['item_enhancement_mystical'] = 11.31},
@@ -521,7 +521,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 33.91, ['item_misericorde'] = 24.63, ['item_mana_draught'] = 15.47, ['item_poor_mans_shield'] = 14.52, ['item_essence_ring'] = 9.37, ['item_pogo_stick'] = 2.1},
            [3] = {['item_gunpowder_gauntlets'] = 46.1, ['item_whisper_of_the_dread'] = 23.84, ['item_gale_guard'] = 20.43, ['item_jidi_pollen_bag'] = 7.25, ['item_psychic_headband'] = 2.37},
            [4] = {['item_giant_maul'] = 39.77, ['item_dezun_bloodrite'] = 16.98, ['item_pyrrhic_cloak'] = 14.44, ['item_outworld_staff'] = 14.37, ['item_magnifying_monocle'] = 9.17, ['item_crippling_crossbow'] = 5.27},
-           [5] = {['item_desolator_2'] = 31.65, ['item_helm_of_the_undying'] = 21.56, ['item_fallen_sky'] = 14.65, ['item_minotaur_horn'] = 10.95, ['item_unrelenting_eye'] = 7.65, ['item_demonicon'] = 7.01, ['item_divine_regalia'] = 3.72, ['item_spider_legs'] = 2.82},
+           [5] = {['item_mind_breaker'] = 31.65, ['item_helm_of_the_undying'] = 21.56, ['item_fallen_sky'] = 14.65, ['item_minotaur_horn'] = 10.95, ['item_unrelenting_eye'] = 7.65, ['item_demonicon'] = 7.01, ['item_divine_regalia'] = 3.72, ['item_spider_legs'] = 2.82},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_tough'] = 30.12, ['item_enhancement_mystical'] = 27.84, ['item_enhancement_brawny'] = 17.28, ['item_enhancement_quickened'] = 15.04, ['item_enhancement_alert'] = 9.72},
@@ -537,7 +537,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 35.26, ['item_searing_signet'] = 18.07, ['item_mana_draught'] = 15.2, ['item_essence_ring'] = 12.34, ['item_poor_mans_shield'] = 12.01, ['item_pogo_stick'] = 7.13},
            [3] = {['item_gunpowder_gauntlets'] = 44.9, ['item_gale_guard'] = 23.35, ['item_psychic_headband'] = 17.7, ['item_whisper_of_the_dread'] = 8.72, ['item_jidi_pollen_bag'] = 5.32},
            [4] = {['item_giant_maul'] = 34.23, ['item_magnifying_monocle'] = 31.82, ['item_crippling_crossbow'] = 13.91, ['item_outworld_staff'] = 8.41, ['item_pyrrhic_cloak'] = 7.25, ['item_dezun_bloodrite'] = 4.38},
-           [5] = {['item_desolator_2'] = 30.15, ['item_helm_of_the_undying'] = 22.79, ['item_demonicon'] = 11.39, ['item_unrelenting_eye'] = 10.31, ['item_minotaur_horn'] = 8.51, ['item_fallen_sky'] = 7.15, ['item_spider_legs'] = 6.38, ['item_divine_regalia'] = 3.32},
+           [5] = {['item_mind_breaker'] = 30.15, ['item_helm_of_the_undying'] = 22.79, ['item_demonicon'] = 11.39, ['item_unrelenting_eye'] = 10.31, ['item_minotaur_horn'] = 8.51, ['item_fallen_sky'] = 7.15, ['item_spider_legs'] = 6.38, ['item_divine_regalia'] = 3.32},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 40.64, ['item_enhancement_mystical'] = 17.52, ['item_enhancement_quickened'] = 16.91, ['item_enhancement_brawny'] = 13.07, ['item_enhancement_tough'] = 11.86},
@@ -553,7 +553,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 46.1, ['item_mana_draught'] = 13.88, ['item_pogo_stick'] = 13.79, ['item_essence_ring'] = 12.68, ['item_poor_mans_shield'] = 10.27, ['item_misericorde'] = 3.28},
            [3] = {['item_whisper_of_the_dread'] = 43.74, ['item_gale_guard'] = 21.04, ['item_psychic_headband'] = 18.12, ['item_jidi_pollen_bag'] = 9.91, ['item_gunpowder_gauntlets'] = 7.19},
            [4] = {['item_dezun_bloodrite'] = 45.26, ['item_magnifying_monocle'] = 28.36, ['item_outworld_staff'] = 13.79, ['item_pyrrhic_cloak'] = 5.41, ['item_giant_maul'] = 5.36, ['item_crippling_crossbow'] = 1.81},
-           [5] = {['item_helm_of_the_undying'] = 30.61, ['item_demonicon'] = 19.92, ['item_fallen_sky'] = 19.07, ['item_spider_legs'] = 9.74, ['item_minotaur_horn'] = 8.63, ['item_unrelenting_eye'] = 6.98, ['item_desolator_2'] = 2.99, ['item_divine_regalia'] = 2.08},
+           [5] = {['item_helm_of_the_undying'] = 30.61, ['item_demonicon'] = 19.92, ['item_fallen_sky'] = 19.07, ['item_spider_legs'] = 9.74, ['item_minotaur_horn'] = 8.63, ['item_unrelenting_eye'] = 6.98, ['item_mind_breaker'] = 2.99, ['item_divine_regalia'] = 2.08},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 33.98, ['item_enhancement_quickened'] = 33.57, ['item_enhancement_brawny'] = 22.04, ['item_enhancement_tough'] = 6, ['item_enhancement_alert'] = 4.41},
@@ -569,7 +569,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 57.74, ['item_poor_mans_shield'] = 22.49, ['item_searing_signet'] = 6.93, ['item_mana_draught'] = 5.51, ['item_essence_ring'] = 5.16, ['item_pogo_stick'] = 2.17},
            [3] = {['item_gunpowder_gauntlets'] = 74.2, ['item_gale_guard'] = 15.05, ['item_jidi_pollen_bag'] = 6.59, ['item_whisper_of_the_dread'] = 2.21, ['item_psychic_headband'] = 1.95},
            [4] = {['item_giant_maul'] = 54.4, ['item_dezun_bloodrite'] = 11.97, ['item_magnifying_monocle'] = 10.49, ['item_crippling_crossbow'] = 10, ['item_outworld_staff'] = 7.28, ['item_pyrrhic_cloak'] = 5.87},
-           [5] = {['item_desolator_2'] = 37.02, ['item_helm_of_the_undying'] = 27.26, ['item_minotaur_horn'] = 10.07, ['item_unrelenting_eye'] = 8.11, ['item_fallen_sky'] = 6.64, ['item_spider_legs'] = 4.28, ['item_divine_regalia'] = 4.1, ['item_demonicon'] = 2.53},
+           [5] = {['item_mind_breaker'] = 37.02, ['item_helm_of_the_undying'] = 27.26, ['item_minotaur_horn'] = 10.07, ['item_unrelenting_eye'] = 8.11, ['item_fallen_sky'] = 6.64, ['item_spider_legs'] = 4.28, ['item_divine_regalia'] = 4.1, ['item_demonicon'] = 2.53},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 50.17, ['item_enhancement_tough'] = 26.44, ['item_enhancement_brawny'] = 10.12, ['item_enhancement_quickened'] = 6.89, ['item_enhancement_mystical'] = 6.39},
@@ -585,7 +585,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 41.16, ['item_searing_signet'] = 34.76, ['item_poor_mans_shield'] = 9.53, ['item_essence_ring'] = 7.68, ['item_mana_draught'] = 3.53, ['item_pogo_stick'] = 3.35},
            [3] = {['item_gunpowder_gauntlets'] = 56.01, ['item_gale_guard'] = 18.46, ['item_whisper_of_the_dread'] = 10.81, ['item_psychic_headband'] = 7.76, ['item_jidi_pollen_bag'] = 6.95},
            [4] = {['item_giant_maul'] = 42.79, ['item_magnifying_monocle'] = 20.38, ['item_crippling_crossbow'] = 13.54, ['item_outworld_staff'] = 10.82, ['item_pyrrhic_cloak'] = 8.65, ['item_dezun_bloodrite'] = 3.82},
-           [5] = {['item_desolator_2'] = 33.71, ['item_helm_of_the_undying'] = 25.78, ['item_demonicon'] = 13.76, ['item_fallen_sky'] = 7.85, ['item_minotaur_horn'] = 6.98, ['item_unrelenting_eye'] = 5.31, ['item_spider_legs'] = 4.36, ['item_divine_regalia'] = 2.23},
+           [5] = {['item_mind_breaker'] = 33.71, ['item_helm_of_the_undying'] = 25.78, ['item_demonicon'] = 13.76, ['item_fallen_sky'] = 7.85, ['item_minotaur_horn'] = 6.98, ['item_unrelenting_eye'] = 5.31, ['item_spider_legs'] = 4.36, ['item_divine_regalia'] = 2.23},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 48.87, ['item_enhancement_tough'] = 25.24, ['item_enhancement_brawny'] = 11.41, ['item_enhancement_quickened'] = 8.16, ['item_enhancement_mystical'] = 6.32},
@@ -601,7 +601,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 52.64, ['item_mana_draught'] = 18.47, ['item_essence_ring'] = 11.21, ['item_pogo_stick'] = 10.88, ['item_poor_mans_shield'] = 4.97, ['item_misericorde'] = 1.83},
            [3] = {['item_whisper_of_the_dread'] = 36.92, ['item_psychic_headband'] = 27.89, ['item_gale_guard'] = 23.45, ['item_jidi_pollen_bag'] = 6.51, ['item_gunpowder_gauntlets'] = 5.22},
            [4] = {['item_magnifying_monocle'] = 42.72, ['item_dezun_bloodrite'] = 25.77, ['item_outworld_staff'] = 18.38, ['item_pyrrhic_cloak'] = 4.81, ['item_giant_maul'] = 4.68, ['item_crippling_crossbow'] = 3.64},
-           [5] = {['item_helm_of_the_undying'] = 28.36, ['item_demonicon'] = 24.98, ['item_fallen_sky'] = 16.07, ['item_spider_legs'] = 9.42, ['item_minotaur_horn'] = 8.96, ['item_unrelenting_eye'] = 7.02, ['item_desolator_2'] = 3.3, ['item_divine_regalia'] = 1.88},
+           [5] = {['item_helm_of_the_undying'] = 28.36, ['item_demonicon'] = 24.98, ['item_fallen_sky'] = 16.07, ['item_spider_legs'] = 9.42, ['item_minotaur_horn'] = 8.96, ['item_unrelenting_eye'] = 7.02, ['item_mind_breaker'] = 3.3, ['item_divine_regalia'] = 1.88},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 44.23, ['item_enhancement_quickened'] = 32.48, ['item_enhancement_brawny'] = 16.11, ['item_enhancement_tough'] = 3.7, ['item_enhancement_alert'] = 3.47},
@@ -617,7 +617,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 34.95, ['item_searing_signet'] = 27.07, ['item_poor_mans_shield'] = 13.93, ['item_essence_ring'] = 10.68, ['item_mana_draught'] = 8.85, ['item_pogo_stick'] = 4.51},
            [3] = {['item_gunpowder_gauntlets'] = 44.47, ['item_gale_guard'] = 23.94, ['item_whisper_of_the_dread'] = 18.13, ['item_psychic_headband'] = 8.69, ['item_jidi_pollen_bag'] = 4.77},
            [4] = {['item_giant_maul'] = 38.22, ['item_magnifying_monocle'] = 22.67, ['item_crippling_crossbow'] = 12.71, ['item_outworld_staff'] = 11.3, ['item_dezun_bloodrite'] = 8.31, ['item_pyrrhic_cloak'] = 6.8},
-           [5] = {['item_desolator_2'] = 29.07, ['item_helm_of_the_undying'] = 27.04, ['item_minotaur_horn'] = 10.35, ['item_fallen_sky'] = 8.15, ['item_unrelenting_eye'] = 7.61, ['item_spider_legs'] = 7.42, ['item_demonicon'] = 7.17, ['item_divine_regalia'] = 3.19},
+           [5] = {['item_mind_breaker'] = 29.07, ['item_helm_of_the_undying'] = 27.04, ['item_minotaur_horn'] = 10.35, ['item_fallen_sky'] = 8.15, ['item_unrelenting_eye'] = 7.61, ['item_spider_legs'] = 7.42, ['item_demonicon'] = 7.17, ['item_divine_regalia'] = 3.19},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 34.77, ['item_enhancement_tough'] = 23.72, ['item_enhancement_brawny'] = 14.25, ['item_enhancement_quickened'] = 13.91, ['item_enhancement_mystical'] = 13.36},
@@ -633,7 +633,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 43.86, ['item_mana_draught'] = 18.09, ['item_misericorde'] = 17.34, ['item_essence_ring'] = 7.96, ['item_pogo_stick'] = 7.46, ['item_poor_mans_shield'] = 5.29},
            [3] = {['item_gunpowder_gauntlets'] = 33.11, ['item_whisper_of_the_dread'] = 29, ['item_psychic_headband'] = 17.13, ['item_gale_guard'] = 16.28, ['item_jidi_pollen_bag'] = 4.49},
            [4] = {['item_magnifying_monocle'] = 31.01, ['item_giant_maul'] = 26.87, ['item_dezun_bloodrite'] = 18.19, ['item_outworld_staff'] = 11.04, ['item_crippling_crossbow'] = 9.83, ['item_pyrrhic_cloak'] = 3.05},
-           [5] = {['item_desolator_2'] = 28.77, ['item_helm_of_the_undying'] = 21.57, ['item_demonicon'] = 13.45, ['item_fallen_sky'] = 12.3, ['item_minotaur_horn'] = 7.49, ['item_unrelenting_eye'] = 6.69, ['item_spider_legs'] = 6.3, ['item_divine_regalia'] = 3.42},
+           [5] = {['item_mind_breaker'] = 28.77, ['item_helm_of_the_undying'] = 21.57, ['item_demonicon'] = 13.45, ['item_fallen_sky'] = 12.3, ['item_minotaur_horn'] = 7.49, ['item_unrelenting_eye'] = 6.69, ['item_spider_legs'] = 6.3, ['item_divine_regalia'] = 3.42},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 28.26, ['item_enhancement_quickened'] = 24.01, ['item_enhancement_alert'] = 22.67, ['item_enhancement_tough'] = 12.95, ['item_enhancement_brawny'] = 12.11},
@@ -649,7 +649,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 34.81, ['item_poor_mans_shield'] = 22.6, ['item_essence_ring'] = 22.4, ['item_searing_signet'] = 15.29, ['item_pogo_stick'] = 4.46, ['item_mana_draught'] = 0.44},
            [3] = {['item_gunpowder_gauntlets'] = 39.24, ['item_gale_guard'] = 38.07, ['item_whisper_of_the_dread'] = 8.92, ['item_jidi_pollen_bag'] = 8.83, ['item_psychic_headband'] = 4.94},
            [4] = {['item_giant_maul'] = 33.81, ['item_pyrrhic_cloak'] = 25.08, ['item_magnifying_monocle'] = 14.19, ['item_outworld_staff'] = 12.27, ['item_crippling_crossbow'] = 7.93, ['item_dezun_bloodrite'] = 6.71},
-           [5] = {['item_helm_of_the_undying'] = 32.96, ['item_desolator_2'] = 19.86, ['item_minotaur_horn'] = 12.72, ['item_unrelenting_eye'] = 12.02, ['item_fallen_sky'] = 10.53, ['item_demonicon'] = 6.14, ['item_spider_legs'] = 4.64, ['item_divine_regalia'] = 1.12},
+           [5] = {['item_helm_of_the_undying'] = 32.96, ['item_mind_breaker'] = 19.86, ['item_minotaur_horn'] = 12.72, ['item_unrelenting_eye'] = 12.02, ['item_fallen_sky'] = 10.53, ['item_demonicon'] = 6.14, ['item_spider_legs'] = 4.64, ['item_divine_regalia'] = 1.12},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 33.07, ['item_enhancement_tough'] = 28.5, ['item_enhancement_alert'] = 25.5, ['item_enhancement_quickened'] = 6.84, ['item_enhancement_mystical'] = 6.08},
@@ -665,7 +665,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 54, ['item_mana_draught'] = 21.15, ['item_pogo_stick'] = 7.39, ['item_essence_ring'] = 7.18, ['item_misericorde'] = 6.4, ['item_poor_mans_shield'] = 3.88},
            [3] = {['item_whisper_of_the_dread'] = 51.31, ['item_gale_guard'] = 16.07, ['item_psychic_headband'] = 15.74, ['item_gunpowder_gauntlets'] = 13.43, ['item_jidi_pollen_bag'] = 3.45},
            [4] = {['item_dezun_bloodrite'] = 39.28, ['item_magnifying_monocle'] = 23.45, ['item_outworld_staff'] = 18.18, ['item_giant_maul'] = 11.61, ['item_pyrrhic_cloak'] = 3.89, ['item_crippling_crossbow'] = 3.58},
-           [5] = {['item_helm_of_the_undying'] = 27.73, ['item_fallen_sky'] = 19.05, ['item_demonicon'] = 16.7, ['item_minotaur_horn'] = 9.97, ['item_desolator_2'] = 8.83, ['item_spider_legs'] = 7.02, ['item_unrelenting_eye'] = 6.94, ['item_divine_regalia'] = 3.76},
+           [5] = {['item_helm_of_the_undying'] = 27.73, ['item_fallen_sky'] = 19.05, ['item_demonicon'] = 16.7, ['item_minotaur_horn'] = 9.97, ['item_mind_breaker'] = 8.83, ['item_spider_legs'] = 7.02, ['item_unrelenting_eye'] = 6.94, ['item_divine_regalia'] = 3.76},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 39.13, ['item_enhancement_quickened'] = 32.8, ['item_enhancement_brawny'] = 11.06, ['item_enhancement_alert'] = 10.51, ['item_enhancement_tough'] = 6.5},
@@ -681,7 +681,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 52.56, ['item_mana_draught'] = 15.14, ['item_essence_ring'] = 10.62, ['item_pogo_stick'] = 9.13, ['item_misericorde'] = 6.89, ['item_poor_mans_shield'] = 5.65},
            [3] = {['item_whisper_of_the_dread'] = 32.16, ['item_psychic_headband'] = 24.05, ['item_gale_guard'] = 21.2, ['item_gunpowder_gauntlets'] = 16.67, ['item_jidi_pollen_bag'] = 5.93},
            [4] = {['item_magnifying_monocle'] = 36.52, ['item_dezun_bloodrite'] = 26.99, ['item_outworld_staff'] = 13.52, ['item_giant_maul'] = 13.24, ['item_crippling_crossbow'] = 5.26, ['item_pyrrhic_cloak'] = 4.47},
-           [5] = {['item_helm_of_the_undying'] = 27.03, ['item_demonicon'] = 19.68, ['item_fallen_sky'] = 13.23, ['item_desolator_2'] = 12.58, ['item_spider_legs'] = 9.3, ['item_minotaur_horn'] = 8.3, ['item_unrelenting_eye'] = 7.67, ['item_divine_regalia'] = 2.21},
+           [5] = {['item_helm_of_the_undying'] = 27.03, ['item_demonicon'] = 19.68, ['item_fallen_sky'] = 13.23, ['item_mind_breaker'] = 12.58, ['item_spider_legs'] = 9.3, ['item_minotaur_horn'] = 8.3, ['item_unrelenting_eye'] = 7.67, ['item_divine_regalia'] = 2.21},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 35.61, ['item_enhancement_quickened'] = 28.37, ['item_enhancement_brawny'] = 15.13, ['item_enhancement_alert'] = 15.08, ['item_enhancement_tough'] = 5.82},
@@ -697,7 +697,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 56.01, ['item_poor_mans_shield'] = 22.47, ['item_mana_draught'] = 7.74, ['item_searing_signet'] = 6.75, ['item_essence_ring'] = 3.87, ['item_pogo_stick'] = 3.16},
            [3] = {['item_gunpowder_gauntlets'] = 73.97, ['item_gale_guard'] = 15.95, ['item_jidi_pollen_bag'] = 5.22, ['item_whisper_of_the_dread'] = 3.11, ['item_psychic_headband'] = 1.75},
            [4] = {['item_giant_maul'] = 57.29, ['item_magnifying_monocle'] = 12.7, ['item_crippling_crossbow'] = 11.67, ['item_outworld_staff'] = 7.79, ['item_pyrrhic_cloak'] = 6.63, ['item_dezun_bloodrite'] = 3.93},
-           [5] = {['item_desolator_2'] = 36.29, ['item_helm_of_the_undying'] = 28.1, ['item_minotaur_horn'] = 10.08, ['item_unrelenting_eye'] = 8.4, ['item_fallen_sky'] = 6.15, ['item_spider_legs'] = 4.96, ['item_divine_regalia'] = 3.71, ['item_demonicon'] = 2.31},
+           [5] = {['item_mind_breaker'] = 36.29, ['item_helm_of_the_undying'] = 28.1, ['item_minotaur_horn'] = 10.08, ['item_unrelenting_eye'] = 8.4, ['item_fallen_sky'] = 6.15, ['item_spider_legs'] = 4.96, ['item_divine_regalia'] = 3.71, ['item_demonicon'] = 2.31},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 50.14, ['item_enhancement_tough'] = 24.61, ['item_enhancement_quickened'] = 10.01, ['item_enhancement_brawny'] = 9.67, ['item_enhancement_mystical'] = 5.57},
@@ -713,7 +713,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 58.72, ['item_pogo_stick'] = 13.99, ['item_essence_ring'] = 12.1, ['item_mana_draught'] = 6.43, ['item_poor_mans_shield'] = 6.28, ['item_misericorde'] = 2.48},
            [3] = {['item_whisper_of_the_dread'] = 48.62, ['item_psychic_headband'] = 23.11, ['item_gale_guard'] = 18.02, ['item_gunpowder_gauntlets'] = 5.62, ['item_jidi_pollen_bag'] = 4.64},
            [4] = {['item_magnifying_monocle'] = 36.38, ['item_dezun_bloodrite'] = 31.62, ['item_outworld_staff'] = 18.71, ['item_giant_maul'] = 5.05, ['item_pyrrhic_cloak'] = 4.61, ['item_crippling_crossbow'] = 3.63},
-           [5] = {['item_demonicon'] = 22.05, ['item_fallen_sky'] = 21.21, ['item_helm_of_the_undying'] = 21.02, ['item_spider_legs'] = 10.64, ['item_minotaur_horn'] = 10, ['item_unrelenting_eye'] = 8.17, ['item_desolator_2'] = 3.51, ['item_divine_regalia'] = 3.41},
+           [5] = {['item_demonicon'] = 22.05, ['item_fallen_sky'] = 21.21, ['item_helm_of_the_undying'] = 21.02, ['item_spider_legs'] = 10.64, ['item_minotaur_horn'] = 10, ['item_unrelenting_eye'] = 8.17, ['item_mind_breaker'] = 3.51, ['item_divine_regalia'] = 3.41},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_quickened'] = 44.97, ['item_enhancement_mystical'] = 30.02, ['item_enhancement_brawny'] = 16.43, ['item_enhancement_tough'] = 4.36, ['item_enhancement_alert'] = 4.23},
@@ -729,7 +729,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 52.08, ['item_poor_mans_shield'] = 21.1, ['item_mana_draught'] = 11.74, ['item_essence_ring'] = 7.01, ['item_searing_signet'] = 5.91, ['item_pogo_stick'] = 2.17},
            [3] = {['item_gunpowder_gauntlets'] = 66.53, ['item_gale_guard'] = 18.13, ['item_whisper_of_the_dread'] = 7.77, ['item_jidi_pollen_bag'] = 6.08, ['item_psychic_headband'] = 1.49},
            [4] = {['item_giant_maul'] = 54.52, ['item_outworld_staff'] = 9.8, ['item_magnifying_monocle'] = 9.55, ['item_pyrrhic_cloak'] = 9.4, ['item_dezun_bloodrite'] = 9.13, ['item_crippling_crossbow'] = 7.6},
-           [5] = {['item_desolator_2'] = 33.5, ['item_helm_of_the_undying'] = 30.24, ['item_minotaur_horn'] = 10.36, ['item_fallen_sky'] = 8.75, ['item_unrelenting_eye'] = 8.05, ['item_spider_legs'] = 3.79, ['item_demonicon'] = 3.04, ['item_divine_regalia'] = 2.28},
+           [5] = {['item_mind_breaker'] = 33.5, ['item_helm_of_the_undying'] = 30.24, ['item_minotaur_horn'] = 10.36, ['item_fallen_sky'] = 8.75, ['item_unrelenting_eye'] = 8.05, ['item_spider_legs'] = 3.79, ['item_demonicon'] = 3.04, ['item_divine_regalia'] = 2.28},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 34.68, ['item_enhancement_tough'] = 29.18, ['item_enhancement_brawny'] = 14.24, ['item_enhancement_mystical'] = 13.42, ['item_enhancement_quickened'] = 8.48},
@@ -745,7 +745,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 29.82, ['item_misericorde'] = 29.74, ['item_essence_ring'] = 17.48, ['item_searing_signet'] = 12.59, ['item_pogo_stick'] = 5.29, ['item_mana_draught'] = 5.08},
            [3] = {['item_gunpowder_gauntlets'] = 51.33, ['item_gale_guard'] = 28.11, ['item_jidi_pollen_bag'] = 8.73, ['item_whisper_of_the_dread'] = 8.31, ['item_psychic_headband'] = 3.52},
            [4] = {['item_giant_maul'] = 39.57, ['item_dezun_bloodrite'] = 20.58, ['item_pyrrhic_cloak'] = 20.15, ['item_magnifying_monocle'] = 8.21, ['item_outworld_staff'] = 7.81, ['item_crippling_crossbow'] = 3.68},
-           [5] = {['item_helm_of_the_undying'] = 26.23, ['item_desolator_2'] = 21.17, ['item_fallen_sky'] = 14.36, ['item_minotaur_horn'] = 11.98, ['item_unrelenting_eye'] = 9.61, ['item_demonicon'] = 8.1, ['item_spider_legs'] = 5.84, ['item_divine_regalia'] = 2.7},
+           [5] = {['item_helm_of_the_undying'] = 26.23, ['item_mind_breaker'] = 21.17, ['item_fallen_sky'] = 14.36, ['item_minotaur_horn'] = 11.98, ['item_unrelenting_eye'] = 9.61, ['item_demonicon'] = 8.1, ['item_spider_legs'] = 5.84, ['item_divine_regalia'] = 2.7},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_tough'] = 35.6, ['item_enhancement_brawny'] = 30, ['item_enhancement_mystical'] = 13.37, ['item_enhancement_alert'] = 10.72, ['item_enhancement_quickened'] = 10.31},
@@ -761,7 +761,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 46.63, ['item_poor_mans_shield'] = 24.82, ['item_mana_draught'] = 9.66, ['item_searing_signet'] = 9.24, ['item_essence_ring'] = 5.9, ['item_pogo_stick'] = 3.75},
            [3] = {['item_gunpowder_gauntlets'] = 70.27, ['item_gale_guard'] = 18.89, ['item_jidi_pollen_bag'] = 5.74, ['item_psychic_headband'] = 2.74, ['item_whisper_of_the_dread'] = 2.36},
            [4] = {['item_giant_maul'] = 49.95, ['item_pyrrhic_cloak'] = 23.24, ['item_magnifying_monocle'] = 9.84, ['item_outworld_staff'] = 5.85, ['item_crippling_crossbow'] = 5.72, ['item_dezun_bloodrite'] = 5.4},
-           [5] = {['item_desolator_2'] = 31.76, ['item_helm_of_the_undying'] = 29.76, ['item_unrelenting_eye'] = 10.22, ['item_minotaur_horn'] = 10.09, ['item_fallen_sky'] = 7.97, ['item_spider_legs'] = 4.89, ['item_demonicon'] = 3.94, ['item_divine_regalia'] = 1.37},
+           [5] = {['item_mind_breaker'] = 31.76, ['item_helm_of_the_undying'] = 29.76, ['item_unrelenting_eye'] = 10.22, ['item_minotaur_horn'] = 10.09, ['item_fallen_sky'] = 7.97, ['item_spider_legs'] = 4.89, ['item_demonicon'] = 3.94, ['item_divine_regalia'] = 1.37},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 34.26, ['item_enhancement_tough'] = 31.12, ['item_enhancement_brawny'] = 17.93, ['item_enhancement_mystical'] = 9.1, ['item_enhancement_quickened'] = 7.59},
@@ -777,7 +777,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 51.53, ['item_mana_draught'] = 27.54, ['item_essence_ring'] = 10.24, ['item_pogo_stick'] = 4.99, ['item_poor_mans_shield'] = 4.79, ['item_misericorde'] = 0.91},
            [3] = {['item_whisper_of_the_dread'] = 56.65, ['item_gale_guard'] = 24.19, ['item_psychic_headband'] = 9.65, ['item_jidi_pollen_bag'] = 6.38, ['item_gunpowder_gauntlets'] = 3.12},
            [4] = {['item_dezun_bloodrite'] = 40.34, ['item_outworld_staff'] = 22.7, ['item_magnifying_monocle'] = 20.08, ['item_pyrrhic_cloak'] = 12.09, ['item_giant_maul'] = 2.94, ['item_crippling_crossbow'] = 1.85},
-           [5] = {['item_helm_of_the_undying'] = 32.47, ['item_fallen_sky'] = 22.22, ['item_minotaur_horn'] = 12.68, ['item_demonicon'] = 9.96, ['item_unrelenting_eye'] = 9.31, ['item_spider_legs'] = 8.87, ['item_divine_regalia'] = 3.11, ['item_desolator_2'] = 1.4},
+           [5] = {['item_helm_of_the_undying'] = 32.47, ['item_fallen_sky'] = 22.22, ['item_minotaur_horn'] = 12.68, ['item_demonicon'] = 9.96, ['item_unrelenting_eye'] = 9.31, ['item_spider_legs'] = 8.87, ['item_divine_regalia'] = 3.11, ['item_mind_breaker'] = 1.4},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 48.1, ['item_enhancement_quickened'] = 30.5, ['item_enhancement_brawny'] = 15.01, ['item_enhancement_tough'] = 5.08, ['item_enhancement_alert'] = 1.3},
@@ -793,7 +793,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 59.17, ['item_essence_ring'] = 14.82, ['item_pogo_stick'] = 10.92, ['item_poor_mans_shield'] = 8.31, ['item_mana_draught'] = 4.5, ['item_misericorde'] = 2.27},
            [3] = {['item_whisper_of_the_dread'] = 40.85, ['item_gale_guard'] = 23.8, ['item_psychic_headband'] = 22.61, ['item_gunpowder_gauntlets'] = 6.88, ['item_jidi_pollen_bag'] = 5.86},
            [4] = {['item_magnifying_monocle'] = 43.48, ['item_dezun_bloodrite'] = 26.35, ['item_outworld_staff'] = 16.3, ['item_giant_maul'] = 5.94, ['item_pyrrhic_cloak'] = 5.2, ['item_crippling_crossbow'] = 2.73},
-           [5] = {['item_helm_of_the_undying'] = 31.65, ['item_demonicon'] = 21.91, ['item_fallen_sky'] = 14.62, ['item_minotaur_horn'] = 8.92, ['item_spider_legs'] = 8.91, ['item_unrelenting_eye'] = 8.39, ['item_desolator_2'] = 4.22, ['item_divine_regalia'] = 1.39},
+           [5] = {['item_helm_of_the_undying'] = 31.65, ['item_demonicon'] = 21.91, ['item_fallen_sky'] = 14.62, ['item_minotaur_horn'] = 8.92, ['item_spider_legs'] = 8.91, ['item_unrelenting_eye'] = 8.39, ['item_mind_breaker'] = 4.22, ['item_divine_regalia'] = 1.39},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_quickened'] = 38.97, ['item_enhancement_mystical'] = 27.51, ['item_enhancement_brawny'] = 24.41, ['item_enhancement_tough'] = 5.25, ['item_enhancement_alert'] = 3.85},
@@ -809,7 +809,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 59.79, ['item_poor_mans_shield'] = 25.36, ['item_essence_ring'] = 4.58, ['item_searing_signet'] = 3.95, ['item_mana_draught'] = 3.2, ['item_pogo_stick'] = 3.12},
            [3] = {['item_gunpowder_gauntlets'] = 74.54, ['item_gale_guard'] = 15.13, ['item_jidi_pollen_bag'] = 7.48, ['item_whisper_of_the_dread'] = 1.66, ['item_psychic_headband'] = 1.19},
            [4] = {['item_giant_maul'] = 56.87, ['item_pyrrhic_cloak'] = 16.33, ['item_crippling_crossbow'] = 10.89, ['item_outworld_staff'] = 6.89, ['item_magnifying_monocle'] = 6.87, ['item_dezun_bloodrite'] = 2.16},
-           [5] = {['item_desolator_2'] = 36.13, ['item_helm_of_the_undying'] = 25.13, ['item_minotaur_horn'] = 10.47, ['item_unrelenting_eye'] = 10.31, ['item_fallen_sky'] = 7.26, ['item_spider_legs'] = 5.09, ['item_divine_regalia'] = 3.17, ['item_demonicon'] = 2.44},
+           [5] = {['item_mind_breaker'] = 36.13, ['item_helm_of_the_undying'] = 25.13, ['item_minotaur_horn'] = 10.47, ['item_unrelenting_eye'] = 10.31, ['item_fallen_sky'] = 7.26, ['item_spider_legs'] = 5.09, ['item_divine_regalia'] = 3.17, ['item_demonicon'] = 2.44},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 43.84, ['item_enhancement_tough'] = 29.47, ['item_enhancement_brawny'] = 14.09, ['item_enhancement_quickened'] = 8.27, ['item_enhancement_mystical'] = 4.33},
@@ -825,7 +825,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 43.72, ['item_misericorde'] = 26.42, ['item_mana_draught'] = 15.07, ['item_essence_ring'] = 5.28, ['item_pogo_stick'] = 4.85, ['item_poor_mans_shield'] = 4.66},
            [3] = {['item_gunpowder_gauntlets'] = 35.69, ['item_whisper_of_the_dread'] = 32.66, ['item_psychic_headband'] = 15.16, ['item_gale_guard'] = 14.22, ['item_jidi_pollen_bag'] = 2.27},
            [4] = {['item_giant_maul'] = 33.05, ['item_magnifying_monocle'] = 28.4, ['item_dezun_bloodrite'] = 14.65, ['item_outworld_staff'] = 10.53, ['item_crippling_crossbow'] = 9.81, ['item_pyrrhic_cloak'] = 3.55},
-           [5] = {['item_desolator_2'] = 30.62, ['item_helm_of_the_undying'] = 27.12, ['item_minotaur_horn'] = 9.01, ['item_fallen_sky'] = 8.92, ['item_unrelenting_eye'] = 7.55, ['item_demonicon'] = 6.77, ['item_spider_legs'] = 6.1, ['item_divine_regalia'] = 3.91},
+           [5] = {['item_mind_breaker'] = 30.62, ['item_helm_of_the_undying'] = 27.12, ['item_minotaur_horn'] = 9.01, ['item_fallen_sky'] = 8.92, ['item_unrelenting_eye'] = 7.55, ['item_demonicon'] = 6.77, ['item_spider_legs'] = 6.1, ['item_divine_regalia'] = 3.91},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 33.86, ['item_enhancement_mystical'] = 22.61, ['item_enhancement_quickened'] = 18.93, ['item_enhancement_tough'] = 16.32, ['item_enhancement_brawny'] = 8.27},
@@ -841,7 +841,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 50.75, ['item_essence_ring'] = 14.94, ['item_pogo_stick'] = 14.93, ['item_mana_draught'] = 7.69, ['item_poor_mans_shield'] = 7.46, ['item_misericorde'] = 4.23},
            [3] = {['item_whisper_of_the_dread'] = 37.38, ['item_psychic_headband'] = 25.07, ['item_gale_guard'] = 20.92, ['item_gunpowder_gauntlets'] = 12.33, ['item_jidi_pollen_bag'] = 4.29},
            [4] = {['item_magnifying_monocle'] = 38.92, ['item_dezun_bloodrite'] = 23.95, ['item_outworld_staff'] = 18.19, ['item_giant_maul'] = 11.51, ['item_pyrrhic_cloak'] = 4.54, ['item_crippling_crossbow'] = 2.88},
-           [5] = {['item_helm_of_the_undying'] = 30.19, ['item_demonicon'] = 19.32, ['item_fallen_sky'] = 14.92, ['item_spider_legs'] = 9.65, ['item_minotaur_horn'] = 9.04, ['item_unrelenting_eye'] = 7.46, ['item_desolator_2'] = 7.29, ['item_divine_regalia'] = 2.14},
+           [5] = {['item_helm_of_the_undying'] = 30.19, ['item_demonicon'] = 19.32, ['item_fallen_sky'] = 14.92, ['item_spider_legs'] = 9.65, ['item_minotaur_horn'] = 9.04, ['item_unrelenting_eye'] = 7.46, ['item_mind_breaker'] = 7.29, ['item_divine_regalia'] = 2.14},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_quickened'] = 34.89, ['item_enhancement_mystical'] = 32.24, ['item_enhancement_brawny'] = 18.96, ['item_enhancement_alert'] = 7.75, ['item_enhancement_tough'] = 6.15},
@@ -857,7 +857,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 55.61, ['item_poor_mans_shield'] = 29.77, ['item_essence_ring'] = 6.83, ['item_searing_signet'] = 4.66, ['item_pogo_stick'] = 2.3, ['item_mana_draught'] = 0.84},
            [3] = {['item_gunpowder_gauntlets'] = 75.21, ['item_gale_guard'] = 15.72, ['item_jidi_pollen_bag'] = 5.83, ['item_psychic_headband'] = 1.74, ['item_whisper_of_the_dread'] = 1.5},
            [4] = {['item_giant_maul'] = 56.58, ['item_pyrrhic_cloak'] = 16.91, ['item_crippling_crossbow'] = 11.18, ['item_magnifying_monocle'] = 7.67, ['item_outworld_staff'] = 4.87, ['item_dezun_bloodrite'] = 2.79},
-           [5] = {['item_desolator_2'] = 35.8, ['item_helm_of_the_undying'] = 20.01, ['item_minotaur_horn'] = 9.58, ['item_unrelenting_eye'] = 9.55, ['item_demonicon'] = 8.31, ['item_fallen_sky'] = 7.84, ['item_spider_legs'] = 4.73, ['item_divine_regalia'] = 4.18},
+           [5] = {['item_mind_breaker'] = 35.8, ['item_helm_of_the_undying'] = 20.01, ['item_minotaur_horn'] = 9.58, ['item_unrelenting_eye'] = 9.55, ['item_demonicon'] = 8.31, ['item_fallen_sky'] = 7.84, ['item_spider_legs'] = 4.73, ['item_divine_regalia'] = 4.18},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 43.83, ['item_enhancement_tough'] = 29.97, ['item_enhancement_brawny'] = 14.89, ['item_enhancement_quickened'] = 8.91, ['item_enhancement_mystical'] = 2.41},
@@ -873,7 +873,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 51.98, ['item_searing_signet'] = 17.86, ['item_poor_mans_shield'] = 16.19, ['item_essence_ring'] = 5.75, ['item_mana_draught'] = 4.41, ['item_pogo_stick'] = 3.81},
            [3] = {['item_gunpowder_gauntlets'] = 55.78, ['item_gale_guard'] = 19.18, ['item_whisper_of_the_dread'] = 16.23, ['item_psychic_headband'] = 5.87, ['item_jidi_pollen_bag'] = 2.94},
            [4] = {['item_giant_maul'] = 43.62, ['item_magnifying_monocle'] = 22.03, ['item_crippling_crossbow'] = 13.23, ['item_outworld_staff'] = 8.11, ['item_dezun_bloodrite'] = 7.62, ['item_pyrrhic_cloak'] = 5.39},
-           [5] = {['item_desolator_2'] = 32.79, ['item_helm_of_the_undying'] = 28.03, ['item_minotaur_horn'] = 9.52, ['item_unrelenting_eye'] = 7.82, ['item_spider_legs'] = 7.07, ['item_fallen_sky'] = 6.29, ['item_demonicon'] = 4.95, ['item_divine_regalia'] = 3.55},
+           [5] = {['item_mind_breaker'] = 32.79, ['item_helm_of_the_undying'] = 28.03, ['item_minotaur_horn'] = 9.52, ['item_unrelenting_eye'] = 7.82, ['item_spider_legs'] = 7.07, ['item_fallen_sky'] = 6.29, ['item_demonicon'] = 4.95, ['item_divine_regalia'] = 3.55},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 51.49, ['item_enhancement_tough'] = 23.26, ['item_enhancement_quickened'] = 9.85, ['item_enhancement_brawny'] = 8.86, ['item_enhancement_mystical'] = 6.54},
@@ -889,7 +889,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 50.77, ['item_poor_mans_shield'] = 29.47, ['item_essence_ring'] = 8.69, ['item_mana_draught'] = 4.85, ['item_pogo_stick'] = 3.41, ['item_searing_signet'] = 2.81},
            [3] = {['item_gunpowder_gauntlets'] = 68.71, ['item_gale_guard'] = 19.74, ['item_jidi_pollen_bag'] = 8.84, ['item_psychic_headband'] = 1.4, ['item_whisper_of_the_dread'] = 1.3},
            [4] = {['item_giant_maul'] = 53.48, ['item_pyrrhic_cloak'] = 21.29, ['item_crippling_crossbow'] = 12.2, ['item_outworld_staff'] = 6.62, ['item_magnifying_monocle'] = 4.76, ['item_dezun_bloodrite'] = 1.66},
-           [5] = {['item_desolator_2'] = 29.33, ['item_helm_of_the_undying'] = 25.05, ['item_demonicon'] = 15.51, ['item_fallen_sky'] = 8.49, ['item_minotaur_horn'] = 8.38, ['item_unrelenting_eye'] = 7.41, ['item_spider_legs'] = 4.09, ['item_divine_regalia'] = 1.74},
+           [5] = {['item_mind_breaker'] = 29.33, ['item_helm_of_the_undying'] = 25.05, ['item_demonicon'] = 15.51, ['item_fallen_sky'] = 8.49, ['item_minotaur_horn'] = 8.38, ['item_unrelenting_eye'] = 7.41, ['item_spider_legs'] = 4.09, ['item_divine_regalia'] = 1.74},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 38.32, ['item_enhancement_tough'] = 30.25, ['item_enhancement_brawny'] = 19.13, ['item_enhancement_quickened'] = 7.18, ['item_enhancement_mystical'] = 5.12},
@@ -905,7 +905,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 31.12, ['item_pogo_stick'] = 18.55, ['item_poor_mans_shield'] = 16.41, ['item_essence_ring'] = 13.89, ['item_misericorde'] = 10.2, ['item_mana_draught'] = 9.83},
            [3] = {['item_gunpowder_gauntlets'] = 28.84, ['item_gale_guard'] = 28.78, ['item_psychic_headband'] = 18.39, ['item_whisper_of_the_dread'] = 16.08, ['item_jidi_pollen_bag'] = 7.92},
            [4] = {['item_dezun_bloodrite'] = 31.58, ['item_magnifying_monocle'] = 24.71, ['item_giant_maul'] = 18.52, ['item_outworld_staff'] = 14.48, ['item_pyrrhic_cloak'] = 8.61, ['item_crippling_crossbow'] = 2.1},
-           [5] = {['item_helm_of_the_undying'] = 27.44, ['item_fallen_sky'] = 23.31, ['item_spider_legs'] = 11.52, ['item_minotaur_horn'] = 11.32, ['item_demonicon'] = 10.59, ['item_desolator_2'] = 8.71, ['item_unrelenting_eye'] = 6.42, ['item_divine_regalia'] = 0.69},
+           [5] = {['item_helm_of_the_undying'] = 27.44, ['item_fallen_sky'] = 23.31, ['item_spider_legs'] = 11.52, ['item_minotaur_horn'] = 11.32, ['item_demonicon'] = 10.59, ['item_mind_breaker'] = 8.71, ['item_unrelenting_eye'] = 6.42, ['item_divine_regalia'] = 0.69},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 25.98, ['item_enhancement_brawny'] = 24.61, ['item_enhancement_quickened'] = 21.35, ['item_enhancement_tough'] = 15.99, ['item_enhancement_alert'] = 12.06},
@@ -921,7 +921,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 43.83, ['item_poor_mans_shield'] = 21.86, ['item_essence_ring'] = 11.06, ['item_searing_signet'] = 9.41, ['item_mana_draught'] = 8.14, ['item_pogo_stick'] = 5.7},
            [3] = {['item_gunpowder_gauntlets'] = 61.14, ['item_gale_guard'] = 23.44, ['item_jidi_pollen_bag'] = 7.95, ['item_psychic_headband'] = 4.75, ['item_whisper_of_the_dread'] = 2.73},
            [4] = {['item_giant_maul'] = 47.59, ['item_pyrrhic_cloak'] = 17.31, ['item_magnifying_monocle'] = 11.48, ['item_outworld_staff'] = 10.11, ['item_crippling_crossbow'] = 7.32, ['item_dezun_bloodrite'] = 6.19},
-           [5] = {['item_helm_of_the_undying'] = 30.45, ['item_desolator_2'] = 28.35, ['item_fallen_sky'] = 11.29, ['item_minotaur_horn'] = 9.88, ['item_unrelenting_eye'] = 7.96, ['item_demonicon'] = 6.37, ['item_spider_legs'] = 4.33, ['item_divine_regalia'] = 1.38},
+           [5] = {['item_helm_of_the_undying'] = 30.45, ['item_mind_breaker'] = 28.35, ['item_fallen_sky'] = 11.29, ['item_minotaur_horn'] = 9.88, ['item_unrelenting_eye'] = 7.96, ['item_demonicon'] = 6.37, ['item_spider_legs'] = 4.33, ['item_divine_regalia'] = 1.38},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_tough'] = 33.91, ['item_enhancement_alert'] = 21.14, ['item_enhancement_brawny'] = 20.53, ['item_enhancement_quickened'] = 12.79, ['item_enhancement_mystical'] = 11.63},
@@ -937,7 +937,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 27.76, ['item_searing_signet'] = 18.04, ['item_essence_ring'] = 16.34, ['item_misericorde'] = 14.94, ['item_mana_draught'] = 14.8, ['item_pogo_stick'] = 8.12},
            [3] = {['item_gunpowder_gauntlets'] = 44.06, ['item_gale_guard'] = 32.14, ['item_jidi_pollen_bag'] = 11.24, ['item_psychic_headband'] = 6.29, ['item_whisper_of_the_dread'] = 6.27},
            [4] = {['item_giant_maul'] = 31.31, ['item_pyrrhic_cloak'] = 23.59, ['item_dezun_bloodrite'] = 20.41, ['item_outworld_staff'] = 12.2, ['item_magnifying_monocle'] = 9.39, ['item_crippling_crossbow'] = 3.09},
-           [5] = {['item_helm_of_the_undying'] = 25.38, ['item_desolator_2'] = 21.51, ['item_fallen_sky'] = 17.46, ['item_minotaur_horn'] = 12.01, ['item_unrelenting_eye'] = 8.96, ['item_demonicon'] = 7.79, ['item_spider_legs'] = 5.67, ['item_divine_regalia'] = 1.22},
+           [5] = {['item_helm_of_the_undying'] = 25.38, ['item_mind_breaker'] = 21.51, ['item_fallen_sky'] = 17.46, ['item_minotaur_horn'] = 12.01, ['item_unrelenting_eye'] = 8.96, ['item_demonicon'] = 7.79, ['item_spider_legs'] = 5.67, ['item_divine_regalia'] = 1.22},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 33.54, ['item_enhancement_tough'] = 28.83, ['item_enhancement_mystical'] = 20.17, ['item_enhancement_quickened'] = 13.23, ['item_enhancement_alert'] = 4.23},
@@ -953,7 +953,7 @@ local heroList = {
            [2] = {['item_mana_draught'] = 36.37, ['item_misericorde'] = 34.98, ['item_searing_signet'] = 17.09, ['item_poor_mans_shield'] = 7.25, ['item_pogo_stick'] = 3.58, ['item_essence_ring'] = 0.73},
            [3] = {['item_gunpowder_gauntlets'] = 60.26, ['item_gale_guard'] = 17.59, ['item_psychic_headband'] = 11.42, ['item_whisper_of_the_dread'] = 7.07, ['item_jidi_pollen_bag'] = 3.66},
            [4] = {['item_giant_maul'] = 43.36, ['item_magnifying_monocle'] = 23.47, ['item_crippling_crossbow'] = 13.63, ['item_outworld_staff'] = 8.09, ['item_pyrrhic_cloak'] = 7.19, ['item_dezun_bloodrite'] = 4.26},
-           [5] = {['item_desolator_2'] = 36.58, ['item_helm_of_the_undying'] = 23.44, ['item_minotaur_horn'] = 9.51, ['item_divine_regalia'] = 7.19, ['item_fallen_sky'] = 6.97, ['item_unrelenting_eye'] = 6.64, ['item_spider_legs'] = 6.25, ['item_demonicon'] = 3.42},
+           [5] = {['item_mind_breaker'] = 36.58, ['item_helm_of_the_undying'] = 23.44, ['item_minotaur_horn'] = 9.51, ['item_divine_regalia'] = 7.19, ['item_fallen_sky'] = 6.97, ['item_unrelenting_eye'] = 6.64, ['item_spider_legs'] = 6.25, ['item_demonicon'] = 3.42},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 39.07, ['item_enhancement_mystical'] = 24.89, ['item_enhancement_quickened'] = 23.54, ['item_enhancement_tough'] = 10.86, ['item_enhancement_brawny'] = 1.63},
@@ -969,7 +969,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 46.7, ['item_poor_mans_shield'] = 25.65, ['item_searing_signet'] = 16, ['item_essence_ring'] = 4.45, ['item_pogo_stick'] = 3.7, ['item_mana_draught'] = 3.5},
            [3] = {['item_gunpowder_gauntlets'] = 66.64, ['item_gale_guard'] = 13.32, ['item_jidi_pollen_bag'] = 10.08, ['item_whisper_of_the_dread'] = 7.19, ['item_psychic_headband'] = 2.77},
            [4] = {['item_giant_maul'] = 56.47, ['item_pyrrhic_cloak'] = 17.51, ['item_crippling_crossbow'] = 7.25, ['item_dezun_bloodrite'] = 7.24, ['item_magnifying_monocle'] = 6.05, ['item_outworld_staff'] = 5.47},
-           [5] = {['item_desolator_2'] = 36.58, ['item_helm_of_the_undying'] = 28.89, ['item_unrelenting_eye'] = 9.58, ['item_fallen_sky'] = 7.66, ['item_minotaur_horn'] = 7.58, ['item_demonicon'] = 5.37, ['item_spider_legs'] = 2.58, ['item_divine_regalia'] = 1.75},
+           [5] = {['item_mind_breaker'] = 36.58, ['item_helm_of_the_undying'] = 28.89, ['item_unrelenting_eye'] = 9.58, ['item_fallen_sky'] = 7.66, ['item_minotaur_horn'] = 7.58, ['item_demonicon'] = 5.37, ['item_spider_legs'] = 2.58, ['item_divine_regalia'] = 1.75},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 43.73, ['item_enhancement_tough'] = 24.19, ['item_enhancement_brawny'] = 18.7, ['item_enhancement_quickened'] = 7.59, ['item_enhancement_mystical'] = 5.8},
@@ -985,7 +985,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 39.38, ['item_misericorde'] = 22.64, ['item_essence_ring'] = 11.9, ['item_mana_draught'] = 9.94, ['item_poor_mans_shield'] = 9.58, ['item_pogo_stick'] = 6.56},
            [3] = {['item_gunpowder_gauntlets'] = 32.99, ['item_gale_guard'] = 23.93, ['item_whisper_of_the_dread'] = 21.86, ['item_psychic_headband'] = 14.3, ['item_jidi_pollen_bag'] = 6.92},
            [4] = {['item_giant_maul'] = 31.4, ['item_magnifying_monocle'] = 23.95, ['item_crippling_crossbow'] = 15.9, ['item_outworld_staff'] = 14.12, ['item_dezun_bloodrite'] = 9.8, ['item_pyrrhic_cloak'] = 4.83},
-           [5] = {['item_desolator_2'] = 27.49, ['item_helm_of_the_undying'] = 21.13, ['item_demonicon'] = 14.84, ['item_fallen_sky'] = 10.84, ['item_minotaur_horn'] = 8.21, ['item_unrelenting_eye'] = 8.02, ['item_spider_legs'] = 6.33, ['item_divine_regalia'] = 3.15},
+           [5] = {['item_mind_breaker'] = 27.49, ['item_helm_of_the_undying'] = 21.13, ['item_demonicon'] = 14.84, ['item_fallen_sky'] = 10.84, ['item_minotaur_horn'] = 8.21, ['item_unrelenting_eye'] = 8.02, ['item_spider_legs'] = 6.33, ['item_divine_regalia'] = 3.15},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 32, ['item_enhancement_quickened'] = 20.34, ['item_enhancement_mystical'] = 16.95, ['item_enhancement_tough'] = 15.59, ['item_enhancement_brawny'] = 15.12},
@@ -1001,7 +1001,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 50.17, ['item_poor_mans_shield'] = 16.8, ['item_mana_draught'] = 11.52, ['item_searing_signet'] = 10.83, ['item_essence_ring'] = 7.57, ['item_pogo_stick'] = 3.11},
            [3] = {['item_gunpowder_gauntlets'] = 66.28, ['item_gale_guard'] = 19.39, ['item_whisper_of_the_dread'] = 6.65, ['item_psychic_headband'] = 4.14, ['item_jidi_pollen_bag'] = 3.55},
            [4] = {['item_giant_maul'] = 49.36, ['item_magnifying_monocle'] = 19.87, ['item_crippling_crossbow'] = 12.51, ['item_outworld_staff'] = 10.32, ['item_pyrrhic_cloak'] = 5.61, ['item_dezun_bloodrite'] = 2.33},
-           [5] = {['item_desolator_2'] = 33.27, ['item_helm_of_the_undying'] = 28.27, ['item_minotaur_horn'] = 11.07, ['item_fallen_sky'] = 8.37, ['item_unrelenting_eye'] = 7.02, ['item_spider_legs'] = 4.56, ['item_divine_regalia'] = 4.51, ['item_demonicon'] = 2.93},
+           [5] = {['item_mind_breaker'] = 33.27, ['item_helm_of_the_undying'] = 28.27, ['item_minotaur_horn'] = 11.07, ['item_fallen_sky'] = 8.37, ['item_unrelenting_eye'] = 7.02, ['item_spider_legs'] = 4.56, ['item_divine_regalia'] = 4.51, ['item_demonicon'] = 2.93},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 49.92, ['item_enhancement_tough'] = 20.67, ['item_enhancement_brawny'] = 11.44, ['item_enhancement_mystical'] = 10.74, ['item_enhancement_quickened'] = 7.23},
@@ -1017,7 +1017,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 41.56, ['item_searing_signet'] = 28.93, ['item_mana_draught'] = 9.14, ['item_poor_mans_shield'] = 7.74, ['item_essence_ring'] = 7.35, ['item_pogo_stick'] = 5.27},
            [3] = {['item_gunpowder_gauntlets'] = 52.71, ['item_whisper_of_the_dread'] = 18.67, ['item_gale_guard'] = 15.85, ['item_psychic_headband'] = 9.87, ['item_jidi_pollen_bag'] = 2.9},
            [4] = {['item_giant_maul'] = 42.48, ['item_magnifying_monocle'] = 26.04, ['item_crippling_crossbow'] = 12.54, ['item_outworld_staff'] = 9.14, ['item_dezun_bloodrite'] = 7.06, ['item_pyrrhic_cloak'] = 2.74},
-           [5] = {['item_desolator_2'] = 30.6, ['item_helm_of_the_undying'] = 30.28, ['item_minotaur_horn'] = 9.65, ['item_spider_legs'] = 7.39, ['item_fallen_sky'] = 7.12, ['item_unrelenting_eye'] = 5.96, ['item_demonicon'] = 4.9, ['item_divine_regalia'] = 4.11},
+           [5] = {['item_mind_breaker'] = 30.6, ['item_helm_of_the_undying'] = 30.28, ['item_minotaur_horn'] = 9.65, ['item_spider_legs'] = 7.39, ['item_fallen_sky'] = 7.12, ['item_unrelenting_eye'] = 5.96, ['item_demonicon'] = 4.9, ['item_divine_regalia'] = 4.11},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 52.9, ['item_enhancement_tough'] = 16.74, ['item_enhancement_quickened'] = 11.43, ['item_enhancement_mystical'] = 10.49, ['item_enhancement_brawny'] = 8.43},
@@ -1033,7 +1033,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 46.53, ['item_poor_mans_shield'] = 24.18, ['item_searing_signet'] = 9.48, ['item_essence_ring'] = 9.15, ['item_mana_draught'] = 6.7, ['item_pogo_stick'] = 3.95},
            [3] = {['item_gunpowder_gauntlets'] = 66.7, ['item_gale_guard'] = 21.37, ['item_jidi_pollen_bag'] = 6.18, ['item_whisper_of_the_dread'] = 3.03, ['item_psychic_headband'] = 2.72},
            [4] = {['item_giant_maul'] = 49.99, ['item_outworld_staff'] = 11.29, ['item_magnifying_monocle'] = 10.83, ['item_dezun_bloodrite'] = 9.5, ['item_crippling_crossbow'] = 9.37, ['item_pyrrhic_cloak'] = 9.01},
-           [5] = {['item_desolator_2'] = 33.88, ['item_helm_of_the_undying'] = 27.09, ['item_minotaur_horn'] = 10.68, ['item_fallen_sky'] = 9.35, ['item_unrelenting_eye'] = 8.46, ['item_demonicon'] = 4.32, ['item_spider_legs'] = 3.73, ['item_divine_regalia'] = 2.48},
+           [5] = {['item_mind_breaker'] = 33.88, ['item_helm_of_the_undying'] = 27.09, ['item_minotaur_horn'] = 10.68, ['item_fallen_sky'] = 9.35, ['item_unrelenting_eye'] = 8.46, ['item_demonicon'] = 4.32, ['item_spider_legs'] = 3.73, ['item_divine_regalia'] = 2.48},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 45.72, ['item_enhancement_tough'] = 26.21, ['item_enhancement_brawny'] = 13.08, ['item_enhancement_mystical'] = 7.64, ['item_enhancement_quickened'] = 7.34},
@@ -1049,7 +1049,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 28.16, ['item_misericorde'] = 26.21, ['item_poor_mans_shield'] = 19.41, ['item_mana_draught'] = 12.46, ['item_essence_ring'] = 7.79, ['item_pogo_stick'] = 5.97},
            [3] = {['item_gunpowder_gauntlets'] = 46.87, ['item_gale_guard'] = 25.13, ['item_jidi_pollen_bag'] = 10.94, ['item_psychic_headband'] = 10.11, ['item_whisper_of_the_dread'] = 6.95},
            [4] = {['item_giant_maul'] = 41.63, ['item_magnifying_monocle'] = 18.04, ['item_pyrrhic_cloak'] = 11.72, ['item_outworld_staff'] = 11.04, ['item_crippling_crossbow'] = 8.92, ['item_dezun_bloodrite'] = 8.64},
-           [5] = {['item_desolator_2'] = 29.11, ['item_helm_of_the_undying'] = 20.5, ['item_fallen_sky'] = 11.34, ['item_demonicon'] = 11.18, ['item_unrelenting_eye'] = 9.59, ['item_minotaur_horn'] = 9, ['item_spider_legs'] = 6.32, ['item_divine_regalia'] = 2.96},
+           [5] = {['item_mind_breaker'] = 29.11, ['item_helm_of_the_undying'] = 20.5, ['item_fallen_sky'] = 11.34, ['item_demonicon'] = 11.18, ['item_unrelenting_eye'] = 9.59, ['item_minotaur_horn'] = 9, ['item_spider_legs'] = 6.32, ['item_divine_regalia'] = 2.96},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 31.1, ['item_enhancement_brawny'] = 19.93, ['item_enhancement_quickened'] = 17.48, ['item_enhancement_tough'] = 16.74, ['item_enhancement_mystical'] = 14.74},
@@ -1065,7 +1065,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 55.59, ['item_essence_ring'] = 19.16, ['item_poor_mans_shield'] = 14.12, ['item_pogo_stick'] = 5.16, ['item_mana_draught'] = 3.64, ['item_misericorde'] = 2.33},
            [3] = {['item_whisper_of_the_dread'] = 39.89, ['item_gale_guard'] = 29.94, ['item_jidi_pollen_bag'] = 12.99, ['item_gunpowder_gauntlets'] = 9.02, ['item_psychic_headband'] = 8.16},
            [4] = {['item_dezun_bloodrite'] = 31.57, ['item_pyrrhic_cloak'] = 20.85, ['item_magnifying_monocle'] = 19.09, ['item_outworld_staff'] = 18.9, ['item_giant_maul'] = 7.46, ['item_crippling_crossbow'] = 2.13},
-           [5] = {['item_helm_of_the_undying'] = 29.75, ['item_fallen_sky'] = 18.66, ['item_minotaur_horn'] = 16.17, ['item_unrelenting_eye'] = 14.66, ['item_demonicon'] = 9.23, ['item_spider_legs'] = 6.6, ['item_desolator_2'] = 3.09, ['item_divine_regalia'] = 1.84},
+           [5] = {['item_helm_of_the_undying'] = 29.75, ['item_fallen_sky'] = 18.66, ['item_minotaur_horn'] = 16.17, ['item_unrelenting_eye'] = 14.66, ['item_demonicon'] = 9.23, ['item_spider_legs'] = 6.6, ['item_mind_breaker'] = 3.09, ['item_divine_regalia'] = 1.84},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 44.21, ['item_enhancement_mystical'] = 25.4, ['item_enhancement_quickened'] = 20.03, ['item_enhancement_tough'] = 8.61, ['item_enhancement_alert'] = 1.75},
@@ -1081,7 +1081,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 33.05, ['item_misericorde'] = 25.48, ['item_mana_draught'] = 17.68, ['item_pogo_stick'] = 10.62, ['item_poor_mans_shield'] = 6.92, ['item_essence_ring'] = 6.25},
            [3] = {['item_whisper_of_the_dread'] = 41.67, ['item_gunpowder_gauntlets'] = 31.11, ['item_gale_guard'] = 16.56, ['item_psychic_headband'] = 8.13, ['item_jidi_pollen_bag'] = 2.52},
            [4] = {['item_giant_maul'] = 31.06, ['item_dezun_bloodrite'] = 23.65, ['item_outworld_staff'] = 17.04, ['item_magnifying_monocle'] = 16.7, ['item_crippling_crossbow'] = 6.79, ['item_pyrrhic_cloak'] = 4.75},
-           [5] = {['item_helm_of_the_undying'] = 27.59, ['item_desolator_2'] = 22.81, ['item_fallen_sky'] = 17.55, ['item_minotaur_horn'] = 9.11, ['item_spider_legs'] = 7.71, ['item_unrelenting_eye'] = 6.56, ['item_demonicon'] = 5.15, ['item_divine_regalia'] = 3.52},
+           [5] = {['item_helm_of_the_undying'] = 27.59, ['item_mind_breaker'] = 22.81, ['item_fallen_sky'] = 17.55, ['item_minotaur_horn'] = 9.11, ['item_spider_legs'] = 7.71, ['item_unrelenting_eye'] = 6.56, ['item_demonicon'] = 5.15, ['item_divine_regalia'] = 3.52},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 30.01, ['item_enhancement_quickened'] = 26.72, ['item_enhancement_mystical'] = 19.26, ['item_enhancement_tough'] = 14.33, ['item_enhancement_brawny'] = 9.68},
@@ -1097,7 +1097,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 40.63, ['item_poor_mans_shield'] = 27.76, ['item_searing_signet'] = 12.9, ['item_essence_ring'] = 10.81, ['item_mana_draught'] = 4.9, ['item_pogo_stick'] = 3},
            [3] = {['item_gunpowder_gauntlets'] = 59.43, ['item_gale_guard'] = 26.42, ['item_jidi_pollen_bag'] = 9.72, ['item_whisper_of_the_dread'] = 2.76, ['item_psychic_headband'] = 1.66},
            [4] = {['item_giant_maul'] = 48.15, ['item_pyrrhic_cloak'] = 21.75, ['item_crippling_crossbow'] = 9.22, ['item_dezun_bloodrite'] = 7.62, ['item_magnifying_monocle'] = 6.63, ['item_outworld_staff'] = 6.63},
-           [5] = {['item_desolator_2'] = 28.51, ['item_helm_of_the_undying'] = 27.2, ['item_minotaur_horn'] = 11.82, ['item_unrelenting_eye'] = 11.45, ['item_fallen_sky'] = 10.05, ['item_demonicon'] = 5.99, ['item_spider_legs'] = 3.48, ['item_divine_regalia'] = 1.5},
+           [5] = {['item_mind_breaker'] = 28.51, ['item_helm_of_the_undying'] = 27.2, ['item_minotaur_horn'] = 11.82, ['item_unrelenting_eye'] = 11.45, ['item_fallen_sky'] = 10.05, ['item_demonicon'] = 5.99, ['item_spider_legs'] = 3.48, ['item_divine_regalia'] = 1.5},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 36.17, ['item_enhancement_tough'] = 25.94, ['item_enhancement_brawny'] = 20.84, ['item_enhancement_quickened'] = 9.36, ['item_enhancement_mystical'] = 7.68},
@@ -1113,7 +1113,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 49.27, ['item_mana_draught'] = 15.58, ['item_misericorde'] = 13.05, ['item_essence_ring'] = 8.5, ['item_poor_mans_shield'] = 8.33, ['item_pogo_stick'] = 5.27},
            [3] = {['item_whisper_of_the_dread'] = 39.31, ['item_gunpowder_gauntlets'] = 34.45, ['item_gale_guard'] = 12.1, ['item_psychic_headband'] = 9.35, ['item_jidi_pollen_bag'] = 4.79},
            [4] = {['item_giant_maul'] = 32.2, ['item_magnifying_monocle'] = 26.53, ['item_dezun_bloodrite'] = 15.44, ['item_outworld_staff'] = 12.44, ['item_pyrrhic_cloak'] = 8.9, ['item_crippling_crossbow'] = 4.5},
-           [5] = {['item_helm_of_the_undying'] = 23.59, ['item_fallen_sky'] = 18.34, ['item_demonicon'] = 16.35, ['item_desolator_2'] = 13.47, ['item_minotaur_horn'] = 10.73, ['item_unrelenting_eye'] = 7.84, ['item_spider_legs'] = 6.21, ['item_divine_regalia'] = 3.47},
+           [5] = {['item_helm_of_the_undying'] = 23.59, ['item_fallen_sky'] = 18.34, ['item_demonicon'] = 16.35, ['item_mind_breaker'] = 13.47, ['item_minotaur_horn'] = 10.73, ['item_unrelenting_eye'] = 7.84, ['item_spider_legs'] = 6.21, ['item_divine_regalia'] = 3.47},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 36.33, ['item_enhancement_quickened'] = 28.03, ['item_enhancement_tough'] = 14.56, ['item_enhancement_brawny'] = 13.92, ['item_enhancement_alert'] = 7.16},
@@ -1129,7 +1129,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 31.36, ['item_misericorde'] = 28.12, ['item_essence_ring'] = 21.15, ['item_pogo_stick'] = 9.83, ['item_poor_mans_shield'] = 7.41, ['item_mana_draught'] = 2.12},
            [3] = {['item_gunpowder_gauntlets'] = 36.54, ['item_whisper_of_the_dread'] = 31.05, ['item_gale_guard'] = 17.61, ['item_psychic_headband'] = 13.18, ['item_jidi_pollen_bag'] = 1.62},
            [4] = {['item_giant_maul'] = 32.46, ['item_magnifying_monocle'] = 30.83, ['item_outworld_staff'] = 13.63, ['item_dezun_bloodrite'] = 9.6, ['item_crippling_crossbow'] = 9.34, ['item_pyrrhic_cloak'] = 4.14},
-           [5] = {['item_helm_of_the_undying'] = 31.35, ['item_desolator_2'] = 18.53, ['item_fallen_sky'] = 12.43, ['item_minotaur_horn'] = 10.63, ['item_unrelenting_eye'] = 8.29, ['item_spider_legs'] = 7.5, ['item_demonicon'] = 6.71, ['item_divine_regalia'] = 4.56},
+           [5] = {['item_helm_of_the_undying'] = 31.35, ['item_mind_breaker'] = 18.53, ['item_fallen_sky'] = 12.43, ['item_minotaur_horn'] = 10.63, ['item_unrelenting_eye'] = 8.29, ['item_spider_legs'] = 7.5, ['item_demonicon'] = 6.71, ['item_divine_regalia'] = 4.56},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 48.89, ['item_enhancement_quickened'] = 27.14, ['item_enhancement_mystical'] = 9.56, ['item_enhancement_brawny'] = 7.99, ['item_enhancement_tough'] = 6.42},
@@ -1145,7 +1145,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 54.85, ['item_poor_mans_shield'] = 14.44, ['item_mana_draught'] = 11.55, ['item_essence_ring'] = 9.33, ['item_pogo_stick'] = 5.91, ['item_misericorde'] = 3.91},
            [3] = {['item_whisper_of_the_dread'] = 31.04, ['item_gale_guard'] = 22.86, ['item_gunpowder_gauntlets'] = 22.73, ['item_psychic_headband'] = 15.99, ['item_jidi_pollen_bag'] = 7.38},
            [4] = {['item_magnifying_monocle'] = 33.74, ['item_giant_maul'] = 20.82, ['item_dezun_bloodrite'] = 15.42, ['item_pyrrhic_cloak'] = 15.28, ['item_outworld_staff'] = 11.46, ['item_crippling_crossbow'] = 3.28},
-           [5] = {['item_helm_of_the_undying'] = 28.85, ['item_demonicon'] = 14.53, ['item_fallen_sky'] = 14.36, ['item_minotaur_horn'] = 12.47, ['item_unrelenting_eye'] = 11.51, ['item_desolator_2'] = 9.83, ['item_spider_legs'] = 7.05, ['item_divine_regalia'] = 1.39},
+           [5] = {['item_helm_of_the_undying'] = 28.85, ['item_demonicon'] = 14.53, ['item_fallen_sky'] = 14.36, ['item_minotaur_horn'] = 12.47, ['item_unrelenting_eye'] = 11.51, ['item_mind_breaker'] = 9.83, ['item_spider_legs'] = 7.05, ['item_divine_regalia'] = 1.39},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 32.81, ['item_enhancement_brawny'] = 30.89, ['item_enhancement_quickened'] = 18.28, ['item_enhancement_tough'] = 11.17, ['item_enhancement_alert'] = 6.84},
@@ -1161,7 +1161,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 29.95, ['item_misericorde'] = 19.43, ['item_mana_draught'] = 15.82, ['item_essence_ring'] = 14.33, ['item_searing_signet'] = 12.33, ['item_pogo_stick'] = 8.15},
            [3] = {['item_gunpowder_gauntlets'] = 49.11, ['item_gale_guard'] = 26.98, ['item_jidi_pollen_bag'] = 9.78, ['item_whisper_of_the_dread'] = 7.65, ['item_psychic_headband'] = 6.49},
            [4] = {['item_giant_maul'] = 41.11, ['item_pyrrhic_cloak'] = 21.75, ['item_magnifying_monocle'] = 11.93, ['item_dezun_bloodrite'] = 10.87, ['item_outworld_staff'] = 8.94, ['item_crippling_crossbow'] = 5.4},
-           [5] = {['item_helm_of_the_undying'] = 27.79, ['item_desolator_2'] = 16.37, ['item_fallen_sky'] = 16.02, ['item_minotaur_horn'] = 12.65, ['item_unrelenting_eye'] = 10.35, ['item_demonicon'] = 10.08, ['item_spider_legs'] = 5.56, ['item_divine_regalia'] = 1.17},
+           [5] = {['item_helm_of_the_undying'] = 27.79, ['item_mind_breaker'] = 16.37, ['item_fallen_sky'] = 16.02, ['item_minotaur_horn'] = 12.65, ['item_unrelenting_eye'] = 10.35, ['item_demonicon'] = 10.08, ['item_spider_legs'] = 5.56, ['item_divine_regalia'] = 1.17},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 27.15, ['item_enhancement_tough'] = 25.77, ['item_enhancement_mystical'] = 18.33, ['item_enhancement_quickened'] = 16.64, ['item_enhancement_alert'] = 12.11},
@@ -1177,7 +1177,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 37.83, ['item_mana_draught'] = 29.43, ['item_essence_ring'] = 14.62, ['item_pogo_stick'] = 13.14, ['item_poor_mans_shield'] = 4.13, ['item_misericorde'] = 0.85},
            [3] = {['item_psychic_headband'] = 33.38, ['item_gale_guard'] = 29.55, ['item_whisper_of_the_dread'] = 28.3, ['item_jidi_pollen_bag'] = 5.98, ['item_gunpowder_gauntlets'] = 2.78},
            [4] = {['item_magnifying_monocle'] = 47.39, ['item_outworld_staff'] = 23.42, ['item_dezun_bloodrite'] = 18.72, ['item_pyrrhic_cloak'] = 4.93, ['item_crippling_crossbow'] = 2.98, ['item_giant_maul'] = 2.57},
-           [5] = {['item_helm_of_the_undying'] = 30.93, ['item_demonicon'] = 22.28, ['item_fallen_sky'] = 17.41, ['item_spider_legs'] = 10.8, ['item_minotaur_horn'] = 9.8, ['item_unrelenting_eye'] = 6.22, ['item_desolator_2'] = 1.58, ['item_divine_regalia'] = 0.97},
+           [5] = {['item_helm_of_the_undying'] = 30.93, ['item_demonicon'] = 22.28, ['item_fallen_sky'] = 17.41, ['item_spider_legs'] = 10.8, ['item_minotaur_horn'] = 9.8, ['item_unrelenting_eye'] = 6.22, ['item_mind_breaker'] = 1.58, ['item_divine_regalia'] = 0.97},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 47.17, ['item_enhancement_quickened'] = 32.65, ['item_enhancement_brawny'] = 14.97, ['item_enhancement_tough'] = 2.8, ['item_enhancement_alert'] = 2.41},
@@ -1193,7 +1193,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 38.22, ['item_poor_mans_shield'] = 19.41, ['item_mana_draught'] = 13.57, ['item_essence_ring'] = 11.94, ['item_searing_signet'] = 11.53, ['item_pogo_stick'] = 5.33},
            [3] = {['item_gunpowder_gauntlets'] = 49.36, ['item_gale_guard'] = 30.88, ['item_jidi_pollen_bag'] = 9.12, ['item_whisper_of_the_dread'] = 7.32, ['item_psychic_headband'] = 3.32},
            [4] = {['item_giant_maul'] = 37.3, ['item_dezun_bloodrite'] = 19.13, ['item_pyrrhic_cloak'] = 16.67, ['item_outworld_staff'] = 13.9, ['item_magnifying_monocle'] = 6.92, ['item_crippling_crossbow'] = 6.09},
-           [5] = {['item_desolator_2'] = 27.35, ['item_helm_of_the_undying'] = 19.97, ['item_fallen_sky'] = 19.37, ['item_minotaur_horn'] = 9.54, ['item_demonicon'] = 8.15, ['item_unrelenting_eye'] = 7.37, ['item_spider_legs'] = 6.16, ['item_divine_regalia'] = 2.1},
+           [5] = {['item_mind_breaker'] = 27.35, ['item_helm_of_the_undying'] = 19.97, ['item_fallen_sky'] = 19.37, ['item_minotaur_horn'] = 9.54, ['item_demonicon'] = 8.15, ['item_unrelenting_eye'] = 7.37, ['item_spider_legs'] = 6.16, ['item_divine_regalia'] = 2.1},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_tough'] = 31.87, ['item_enhancement_brawny'] = 24.19, ['item_enhancement_mystical'] = 20.71, ['item_enhancement_quickened'] = 12.76, ['item_enhancement_alert'] = 10.47},
@@ -1209,7 +1209,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 54.48, ['item_poor_mans_shield'] = 24.9, ['item_searing_signet'] = 8.13, ['item_essence_ring'] = 5.77, ['item_mana_draught'] = 4.91, ['item_pogo_stick'] = 1.81},
            [3] = {['item_gunpowder_gauntlets'] = 73.88, ['item_gale_guard'] = 14.58, ['item_jidi_pollen_bag'] = 6.2, ['item_whisper_of_the_dread'] = 3.13, ['item_psychic_headband'] = 2.22},
            [4] = {['item_giant_maul'] = 56.84, ['item_crippling_crossbow'] = 11.63, ['item_magnifying_monocle'] = 11.27, ['item_pyrrhic_cloak'] = 9.43, ['item_outworld_staff'] = 8.27, ['item_dezun_bloodrite'] = 2.56},
-           [5] = {['item_desolator_2'] = 35.46, ['item_helm_of_the_undying'] = 24.86, ['item_unrelenting_eye'] = 10.43, ['item_minotaur_horn'] = 10.32, ['item_fallen_sky'] = 7.62, ['item_divine_regalia'] = 4.38, ['item_spider_legs'] = 3.97, ['item_demonicon'] = 2.96},
+           [5] = {['item_mind_breaker'] = 35.46, ['item_helm_of_the_undying'] = 24.86, ['item_unrelenting_eye'] = 10.43, ['item_minotaur_horn'] = 10.32, ['item_fallen_sky'] = 7.62, ['item_divine_regalia'] = 4.38, ['item_spider_legs'] = 3.97, ['item_demonicon'] = 2.96},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 41.39, ['item_enhancement_tough'] = 23.55, ['item_enhancement_brawny'] = 22.2, ['item_enhancement_mystical'] = 6.48, ['item_enhancement_quickened'] = 6.38},
@@ -1225,7 +1225,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 59.54, ['item_poor_mans_shield'] = 22.2, ['item_searing_signet'] = 6.46, ['item_essence_ring'] = 5.39, ['item_mana_draught'] = 4.55, ['item_pogo_stick'] = 1.86},
            [3] = {['item_gunpowder_gauntlets'] = 74.23, ['item_gale_guard'] = 15.5, ['item_jidi_pollen_bag'] = 5.66, ['item_whisper_of_the_dread'] = 2.41, ['item_psychic_headband'] = 2.21},
            [4] = {['item_giant_maul'] = 57.62, ['item_crippling_crossbow'] = 11.45, ['item_magnifying_monocle'] = 10.8, ['item_pyrrhic_cloak'] = 8.92, ['item_outworld_staff'] = 8.19, ['item_dezun_bloodrite'] = 3.02},
-           [5] = {['item_desolator_2'] = 37.82, ['item_helm_of_the_undying'] = 28.99, ['item_minotaur_horn'] = 10.27, ['item_unrelenting_eye'] = 8.79, ['item_fallen_sky'] = 4.79, ['item_spider_legs'] = 3.98, ['item_divine_regalia'] = 3.33, ['item_demonicon'] = 2.01},
+           [5] = {['item_mind_breaker'] = 37.82, ['item_helm_of_the_undying'] = 28.99, ['item_minotaur_horn'] = 10.27, ['item_unrelenting_eye'] = 8.79, ['item_fallen_sky'] = 4.79, ['item_spider_legs'] = 3.98, ['item_divine_regalia'] = 3.33, ['item_demonicon'] = 2.01},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 43.25, ['item_enhancement_tough'] = 32.14, ['item_enhancement_brawny'] = 13.42, ['item_enhancement_quickened'] = 6, ['item_enhancement_mystical'] = 5.19},
@@ -1241,7 +1241,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 53.77, ['item_essence_ring'] = 19.47, ['item_poor_mans_shield'] = 13.48, ['item_pogo_stick'] = 5.81, ['item_mana_draught'] = 5.44, ['item_misericorde'] = 2.03},
            [3] = {['item_whisper_of_the_dread'] = 44.8, ['item_gale_guard'] = 22.53, ['item_jidi_pollen_bag'] = 16.51, ['item_psychic_headband'] = 8.87, ['item_gunpowder_gauntlets'] = 7.3},
            [4] = {['item_dezun_bloodrite'] = 37.94, ['item_magnifying_monocle'] = 20.56, ['item_outworld_staff'] = 17.85, ['item_pyrrhic_cloak'] = 13.32, ['item_giant_maul'] = 7.17, ['item_crippling_crossbow'] = 3.15},
-           [5] = {['item_helm_of_the_undying'] = 26.26, ['item_fallen_sky'] = 22.68, ['item_demonicon'] = 18.73, ['item_minotaur_horn'] = 13.3, ['item_unrelenting_eye'] = 9.04, ['item_spider_legs'] = 5.03, ['item_desolator_2'] = 2.89, ['item_divine_regalia'] = 2.06},
+           [5] = {['item_helm_of_the_undying'] = 26.26, ['item_fallen_sky'] = 22.68, ['item_demonicon'] = 18.73, ['item_minotaur_horn'] = 13.3, ['item_unrelenting_eye'] = 9.04, ['item_spider_legs'] = 5.03, ['item_mind_breaker'] = 2.89, ['item_divine_regalia'] = 2.06},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 46.65, ['item_enhancement_mystical'] = 22.85, ['item_enhancement_quickened'] = 18.48, ['item_enhancement_tough'] = 9.54, ['item_enhancement_alert'] = 2.48},
@@ -1257,7 +1257,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 31.91, ['item_poor_mans_shield'] = 30.33, ['item_essence_ring'] = 14.06, ['item_mana_draught'] = 12.62, ['item_pogo_stick'] = 6.14, ['item_misericorde'] = 4.94},
            [3] = {['item_gale_guard'] = 36.13, ['item_whisper_of_the_dread'] = 27.51, ['item_gunpowder_gauntlets'] = 17.45, ['item_jidi_pollen_bag'] = 15.61, ['item_psychic_headband'] = 3.29},
            [4] = {['item_dezun_bloodrite'] = 32.79, ['item_pyrrhic_cloak'] = 30.64, ['item_giant_maul'] = 15.84, ['item_outworld_staff'] = 10.02, ['item_magnifying_monocle'] = 7.69, ['item_crippling_crossbow'] = 3.01},
-           [5] = {['item_helm_of_the_undying'] = 27.95, ['item_fallen_sky'] = 18.02, ['item_minotaur_horn'] = 14.94, ['item_unrelenting_eye'] = 14.21, ['item_spider_legs'] = 12.17, ['item_demonicon'] = 6.98, ['item_desolator_2'] = 4.67, ['item_divine_regalia'] = 1.05},
+           [5] = {['item_helm_of_the_undying'] = 27.95, ['item_fallen_sky'] = 18.02, ['item_minotaur_horn'] = 14.94, ['item_unrelenting_eye'] = 14.21, ['item_spider_legs'] = 12.17, ['item_demonicon'] = 6.98, ['item_mind_breaker'] = 4.67, ['item_divine_regalia'] = 1.05},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 36, ['item_enhancement_quickened'] = 23.77, ['item_enhancement_tough'] = 19.82, ['item_enhancement_mystical'] = 18.09, ['item_enhancement_alert'] = 2.32},
@@ -1273,7 +1273,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 51.46, ['item_misericorde'] = 19.22, ['item_mana_draught'] = 13.08, ['item_essence_ring'] = 8.45, ['item_pogo_stick'] = 4.11, ['item_poor_mans_shield'] = 3.68},
            [3] = {['item_gunpowder_gauntlets'] = 40.85, ['item_whisper_of_the_dread'] = 34.73, ['item_gale_guard'] = 12.3, ['item_psychic_headband'] = 8.78, ['item_jidi_pollen_bag'] = 3.34},
            [4] = {['item_giant_maul'] = 36.24, ['item_magnifying_monocle'] = 19.91, ['item_dezun_bloodrite'] = 18.52, ['item_outworld_staff'] = 16.9, ['item_crippling_crossbow'] = 6.46, ['item_pyrrhic_cloak'] = 1.96},
-           [5] = {['item_desolator_2'] = 35.87, ['item_helm_of_the_undying'] = 21.11, ['item_fallen_sky'] = 15.1, ['item_minotaur_horn'] = 9.01, ['item_demonicon'] = 6.23, ['item_divine_regalia'] = 5.61, ['item_unrelenting_eye'] = 4.49, ['item_spider_legs'] = 2.57},
+           [5] = {['item_mind_breaker'] = 35.87, ['item_helm_of_the_undying'] = 21.11, ['item_fallen_sky'] = 15.1, ['item_minotaur_horn'] = 9.01, ['item_demonicon'] = 6.23, ['item_divine_regalia'] = 5.61, ['item_unrelenting_eye'] = 4.49, ['item_spider_legs'] = 2.57},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 39.06, ['item_enhancement_mystical'] = 23.56, ['item_enhancement_tough'] = 14.88, ['item_enhancement_quickened'] = 12.77, ['item_enhancement_brawny'] = 9.73},
@@ -1289,7 +1289,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 34.12, ['item_essence_ring'] = 20.64, ['item_searing_signet'] = 19.76, ['item_pogo_stick'] = 11.87, ['item_mana_draught'] = 10, ['item_misericorde'] = 3.61},
            [3] = {['item_gale_guard'] = 36.98, ['item_whisper_of_the_dread'] = 18.48, ['item_jidi_pollen_bag'] = 17.14, ['item_gunpowder_gauntlets'] = 14.27, ['item_psychic_headband'] = 13.13},
            [4] = {['item_pyrrhic_cloak'] = 29.08, ['item_magnifying_monocle'] = 22.27, ['item_dezun_bloodrite'] = 19.31, ['item_outworld_staff'] = 13.47, ['item_giant_maul'] = 13.4, ['item_crippling_crossbow'] = 2.47},
-           [5] = {['item_helm_of_the_undying'] = 27.54, ['item_fallen_sky'] = 18.69, ['item_minotaur_horn'] = 15.43, ['item_unrelenting_eye'] = 13.16, ['item_demonicon'] = 11.82, ['item_spider_legs'] = 8.05, ['item_desolator_2'] = 4.46, ['item_divine_regalia'] = 0.85},
+           [5] = {['item_helm_of_the_undying'] = 27.54, ['item_fallen_sky'] = 18.69, ['item_minotaur_horn'] = 15.43, ['item_unrelenting_eye'] = 13.16, ['item_demonicon'] = 11.82, ['item_spider_legs'] = 8.05, ['item_mind_breaker'] = 4.46, ['item_divine_regalia'] = 0.85},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 41.47, ['item_enhancement_mystical'] = 24.82, ['item_enhancement_tough'] = 16.82, ['item_enhancement_quickened'] = 14.32, ['item_enhancement_alert'] = 2.57},
@@ -1305,7 +1305,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 50.33, ['item_mana_draught'] = 21.04, ['item_essence_ring'] = 13.37, ['item_pogo_stick'] = 8.18, ['item_poor_mans_shield'] = 5.48, ['item_misericorde'] = 1.61},
            [3] = {['item_whisper_of_the_dread'] = 45.48, ['item_gale_guard'] = 22.87, ['item_psychic_headband'] = 22.2, ['item_jidi_pollen_bag'] = 4.97, ['item_gunpowder_gauntlets'] = 4.49},
            [4] = {['item_magnifying_monocle'] = 43.82, ['item_dezun_bloodrite'] = 25.42, ['item_outworld_staff'] = 18.44, ['item_pyrrhic_cloak'] = 5.98, ['item_giant_maul'] = 3.87, ['item_crippling_crossbow'] = 2.47},
-           [5] = {['item_helm_of_the_undying'] = 26.96, ['item_demonicon'] = 23.5, ['item_fallen_sky'] = 17.05, ['item_minotaur_horn'] = 10.49, ['item_spider_legs'] = 9.66, ['item_unrelenting_eye'] = 7.95, ['item_desolator_2'] = 2.45, ['item_divine_regalia'] = 1.94},
+           [5] = {['item_helm_of_the_undying'] = 26.96, ['item_demonicon'] = 23.5, ['item_fallen_sky'] = 17.05, ['item_minotaur_horn'] = 10.49, ['item_spider_legs'] = 9.66, ['item_unrelenting_eye'] = 7.95, ['item_mind_breaker'] = 2.45, ['item_divine_regalia'] = 1.94},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 47.55, ['item_enhancement_quickened'] = 28.12, ['item_enhancement_brawny'] = 18.36, ['item_enhancement_tough'] = 3.39, ['item_enhancement_alert'] = 2.6},
@@ -1321,7 +1321,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 55.01, ['item_mana_draught'] = 17.25, ['item_essence_ring'] = 10.68, ['item_misericorde'] = 9.55, ['item_poor_mans_shield'] = 5.28, ['item_pogo_stick'] = 2.23},
            [3] = {['item_whisper_of_the_dread'] = 46.91, ['item_gunpowder_gauntlets'] = 19.95, ['item_gale_guard'] = 19.85, ['item_psychic_headband'] = 8.57, ['item_jidi_pollen_bag'] = 4.72},
            [4] = {['item_dezun_bloodrite'] = 27.08, ['item_magnifying_monocle'] = 22.26, ['item_giant_maul'] = 18.14, ['item_outworld_staff'] = 16.24, ['item_pyrrhic_cloak'] = 12.26, ['item_crippling_crossbow'] = 4.01},
-           [5] = {['item_helm_of_the_undying'] = 28.67, ['item_fallen_sky'] = 16.23, ['item_desolator_2'] = 13.94, ['item_minotaur_horn'] = 12.88, ['item_demonicon'] = 11.4, ['item_unrelenting_eye'] = 8.55, ['item_divine_regalia'] = 4.43, ['item_spider_legs'] = 3.89},
+           [5] = {['item_helm_of_the_undying'] = 28.67, ['item_fallen_sky'] = 16.23, ['item_mind_breaker'] = 13.94, ['item_minotaur_horn'] = 12.88, ['item_demonicon'] = 11.4, ['item_unrelenting_eye'] = 8.55, ['item_divine_regalia'] = 4.43, ['item_spider_legs'] = 3.89},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 40.79, ['item_enhancement_brawny'] = 19.08, ['item_enhancement_quickened'] = 15.44, ['item_enhancement_alert'] = 13.93, ['item_enhancement_tough'] = 10.77},
@@ -1337,7 +1337,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 32.62, ['item_searing_signet'] = 26.65, ['item_essence_ring'] = 21.03, ['item_mana_draught'] = 9.26, ['item_pogo_stick'] = 7.67, ['item_misericorde'] = 2.77},
            [3] = {['item_gale_guard'] = 44.51, ['item_jidi_pollen_bag'] = 21.57, ['item_gunpowder_gauntlets'] = 15.64, ['item_whisper_of_the_dread'] = 9.42, ['item_psychic_headband'] = 8.86},
            [4] = {['item_pyrrhic_cloak'] = 37.44, ['item_outworld_staff'] = 18.58, ['item_giant_maul'] = 16.68, ['item_dezun_bloodrite'] = 15.04, ['item_magnifying_monocle'] = 8.15, ['item_crippling_crossbow'] = 4.11},
-           [5] = {['item_helm_of_the_undying'] = 24.47, ['item_fallen_sky'] = 20.5, ['item_demonicon'] = 15.34, ['item_minotaur_horn'] = 13.65, ['item_unrelenting_eye'] = 11.6, ['item_spider_legs'] = 7.4, ['item_desolator_2'] = 5.86, ['item_divine_regalia'] = 1.18},
+           [5] = {['item_helm_of_the_undying'] = 24.47, ['item_fallen_sky'] = 20.5, ['item_demonicon'] = 15.34, ['item_minotaur_horn'] = 13.65, ['item_unrelenting_eye'] = 11.6, ['item_spider_legs'] = 7.4, ['item_mind_breaker'] = 5.86, ['item_divine_regalia'] = 1.18},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 37.3, ['item_enhancement_tough'] = 23.57, ['item_enhancement_mystical'] = 21.75, ['item_enhancement_quickened'] = 15, ['item_enhancement_alert'] = 2.37},
@@ -1353,7 +1353,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 28.95, ['item_searing_signet'] = 28.18, ['item_poor_mans_shield'] = 19.6, ['item_essence_ring'] = 12.57, ['item_mana_draught'] = 7.43, ['item_pogo_stick'] = 3.27},
            [3] = {['item_gunpowder_gauntlets'] = 39.37, ['item_gale_guard'] = 36.53, ['item_whisper_of_the_dread'] = 12.46, ['item_jidi_pollen_bag'] = 6.89, ['item_psychic_headband'] = 4.75},
            [4] = {['item_giant_maul'] = 35.11, ['item_pyrrhic_cloak'] = 18.68, ['item_magnifying_monocle'] = 15.68, ['item_dezun_bloodrite'] = 12.02, ['item_crippling_crossbow'] = 9.5, ['item_outworld_staff'] = 9.01},
-           [5] = {['item_desolator_2'] = 26.19, ['item_helm_of_the_undying'] = 25.81, ['item_unrelenting_eye'] = 11.56, ['item_minotaur_horn'] = 11.23, ['item_fallen_sky'] = 9.8, ['item_spider_legs'] = 7.97, ['item_demonicon'] = 5.46, ['item_divine_regalia'] = 1.98},
+           [5] = {['item_mind_breaker'] = 26.19, ['item_helm_of_the_undying'] = 25.81, ['item_unrelenting_eye'] = 11.56, ['item_minotaur_horn'] = 11.23, ['item_fallen_sky'] = 9.8, ['item_spider_legs'] = 7.97, ['item_demonicon'] = 5.46, ['item_divine_regalia'] = 1.98},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 28.44, ['item_enhancement_brawny'] = 21.24, ['item_enhancement_tough'] = 20.86, ['item_enhancement_quickened'] = 16.88, ['item_enhancement_mystical'] = 12.58},
@@ -1369,7 +1369,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 51.35, ['item_poor_mans_shield'] = 18.66, ['item_searing_signet'] = 11.15, ['item_mana_draught'] = 10.26, ['item_essence_ring'] = 5.78, ['item_pogo_stick'] = 2.79},
            [3] = {['item_gunpowder_gauntlets'] = 69.41, ['item_gale_guard'] = 14.84, ['item_jidi_pollen_bag'] = 8.47, ['item_psychic_headband'] = 3.95, ['item_whisper_of_the_dread'] = 3.33},
            [4] = {['item_giant_maul'] = 52.15, ['item_magnifying_monocle'] = 13.64, ['item_dezun_bloodrite'] = 11.92, ['item_crippling_crossbow'] = 9.62, ['item_outworld_staff'] = 8.07, ['item_pyrrhic_cloak'] = 4.6},
-           [5] = {['item_desolator_2'] = 37.29, ['item_helm_of_the_undying'] = 24.54, ['item_minotaur_horn'] = 8.76, ['item_fallen_sky'] = 8.51, ['item_unrelenting_eye'] = 8.08, ['item_demonicon'] = 5.31, ['item_spider_legs'] = 4.08, ['item_divine_regalia'] = 3.42},
+           [5] = {['item_mind_breaker'] = 37.29, ['item_helm_of_the_undying'] = 24.54, ['item_minotaur_horn'] = 8.76, ['item_fallen_sky'] = 8.51, ['item_unrelenting_eye'] = 8.08, ['item_demonicon'] = 5.31, ['item_spider_legs'] = 4.08, ['item_divine_regalia'] = 3.42},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 36.68, ['item_enhancement_tough'] = 25.6, ['item_enhancement_brawny'] = 12.74, ['item_enhancement_mystical'] = 12.52, ['item_enhancement_quickened'] = 12.46},
@@ -1385,7 +1385,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 46.11, ['item_mana_draught'] = 17.55, ['item_pogo_stick'] = 16.45, ['item_essence_ring'] = 14.51, ['item_poor_mans_shield'] = 4.19, ['item_misericorde'] = 1.18},
            [3] = {['item_psychic_headband'] = 31.84, ['item_gale_guard'] = 28.93, ['item_whisper_of_the_dread'] = 27.24, ['item_jidi_pollen_bag'] = 7.67, ['item_gunpowder_gauntlets'] = 4.32},
            [4] = {['item_magnifying_monocle'] = 38.38, ['item_dezun_bloodrite'] = 30.88, ['item_outworld_staff'] = 20.56, ['item_giant_maul'] = 3.5, ['item_pyrrhic_cloak'] = 3.45, ['item_crippling_crossbow'] = 3.25},
-           [5] = {['item_demonicon'] = 27.27, ['item_helm_of_the_undying'] = 25.83, ['item_fallen_sky'] = 17.91, ['item_spider_legs'] = 11.2, ['item_minotaur_horn'] = 8.44, ['item_unrelenting_eye'] = 6.04, ['item_desolator_2'] = 2.4, ['item_divine_regalia'] = 0.9},
+           [5] = {['item_demonicon'] = 27.27, ['item_helm_of_the_undying'] = 25.83, ['item_fallen_sky'] = 17.91, ['item_spider_legs'] = 11.2, ['item_minotaur_horn'] = 8.44, ['item_unrelenting_eye'] = 6.04, ['item_mind_breaker'] = 2.4, ['item_divine_regalia'] = 0.9},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 42.73, ['item_enhancement_quickened'] = 33.07, ['item_enhancement_brawny'] = 18.08, ['item_enhancement_tough'] = 3.29, ['item_enhancement_alert'] = 2.83},
@@ -1401,7 +1401,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 55.14, ['item_mana_draught'] = 17.73, ['item_pogo_stick'] = 11.63, ['item_essence_ring'] = 11.38, ['item_poor_mans_shield'] = 3, ['item_misericorde'] = 1.12},
            [3] = {['item_whisper_of_the_dread'] = 44.74, ['item_psychic_headband'] = 27.82, ['item_gale_guard'] = 19.75, ['item_gunpowder_gauntlets'] = 4.18, ['item_jidi_pollen_bag'] = 3.5},
            [4] = {['item_magnifying_monocle'] = 43.19, ['item_dezun_bloodrite'] = 26.7, ['item_outworld_staff'] = 21.06, ['item_giant_maul'] = 3.54, ['item_pyrrhic_cloak'] = 3.2, ['item_crippling_crossbow'] = 2.29},
-           [5] = {['item_helm_of_the_undying'] = 24.54, ['item_demonicon'] = 22.82, ['item_fallen_sky'] = 22.12, ['item_spider_legs'] = 10.77, ['item_minotaur_horn'] = 9.75, ['item_unrelenting_eye'] = 5.43, ['item_divine_regalia'] = 2.48, ['item_desolator_2'] = 2.1},
+           [5] = {['item_helm_of_the_undying'] = 24.54, ['item_demonicon'] = 22.82, ['item_fallen_sky'] = 22.12, ['item_spider_legs'] = 10.77, ['item_minotaur_horn'] = 9.75, ['item_unrelenting_eye'] = 5.43, ['item_divine_regalia'] = 2.48, ['item_mind_breaker'] = 2.1},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 48.6, ['item_enhancement_quickened'] = 31.63, ['item_enhancement_brawny'] = 13.62, ['item_enhancement_alert'] = 3.13, ['item_enhancement_tough'] = 3.02},
@@ -1417,7 +1417,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 50.7, ['item_poor_mans_shield'] = 17.68, ['item_essence_ring'] = 11.56, ['item_mana_draught'] = 9.31, ['item_misericorde'] = 5.91, ['item_pogo_stick'] = 4.84},
            [3] = {['item_whisper_of_the_dread'] = 32.95, ['item_gunpowder_gauntlets'] = 26.66, ['item_gale_guard'] = 19.52, ['item_jidi_pollen_bag'] = 13.99, ['item_psychic_headband'] = 6.88},
            [4] = {['item_dezun_bloodrite'] = 36.96, ['item_giant_maul'] = 21, ['item_magnifying_monocle'] = 16.11, ['item_pyrrhic_cloak'] = 13.07, ['item_outworld_staff'] = 10.7, ['item_crippling_crossbow'] = 2.16},
-           [5] = {['item_helm_of_the_undying'] = 27.08, ['item_fallen_sky'] = 19.62, ['item_minotaur_horn'] = 12.58, ['item_desolator_2'] = 12.14, ['item_unrelenting_eye'] = 10.23, ['item_demonicon'] = 9.37, ['item_spider_legs'] = 6.41, ['item_divine_regalia'] = 2.58},
+           [5] = {['item_helm_of_the_undying'] = 27.08, ['item_fallen_sky'] = 19.62, ['item_minotaur_horn'] = 12.58, ['item_mind_breaker'] = 12.14, ['item_unrelenting_eye'] = 10.23, ['item_demonicon'] = 9.37, ['item_spider_legs'] = 6.41, ['item_divine_regalia'] = 2.58},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 35.1, ['item_enhancement_mystical'] = 28.75, ['item_enhancement_tough'] = 16.52, ['item_enhancement_quickened'] = 16.47, ['item_enhancement_alert'] = 3.16},
@@ -1433,7 +1433,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 48.87, ['item_mana_draught'] = 15.77, ['item_essence_ring'] = 14.49, ['item_pogo_stick'] = 13.8, ['item_poor_mans_shield'] = 5.4, ['item_misericorde'] = 1.67},
            [3] = {['item_whisper_of_the_dread'] = 30.79, ['item_psychic_headband'] = 30.15, ['item_gale_guard'] = 28.09, ['item_jidi_pollen_bag'] = 6.66, ['item_gunpowder_gauntlets'] = 4.31},
            [4] = {['item_magnifying_monocle'] = 44.03, ['item_outworld_staff'] = 22.57, ['item_dezun_bloodrite'] = 19.94, ['item_pyrrhic_cloak'] = 5.77, ['item_giant_maul'] = 3.96, ['item_crippling_crossbow'] = 3.73},
-           [5] = {['item_demonicon'] = 26.46, ['item_helm_of_the_undying'] = 25.75, ['item_fallen_sky'] = 17.07, ['item_spider_legs'] = 11.09, ['item_minotaur_horn'] = 9.16, ['item_unrelenting_eye'] = 6.35, ['item_desolator_2'] = 3.06, ['item_divine_regalia'] = 1.05},
+           [5] = {['item_demonicon'] = 26.46, ['item_helm_of_the_undying'] = 25.75, ['item_fallen_sky'] = 17.07, ['item_spider_legs'] = 11.09, ['item_minotaur_horn'] = 9.16, ['item_unrelenting_eye'] = 6.35, ['item_mind_breaker'] = 3.06, ['item_divine_regalia'] = 1.05},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 42.46, ['item_enhancement_quickened'] = 32.36, ['item_enhancement_brawny'] = 17.64, ['item_enhancement_tough'] = 3.82, ['item_enhancement_alert'] = 3.73},
@@ -1449,7 +1449,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 42.54, ['item_mana_draught'] = 18.55, ['item_pogo_stick'] = 15.48, ['item_essence_ring'] = 14.55, ['item_poor_mans_shield'] = 6.94, ['item_misericorde'] = 1.93},
            [3] = {['item_psychic_headband'] = 33.3, ['item_gale_guard'] = 30.02, ['item_whisper_of_the_dread'] = 23.19, ['item_jidi_pollen_bag'] = 6.84, ['item_gunpowder_gauntlets'] = 6.64},
            [4] = {['item_magnifying_monocle'] = 45.45, ['item_outworld_staff'] = 21.88, ['item_dezun_bloodrite'] = 17.95, ['item_pyrrhic_cloak'] = 5.82, ['item_giant_maul'] = 5.66, ['item_crippling_crossbow'] = 3.24},
-           [5] = {['item_helm_of_the_undying'] = 28.07, ['item_demonicon'] = 25.16, ['item_fallen_sky'] = 15.14, ['item_spider_legs'] = 10.46, ['item_minotaur_horn'] = 8.71, ['item_unrelenting_eye'] = 7.66, ['item_desolator_2'] = 4.04, ['item_divine_regalia'] = 0.75},
+           [5] = {['item_helm_of_the_undying'] = 28.07, ['item_demonicon'] = 25.16, ['item_fallen_sky'] = 15.14, ['item_spider_legs'] = 10.46, ['item_minotaur_horn'] = 8.71, ['item_unrelenting_eye'] = 7.66, ['item_mind_breaker'] = 4.04, ['item_divine_regalia'] = 0.75},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 40.36, ['item_enhancement_quickened'] = 33.43, ['item_enhancement_brawny'] = 18.15, ['item_enhancement_tough'] = 4.16, ['item_enhancement_alert'] = 3.9},
@@ -1465,7 +1465,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 26.96, ['item_mana_draught'] = 25.68, ['item_searing_signet'] = 21.44, ['item_essence_ring'] = 18.1, ['item_pogo_stick'] = 4.82, ['item_misericorde'] = 3},
            [3] = {['item_gale_guard'] = 35.99, ['item_whisper_of_the_dread'] = 35.08, ['item_jidi_pollen_bag'] = 11.31, ['item_gunpowder_gauntlets'] = 10.55, ['item_psychic_headband'] = 7.06},
            [4] = {['item_pyrrhic_cloak'] = 32.28, ['item_dezun_bloodrite'] = 26.85, ['item_outworld_staff'] = 16.07, ['item_magnifying_monocle'] = 11.63, ['item_giant_maul'] = 10.54, ['item_crippling_crossbow'] = 2.64},
-           [5] = {['item_helm_of_the_undying'] = 25.71, ['item_fallen_sky'] = 21.32, ['item_minotaur_horn'] = 19.06, ['item_unrelenting_eye'] = 13.71, ['item_demonicon'] = 9.97, ['item_spider_legs'] = 5.18, ['item_desolator_2'] = 3.45, ['item_divine_regalia'] = 1.59},
+           [5] = {['item_helm_of_the_undying'] = 25.71, ['item_fallen_sky'] = 21.32, ['item_minotaur_horn'] = 19.06, ['item_unrelenting_eye'] = 13.71, ['item_demonicon'] = 9.97, ['item_spider_legs'] = 5.18, ['item_mind_breaker'] = 3.45, ['item_divine_regalia'] = 1.59},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 35.36, ['item_enhancement_mystical'] = 35.02, ['item_enhancement_tough'] = 14.46, ['item_enhancement_quickened'] = 13.63, ['item_enhancement_alert'] = 1.54},
@@ -1481,7 +1481,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 55.47, ['item_mana_draught'] = 13.48, ['item_misericorde'] = 11.48, ['item_essence_ring'] = 8.59, ['item_pogo_stick'] = 6.65, ['item_poor_mans_shield'] = 4.34},
            [3] = {['item_whisper_of_the_dread'] = 32.66, ['item_gunpowder_gauntlets'] = 22.55, ['item_gale_guard'] = 21.44, ['item_psychic_headband'] = 20.08, ['item_jidi_pollen_bag'] = 3.28},
            [4] = {['item_magnifying_monocle'] = 35.66, ['item_giant_maul'] = 22.24, ['item_dezun_bloodrite'] = 15.24, ['item_outworld_staff'] = 15.18, ['item_crippling_crossbow'] = 8.81, ['item_pyrrhic_cloak'] = 2.87},
-           [5] = {['item_helm_of_the_undying'] = 30.23, ['item_desolator_2'] = 19.6, ['item_demonicon'] = 15.61, ['item_fallen_sky'] = 8.64, ['item_minotaur_horn'] = 8.5, ['item_spider_legs'] = 7.82, ['item_unrelenting_eye'] = 6.66, ['item_divine_regalia'] = 2.95},
+           [5] = {['item_helm_of_the_undying'] = 30.23, ['item_mind_breaker'] = 19.6, ['item_demonicon'] = 15.61, ['item_fallen_sky'] = 8.64, ['item_minotaur_horn'] = 8.5, ['item_spider_legs'] = 7.82, ['item_unrelenting_eye'] = 6.66, ['item_divine_regalia'] = 2.95},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 31.84, ['item_enhancement_mystical'] = 29.04, ['item_enhancement_quickened'] = 22.72, ['item_enhancement_brawny'] = 10.63, ['item_enhancement_tough'] = 5.77},
@@ -1497,7 +1497,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 48.93, ['item_poor_mans_shield'] = 30.56, ['item_searing_signet'] = 6.77, ['item_essence_ring'] = 6.23, ['item_pogo_stick'] = 3.92, ['item_mana_draught'] = 3.59},
            [3] = {['item_gunpowder_gauntlets'] = 72.67, ['item_gale_guard'] = 17.09, ['item_jidi_pollen_bag'] = 7.71, ['item_whisper_of_the_dread'] = 1.39, ['item_psychic_headband'] = 1.14},
            [4] = {['item_giant_maul'] = 53.8, ['item_pyrrhic_cloak'] = 24.04, ['item_crippling_crossbow'] = 8.22, ['item_magnifying_monocle'] = 5.98, ['item_outworld_staff'] = 5.27, ['item_dezun_bloodrite'] = 2.7},
-           [5] = {['item_desolator_2'] = 34.82, ['item_helm_of_the_undying'] = 20.25, ['item_unrelenting_eye'] = 11.71, ['item_minotaur_horn'] = 10.92, ['item_fallen_sky'] = 9.18, ['item_demonicon'] = 5.86, ['item_spider_legs'] = 4.43, ['item_divine_regalia'] = 2.83},
+           [5] = {['item_mind_breaker'] = 34.82, ['item_helm_of_the_undying'] = 20.25, ['item_unrelenting_eye'] = 11.71, ['item_minotaur_horn'] = 10.92, ['item_fallen_sky'] = 9.18, ['item_demonicon'] = 5.86, ['item_spider_legs'] = 4.43, ['item_divine_regalia'] = 2.83},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 37.78, ['item_enhancement_tough'] = 30.53, ['item_enhancement_brawny'] = 18.72, ['item_enhancement_quickened'] = 7.94, ['item_enhancement_mystical'] = 5.02},
@@ -1513,7 +1513,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 51.17, ['item_mana_draught'] = 29.57, ['item_pogo_stick'] = 6.58, ['item_essence_ring'] = 6.51, ['item_poor_mans_shield'] = 3.56, ['item_misericorde'] = 2.61},
            [3] = {['item_whisper_of_the_dread'] = 51.63, ['item_psychic_headband'] = 21.47, ['item_gale_guard'] = 16.49, ['item_gunpowder_gauntlets'] = 7.35, ['item_jidi_pollen_bag'] = 3.06},
            [4] = {['item_magnifying_monocle'] = 42.44, ['item_dezun_bloodrite'] = 25.89, ['item_outworld_staff'] = 17.06, ['item_giant_maul'] = 6.61, ['item_pyrrhic_cloak'] = 4.53, ['item_crippling_crossbow'] = 3.47},
-           [5] = {['item_helm_of_the_undying'] = 31.12, ['item_demonicon'] = 18.84, ['item_fallen_sky'] = 14.67, ['item_spider_legs'] = 9.1, ['item_minotaur_horn'] = 8.95, ['item_unrelenting_eye'] = 8.29, ['item_desolator_2'] = 5.02, ['item_divine_regalia'] = 4.03},
+           [5] = {['item_helm_of_the_undying'] = 31.12, ['item_demonicon'] = 18.84, ['item_fallen_sky'] = 14.67, ['item_spider_legs'] = 9.1, ['item_minotaur_horn'] = 8.95, ['item_unrelenting_eye'] = 8.29, ['item_mind_breaker'] = 5.02, ['item_divine_regalia'] = 4.03},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 49.92, ['item_enhancement_quickened'] = 31.73, ['item_enhancement_brawny'] = 10.98, ['item_enhancement_tough'] = 3.83, ['item_enhancement_alert'] = 3.54},
@@ -1529,7 +1529,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 39.59, ['item_poor_mans_shield'] = 31.16, ['item_essence_ring'] = 10.24, ['item_mana_draught'] = 8, ['item_searing_signet'] = 6.32, ['item_pogo_stick'] = 4.7},
            [3] = {['item_gunpowder_gauntlets'] = 61.18, ['item_gale_guard'] = 26.96, ['item_jidi_pollen_bag'] = 7.11, ['item_whisper_of_the_dread'] = 2.67, ['item_psychic_headband'] = 2.08},
            [4] = {['item_giant_maul'] = 47.87, ['item_pyrrhic_cloak'] = 20.04, ['item_dezun_bloodrite'] = 11.45, ['item_outworld_staff'] = 7.38, ['item_crippling_crossbow'] = 6.72, ['item_magnifying_monocle'] = 6.54},
-           [5] = {['item_desolator_2'] = 29.76, ['item_helm_of_the_undying'] = 26.96, ['item_minotaur_horn'] = 11.62, ['item_unrelenting_eye'] = 11.24, ['item_fallen_sky'] = 9.48, ['item_spider_legs'] = 5.33, ['item_demonicon'] = 4.32, ['item_divine_regalia'] = 1.3},
+           [5] = {['item_mind_breaker'] = 29.76, ['item_helm_of_the_undying'] = 26.96, ['item_minotaur_horn'] = 11.62, ['item_unrelenting_eye'] = 11.24, ['item_fallen_sky'] = 9.48, ['item_spider_legs'] = 5.33, ['item_demonicon'] = 4.32, ['item_divine_regalia'] = 1.3},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 36.2, ['item_enhancement_tough'] = 25.22, ['item_enhancement_brawny'] = 21.04, ['item_enhancement_quickened'] = 9.36, ['item_enhancement_mystical'] = 8.18},
@@ -1545,7 +1545,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 46.33, ['item_poor_mans_shield'] = 23.25, ['item_mana_draught'] = 13.3, ['item_essence_ring'] = 7.54, ['item_searing_signet'] = 6.39, ['item_pogo_stick'] = 3.2},
            [3] = {['item_gunpowder_gauntlets'] = 64.49, ['item_gale_guard'] = 22.82, ['item_jidi_pollen_bag'] = 7.99, ['item_psychic_headband'] = 2.37, ['item_whisper_of_the_dread'] = 2.34},
            [4] = {['item_giant_maul'] = 53.03, ['item_crippling_crossbow'] = 14.07, ['item_outworld_staff'] = 11.15, ['item_magnifying_monocle'] = 10.17, ['item_pyrrhic_cloak'] = 7.9, ['item_dezun_bloodrite'] = 3.67},
-           [5] = {['item_desolator_2'] = 32.57, ['item_helm_of_the_undying'] = 24.54, ['item_minotaur_horn'] = 12.14, ['item_unrelenting_eye'] = 10.17, ['item_fallen_sky'] = 8.36, ['item_spider_legs'] = 5.85, ['item_demonicon'] = 3.76, ['item_divine_regalia'] = 2.61},
+           [5] = {['item_mind_breaker'] = 32.57, ['item_helm_of_the_undying'] = 24.54, ['item_minotaur_horn'] = 12.14, ['item_unrelenting_eye'] = 10.17, ['item_fallen_sky'] = 8.36, ['item_spider_legs'] = 5.85, ['item_demonicon'] = 3.76, ['item_divine_regalia'] = 2.61},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 45.71, ['item_enhancement_tough'] = 20.3, ['item_enhancement_mystical'] = 13.25, ['item_enhancement_brawny'] = 10.98, ['item_enhancement_quickened'] = 9.76},
@@ -1561,7 +1561,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 41.76, ['item_misericorde'] = 17.35, ['item_mana_draught'] = 13.98, ['item_pogo_stick'] = 10.22, ['item_essence_ring'] = 10.07, ['item_poor_mans_shield'] = 6.62},
            [3] = {['item_gunpowder_gauntlets'] = 29.15, ['item_whisper_of_the_dread'] = 27.3, ['item_gale_guard'] = 20.65, ['item_psychic_headband'] = 18.4, ['item_jidi_pollen_bag'] = 4.5},
            [4] = {['item_magnifying_monocle'] = 28.05, ['item_giant_maul'] = 26.77, ['item_dezun_bloodrite'] = 19.68, ['item_outworld_staff'] = 11.68, ['item_crippling_crossbow'] = 8.91, ['item_pyrrhic_cloak'] = 4.91},
-           [5] = {['item_desolator_2'] = 29.33, ['item_helm_of_the_undying'] = 23.55, ['item_demonicon'] = 11.72, ['item_fallen_sky'] = 10.53, ['item_spider_legs'] = 7.83, ['item_minotaur_horn'] = 7.61, ['item_unrelenting_eye'] = 5.79, ['item_divine_regalia'] = 3.65},
+           [5] = {['item_mind_breaker'] = 29.33, ['item_helm_of_the_undying'] = 23.55, ['item_demonicon'] = 11.72, ['item_fallen_sky'] = 10.53, ['item_spider_legs'] = 7.83, ['item_minotaur_horn'] = 7.61, ['item_unrelenting_eye'] = 5.79, ['item_divine_regalia'] = 3.65},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 24.43, ['item_enhancement_quickened'] = 22.14, ['item_enhancement_alert'] = 20.94, ['item_enhancement_tough'] = 17.19, ['item_enhancement_brawny'] = 15.3},
@@ -1577,7 +1577,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 49.57, ['item_searing_signet'] = 26.07, ['item_poor_mans_shield'] = 8.23, ['item_mana_draught'] = 6.08, ['item_pogo_stick'] = 5.5, ['item_essence_ring'] = 4.54},
            [3] = {['item_gunpowder_gauntlets'] = 62.78, ['item_whisper_of_the_dread'] = 13.16, ['item_gale_guard'] = 11.92, ['item_psychic_headband'] = 10.04, ['item_jidi_pollen_bag'] = 2.1},
            [4] = {['item_giant_maul'] = 44.62, ['item_magnifying_monocle'] = 25.7, ['item_crippling_crossbow'] = 15.08, ['item_outworld_staff'] = 7.75, ['item_dezun_bloodrite'] = 4.24, ['item_pyrrhic_cloak'] = 2.62},
-           [5] = {['item_desolator_2'] = 40.19, ['item_helm_of_the_undying'] = 24.63, ['item_spider_legs'] = 7.82, ['item_minotaur_horn'] = 7.14, ['item_unrelenting_eye'] = 6.5, ['item_demonicon'] = 4.71, ['item_divine_regalia'] = 4.51, ['item_fallen_sky'] = 4.5},
+           [5] = {['item_mind_breaker'] = 40.19, ['item_helm_of_the_undying'] = 24.63, ['item_spider_legs'] = 7.82, ['item_minotaur_horn'] = 7.14, ['item_unrelenting_eye'] = 6.5, ['item_demonicon'] = 4.71, ['item_divine_regalia'] = 4.51, ['item_fallen_sky'] = 4.5},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 52.08, ['item_enhancement_tough'] = 22.84, ['item_enhancement_quickened'] = 11.59, ['item_enhancement_brawny'] = 7.25, ['item_enhancement_mystical'] = 6.24},
@@ -1593,7 +1593,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 47.13, ['item_poor_mans_shield'] = 27.1, ['item_searing_signet'] = 10.62, ['item_mana_draught'] = 7.36, ['item_essence_ring'] = 6.41, ['item_pogo_stick'] = 1.4},
            [3] = {['item_gunpowder_gauntlets'] = 71.27, ['item_gale_guard'] = 18.25, ['item_jidi_pollen_bag'] = 7.24, ['item_whisper_of_the_dread'] = 2.11, ['item_psychic_headband'] = 1.13},
            [4] = {['item_giant_maul'] = 53.53, ['item_pyrrhic_cloak'] = 23.14, ['item_crippling_crossbow'] = 10.41, ['item_magnifying_monocle'] = 5.68, ['item_outworld_staff'] = 5.43, ['item_dezun_bloodrite'] = 1.8},
-           [5] = {['item_desolator_2'] = 34.7, ['item_helm_of_the_undying'] = 25.52, ['item_minotaur_horn'] = 12.04, ['item_unrelenting_eye'] = 10.98, ['item_fallen_sky'] = 5.95, ['item_divine_regalia'] = 3.86, ['item_spider_legs'] = 3.62, ['item_demonicon'] = 3.34},
+           [5] = {['item_mind_breaker'] = 34.7, ['item_helm_of_the_undying'] = 25.52, ['item_minotaur_horn'] = 12.04, ['item_unrelenting_eye'] = 10.98, ['item_fallen_sky'] = 5.95, ['item_divine_regalia'] = 3.86, ['item_spider_legs'] = 3.62, ['item_demonicon'] = 3.34},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 42.8, ['item_enhancement_tough'] = 24.22, ['item_enhancement_brawny'] = 20.2, ['item_enhancement_quickened'] = 6.81, ['item_enhancement_mystical'] = 5.98},
@@ -1609,7 +1609,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 30.59, ['item_searing_signet'] = 23.35, ['item_misericorde'] = 20.22, ['item_essence_ring'] = 14.01, ['item_mana_draught'] = 7.92, ['item_pogo_stick'] = 3.92},
            [3] = {['item_gunpowder_gauntlets'] = 46.52, ['item_gale_guard'] = 27, ['item_whisper_of_the_dread'] = 13.09, ['item_jidi_pollen_bag'] = 9.94, ['item_psychic_headband'] = 3.46},
            [4] = {['item_giant_maul'] = 42.28, ['item_pyrrhic_cloak'] = 25.44, ['item_outworld_staff'] = 11.86, ['item_dezun_bloodrite'] = 6.93, ['item_crippling_crossbow'] = 6.77, ['item_magnifying_monocle'] = 6.72},
-           [5] = {['item_helm_of_the_undying'] = 21.97, ['item_desolator_2'] = 17.09, ['item_unrelenting_eye'] = 12.93, ['item_spider_legs'] = 12.75, ['item_fallen_sky'] = 12.69, ['item_minotaur_horn'] = 11.97, ['item_demonicon'] = 9.31, ['item_divine_regalia'] = 1.29},
+           [5] = {['item_helm_of_the_undying'] = 21.97, ['item_mind_breaker'] = 17.09, ['item_unrelenting_eye'] = 12.93, ['item_spider_legs'] = 12.75, ['item_fallen_sky'] = 12.69, ['item_minotaur_horn'] = 11.97, ['item_demonicon'] = 9.31, ['item_divine_regalia'] = 1.29},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_quickened'] = 32.42, ['item_enhancement_alert'] = 20.6, ['item_enhancement_brawny'] = 19.94, ['item_enhancement_tough'] = 18.04, ['item_enhancement_mystical'] = 9},
@@ -1625,7 +1625,7 @@ local heroList = {
            [2] = {['item_mana_draught'] = 46.36, ['item_searing_signet'] = 35.45, ['item_misericorde'] = 7.95, ['item_essence_ring'] = 5.56, ['item_poor_mans_shield'] = 2.6, ['item_pogo_stick'] = 2.08},
            [3] = {['item_whisper_of_the_dread'] = 42.16, ['item_gunpowder_gauntlets'] = 35.26, ['item_gale_guard'] = 12.84, ['item_psychic_headband'] = 7.32, ['item_jidi_pollen_bag'] = 2.43},
            [4] = {['item_giant_maul'] = 34.97, ['item_magnifying_monocle'] = 19.99, ['item_outworld_staff'] = 18.04, ['item_dezun_bloodrite'] = 15.32, ['item_crippling_crossbow'] = 7.23, ['item_pyrrhic_cloak'] = 4.45},
-           [5] = {['item_helm_of_the_undying'] = 28.28, ['item_desolator_2'] = 21.31, ['item_fallen_sky'] = 14.03, ['item_minotaur_horn'] = 13.44, ['item_demonicon'] = 7.89, ['item_unrelenting_eye'] = 7.33, ['item_divine_regalia'] = 5.24, ['item_spider_legs'] = 2.48},
+           [5] = {['item_helm_of_the_undying'] = 28.28, ['item_mind_breaker'] = 21.31, ['item_fallen_sky'] = 14.03, ['item_minotaur_horn'] = 13.44, ['item_demonicon'] = 7.89, ['item_unrelenting_eye'] = 7.33, ['item_divine_regalia'] = 5.24, ['item_spider_legs'] = 2.48},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 48.75, ['item_enhancement_quickened'] = 21.39, ['item_enhancement_alert'] = 15.56, ['item_enhancement_brawny'] = 7.69, ['item_enhancement_tough'] = 6.61},
@@ -1641,7 +1641,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 56.78, ['item_poor_mans_shield'] = 23.79, ['item_mana_draught'] = 5.33, ['item_essence_ring'] = 5.1, ['item_pogo_stick'] = 5.08, ['item_searing_signet'] = 3.92},
            [3] = {['item_gunpowder_gauntlets'] = 76.86, ['item_gale_guard'] = 16.05, ['item_jidi_pollen_bag'] = 4.13, ['item_whisper_of_the_dread'] = 1.5, ['item_psychic_headband'] = 1.46},
            [4] = {['item_giant_maul'] = 59.08, ['item_pyrrhic_cloak'] = 12.29, ['item_magnifying_monocle'] = 9.12, ['item_crippling_crossbow'] = 8.64, ['item_outworld_staff'] = 7.44, ['item_dezun_bloodrite'] = 3.42},
-           [5] = {['item_desolator_2'] = 32.1, ['item_helm_of_the_undying'] = 30.19, ['item_minotaur_horn'] = 11.11, ['item_unrelenting_eye'] = 8.98, ['item_fallen_sky'] = 7.17, ['item_spider_legs'] = 5.59, ['item_divine_regalia'] = 2.76, ['item_demonicon'] = 2.1},
+           [5] = {['item_mind_breaker'] = 32.1, ['item_helm_of_the_undying'] = 30.19, ['item_minotaur_horn'] = 11.11, ['item_unrelenting_eye'] = 8.98, ['item_fallen_sky'] = 7.17, ['item_spider_legs'] = 5.59, ['item_divine_regalia'] = 2.76, ['item_demonicon'] = 2.1},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 44.5, ['item_enhancement_tough'] = 30.12, ['item_enhancement_brawny'] = 12.95, ['item_enhancement_quickened'] = 8.12, ['item_enhancement_mystical'] = 4.31},
@@ -1657,7 +1657,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 39.79, ['item_mana_draught'] = 36.98, ['item_essence_ring'] = 8.16, ['item_pogo_stick'] = 6.37, ['item_poor_mans_shield'] = 4.89, ['item_misericorde'] = 3.81},
            [3] = {['item_whisper_of_the_dread'] = 48.12, ['item_psychic_headband'] = 18.67, ['item_gale_guard'] = 16.77, ['item_gunpowder_gauntlets'] = 10.25, ['item_jidi_pollen_bag'] = 6.19},
            [4] = {['item_magnifying_monocle'] = 33.78, ['item_dezun_bloodrite'] = 29.26, ['item_outworld_staff'] = 14.97, ['item_giant_maul'] = 11.43, ['item_pyrrhic_cloak'] = 6.37, ['item_crippling_crossbow'] = 4.19},
-           [5] = {['item_helm_of_the_undying'] = 24.29, ['item_demonicon'] = 20, ['item_fallen_sky'] = 16.89, ['item_desolator_2'] = 13.84, ['item_minotaur_horn'] = 7.93, ['item_spider_legs'] = 7.69, ['item_unrelenting_eye'] = 6.23, ['item_divine_regalia'] = 3.12},
+           [5] = {['item_helm_of_the_undying'] = 24.29, ['item_demonicon'] = 20, ['item_fallen_sky'] = 16.89, ['item_mind_breaker'] = 13.84, ['item_minotaur_horn'] = 7.93, ['item_spider_legs'] = 7.69, ['item_unrelenting_eye'] = 6.23, ['item_divine_regalia'] = 3.12},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 42.47, ['item_enhancement_quickened'] = 23.69, ['item_enhancement_brawny'] = 18.42, ['item_enhancement_alert'] = 10.06, ['item_enhancement_tough'] = 5.36},
@@ -1673,7 +1673,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 49.04, ['item_poor_mans_shield'] = 21.37, ['item_mana_draught'] = 11.71, ['item_essence_ring'] = 7.94, ['item_pogo_stick'] = 5.18, ['item_searing_signet'] = 4.76},
            [3] = {['item_gunpowder_gauntlets'] = 63.36, ['item_gale_guard'] = 23.3, ['item_psychic_headband'] = 5.88, ['item_jidi_pollen_bag'] = 4.54, ['item_whisper_of_the_dread'] = 2.93},
            [4] = {['item_giant_maul'] = 48.28, ['item_magnifying_monocle'] = 20.01, ['item_crippling_crossbow'] = 12.02, ['item_outworld_staff'] = 10.36, ['item_pyrrhic_cloak'] = 6.52, ['item_dezun_bloodrite'] = 2.81},
-           [5] = {['item_desolator_2'] = 32.41, ['item_helm_of_the_undying'] = 28.39, ['item_minotaur_horn'] = 10.84, ['item_unrelenting_eye'] = 7.73, ['item_fallen_sky'] = 7.26, ['item_spider_legs'] = 6.22, ['item_demonicon'] = 4.2, ['item_divine_regalia'] = 2.94},
+           [5] = {['item_mind_breaker'] = 32.41, ['item_helm_of_the_undying'] = 28.39, ['item_minotaur_horn'] = 10.84, ['item_unrelenting_eye'] = 7.73, ['item_fallen_sky'] = 7.26, ['item_spider_legs'] = 6.22, ['item_demonicon'] = 4.2, ['item_divine_regalia'] = 2.94},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 47.91, ['item_enhancement_tough'] = 22.16, ['item_enhancement_brawny'] = 12.21, ['item_enhancement_quickened'] = 9.19, ['item_enhancement_mystical'] = 8.53},
@@ -1689,7 +1689,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 58.72, ['item_mana_draught'] = 13.58, ['item_poor_mans_shield'] = 12.46, ['item_pogo_stick'] = 6.98, ['item_searing_signet'] = 4.62, ['item_essence_ring'] = 3.65},
            [3] = {['item_gunpowder_gauntlets'] = 74.3, ['item_gale_guard'] = 15.39, ['item_psychic_headband'] = 5.38, ['item_jidi_pollen_bag'] = 3.08, ['item_whisper_of_the_dread'] = 1.85},
            [4] = {['item_giant_maul'] = 51.07, ['item_magnifying_monocle'] = 20.57, ['item_crippling_crossbow'] = 13.71, ['item_outworld_staff'] = 9.05, ['item_pyrrhic_cloak'] = 3.95, ['item_dezun_bloodrite'] = 1.65},
-           [5] = {['item_desolator_2'] = 39.8, ['item_helm_of_the_undying'] = 26.79, ['item_minotaur_horn'] = 8.6, ['item_unrelenting_eye'] = 6.6, ['item_fallen_sky'] = 5.81, ['item_spider_legs'] = 5.55, ['item_divine_regalia'] = 4.06, ['item_demonicon'] = 2.79},
+           [5] = {['item_mind_breaker'] = 39.8, ['item_helm_of_the_undying'] = 26.79, ['item_minotaur_horn'] = 8.6, ['item_unrelenting_eye'] = 6.6, ['item_fallen_sky'] = 5.81, ['item_spider_legs'] = 5.55, ['item_divine_regalia'] = 4.06, ['item_demonicon'] = 2.79},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 52.89, ['item_enhancement_tough'] = 26.08, ['item_enhancement_quickened'] = 9.48, ['item_enhancement_brawny'] = 5.98, ['item_enhancement_mystical'] = 5.58},
@@ -1705,7 +1705,7 @@ local heroList = {
            [2] = {['item_poor_mans_shield'] = 39.5, ['item_essence_ring'] = 15.45, ['item_searing_signet'] = 14.89, ['item_misericorde'] = 12.33, ['item_mana_draught'] = 11.9, ['item_pogo_stick'] = 5.93},
            [3] = {['item_gunpowder_gauntlets'] = 39.41, ['item_gale_guard'] = 36.97, ['item_jidi_pollen_bag'] = 13.52, ['item_whisper_of_the_dread'] = 6.43, ['item_psychic_headband'] = 3.67},
            [4] = {['item_giant_maul'] = 31.11, ['item_pyrrhic_cloak'] = 27.81, ['item_dezun_bloodrite'] = 21.09, ['item_magnifying_monocle'] = 8.7, ['item_outworld_staff'] = 7.74, ['item_crippling_crossbow'] = 3.55},
-           [5] = {['item_helm_of_the_undying'] = 24.54, ['item_desolator_2'] = 19.2, ['item_fallen_sky'] = 15.28, ['item_minotaur_horn'] = 14.66, ['item_unrelenting_eye'] = 11.58, ['item_demonicon'] = 7.91, ['item_spider_legs'] = 5.86, ['item_divine_regalia'] = 0.97},
+           [5] = {['item_helm_of_the_undying'] = 24.54, ['item_mind_breaker'] = 19.2, ['item_fallen_sky'] = 15.28, ['item_minotaur_horn'] = 14.66, ['item_unrelenting_eye'] = 11.58, ['item_demonicon'] = 7.91, ['item_spider_legs'] = 5.86, ['item_divine_regalia'] = 0.97},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 34.16, ['item_enhancement_tough'] = 25.03, ['item_enhancement_mystical'] = 20.87, ['item_enhancement_quickened'] = 13.05, ['item_enhancement_alert'] = 6.9},
@@ -1721,7 +1721,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 48.12, ['item_mana_draught'] = 21.63, ['item_pogo_stick'] = 16.55, ['item_essence_ring'] = 7.78, ['item_poor_mans_shield'] = 4.27, ['item_misericorde'] = 1.65},
            [3] = {['item_whisper_of_the_dread'] = 56.45, ['item_psychic_headband'] = 21.48, ['item_gale_guard'] = 17.29, ['item_gunpowder_gauntlets'] = 2.64, ['item_jidi_pollen_bag'] = 2.14},
            [4] = {['item_magnifying_monocle'] = 47.02, ['item_dezun_bloodrite'] = 24.73, ['item_outworld_staff'] = 19.86, ['item_pyrrhic_cloak'] = 3.46, ['item_giant_maul'] = 3.2, ['item_crippling_crossbow'] = 1.74},
-           [5] = {['item_helm_of_the_undying'] = 28.16, ['item_fallen_sky'] = 26.41, ['item_demonicon'] = 15.45, ['item_minotaur_horn'] = 12.88, ['item_unrelenting_eye'] = 5.91, ['item_divine_regalia'] = 4.88, ['item_spider_legs'] = 4.58, ['item_desolator_2'] = 1.73},
+           [5] = {['item_helm_of_the_undying'] = 28.16, ['item_fallen_sky'] = 26.41, ['item_demonicon'] = 15.45, ['item_minotaur_horn'] = 12.88, ['item_unrelenting_eye'] = 5.91, ['item_divine_regalia'] = 4.88, ['item_spider_legs'] = 4.58, ['item_mind_breaker'] = 1.73},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 51.6, ['item_enhancement_quickened'] = 30.38, ['item_enhancement_brawny'] = 11.32, ['item_enhancement_tough'] = 3.78, ['item_enhancement_alert'] = 2.91},
@@ -1737,7 +1737,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 31.06, ['item_misericorde'] = 21.01, ['item_mana_draught'] = 15.94, ['item_poor_mans_shield'] = 15.33, ['item_pogo_stick'] = 8.63, ['item_essence_ring'] = 8.04},
            [3] = {['item_gunpowder_gauntlets'] = 48.74, ['item_gale_guard'] = 19.46, ['item_whisper_of_the_dread'] = 18.68, ['item_psychic_headband'] = 7.54, ['item_jidi_pollen_bag'] = 5.57},
            [4] = {['item_giant_maul'] = 42.37, ['item_pyrrhic_cloak'] = 14.67, ['item_magnifying_monocle'] = 13.41, ['item_dezun_bloodrite'] = 13.37, ['item_outworld_staff'] = 10.89, ['item_crippling_crossbow'] = 5.3},
-           [5] = {['item_desolator_2'] = 25.02, ['item_helm_of_the_undying'] = 24.84, ['item_fallen_sky'] = 13.36, ['item_minotaur_horn'] = 11.21, ['item_unrelenting_eye'] = 8.86, ['item_spider_legs'] = 8.07, ['item_demonicon'] = 6.81, ['item_divine_regalia'] = 1.83},
+           [5] = {['item_mind_breaker'] = 25.02, ['item_helm_of_the_undying'] = 24.84, ['item_fallen_sky'] = 13.36, ['item_minotaur_horn'] = 11.21, ['item_unrelenting_eye'] = 8.86, ['item_spider_legs'] = 8.07, ['item_demonicon'] = 6.81, ['item_divine_regalia'] = 1.83},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 31.04, ['item_enhancement_tough'] = 20.85, ['item_enhancement_mystical'] = 17.28, ['item_enhancement_quickened'] = 15.69, ['item_enhancement_brawny'] = 15.14},
@@ -1753,7 +1753,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 34.37, ['item_poor_mans_shield'] = 18.65, ['item_mana_draught'] = 18.19, ['item_pogo_stick'] = 10.92, ['item_essence_ring'] = 10.47, ['item_misericorde'] = 7.39},
            [3] = {['item_gunpowder_gauntlets'] = 31.65, ['item_gale_guard'] = 24.73, ['item_jidi_pollen_bag'] = 16.16, ['item_whisper_of_the_dread'] = 15.21, ['item_psychic_headband'] = 12.26},
            [4] = {['item_dezun_bloodrite'] = 28.07, ['item_giant_maul'] = 24.48, ['item_magnifying_monocle'] = 19.26, ['item_pyrrhic_cloak'] = 12.55, ['item_outworld_staff'] = 11.42, ['item_crippling_crossbow'] = 4.21},
-           [5] = {['item_helm_of_the_undying'] = 22.13, ['item_fallen_sky'] = 21.51, ['item_demonicon'] = 19.52, ['item_desolator_2'] = 10.89, ['item_minotaur_horn'] = 9.11, ['item_unrelenting_eye'] = 8.62, ['item_spider_legs'] = 6.85, ['item_divine_regalia'] = 1.37},
+           [5] = {['item_helm_of_the_undying'] = 22.13, ['item_fallen_sky'] = 21.51, ['item_demonicon'] = 19.52, ['item_mind_breaker'] = 10.89, ['item_minotaur_horn'] = 9.11, ['item_unrelenting_eye'] = 8.62, ['item_spider_legs'] = 6.85, ['item_divine_regalia'] = 1.37},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_quickened'] = 25.36, ['item_enhancement_brawny'] = 24.28, ['item_enhancement_mystical'] = 24.1, ['item_enhancement_tough'] = 14.47, ['item_enhancement_alert'] = 11.79},
@@ -1769,7 +1769,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 58.38, ['item_poor_mans_shield'] = 23.61, ['item_searing_signet'] = 6.7, ['item_essence_ring'] = 4.38, ['item_mana_draught'] = 4.1, ['item_pogo_stick'] = 2.83},
            [3] = {['item_gunpowder_gauntlets'] = 73.64, ['item_gale_guard'] = 16.43, ['item_jidi_pollen_bag'] = 5.94, ['item_whisper_of_the_dread'] = 2.27, ['item_psychic_headband'] = 1.72},
            [4] = {['item_giant_maul'] = 56.98, ['item_pyrrhic_cloak'] = 13.72, ['item_crippling_crossbow'] = 11.37, ['item_magnifying_monocle'] = 8.44, ['item_outworld_staff'] = 6.45, ['item_dezun_bloodrite'] = 3.03},
-           [5] = {['item_desolator_2'] = 33.34, ['item_helm_of_the_undying'] = 28.74, ['item_unrelenting_eye'] = 10.85, ['item_minotaur_horn'] = 10.35, ['item_fallen_sky'] = 6.44, ['item_spider_legs'] = 5.25, ['item_demonicon'] = 2.68, ['item_divine_regalia'] = 2.35},
+           [5] = {['item_mind_breaker'] = 33.34, ['item_helm_of_the_undying'] = 28.74, ['item_unrelenting_eye'] = 10.85, ['item_minotaur_horn'] = 10.35, ['item_fallen_sky'] = 6.44, ['item_spider_legs'] = 5.25, ['item_demonicon'] = 2.68, ['item_divine_regalia'] = 2.35},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 39.79, ['item_enhancement_tough'] = 30.41, ['item_enhancement_brawny'] = 14.05, ['item_enhancement_quickened'] = 10.88, ['item_enhancement_mystical'] = 4.87},
@@ -1785,7 +1785,7 @@ local heroList = {
            [2] = {['item_essence_ring'] = 20.43, ['item_poor_mans_shield'] = 19.36, ['item_searing_signet'] = 16.27, ['item_pogo_stick'] = 15.2, ['item_mana_draught'] = 14.68, ['item_misericorde'] = 14.06},
            [3] = {['item_gunpowder_gauntlets'] = 40.72, ['item_gale_guard'] = 30.34, ['item_psychic_headband'] = 14.58, ['item_jidi_pollen_bag'] = 8.92, ['item_whisper_of_the_dread'] = 5.44},
            [4] = {['item_giant_maul'] = 30.4, ['item_outworld_staff'] = 20.43, ['item_magnifying_monocle'] = 20.13, ['item_pyrrhic_cloak'] = 16.64, ['item_dezun_bloodrite'] = 7.95, ['item_crippling_crossbow'] = 4.45},
-           [5] = {['item_helm_of_the_undying'] = 23.17, ['item_fallen_sky'] = 19.72, ['item_desolator_2'] = 16.22, ['item_demonicon'] = 13.01, ['item_minotaur_horn'] = 11.95, ['item_spider_legs'] = 8.13, ['item_unrelenting_eye'] = 7.1, ['item_divine_regalia'] = 0.7},
+           [5] = {['item_helm_of_the_undying'] = 23.17, ['item_fallen_sky'] = 19.72, ['item_mind_breaker'] = 16.22, ['item_demonicon'] = 13.01, ['item_minotaur_horn'] = 11.95, ['item_spider_legs'] = 8.13, ['item_unrelenting_eye'] = 7.1, ['item_divine_regalia'] = 0.7},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 27.37, ['item_enhancement_tough'] = 23.78, ['item_enhancement_mystical'] = 20.97, ['item_enhancement_quickened'] = 19.59, ['item_enhancement_alert'] = 8.29},
@@ -1801,7 +1801,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 33.91, ['item_poor_mans_shield'] = 29.24, ['item_essence_ring'] = 17.01, ['item_mana_draught'] = 11.06, ['item_pogo_stick'] = 4.59, ['item_misericorde'] = 4.2},
            [3] = {['item_gale_guard'] = 39.91, ['item_gunpowder_gauntlets'] = 23.99, ['item_jidi_pollen_bag'] = 16.26, ['item_whisper_of_the_dread'] = 11.45, ['item_psychic_headband'] = 8.38},
            [4] = {['item_pyrrhic_cloak'] = 29.73, ['item_giant_maul'] = 20.85, ['item_dezun_bloodrite'] = 20, ['item_magnifying_monocle'] = 14.52, ['item_outworld_staff'] = 11.74, ['item_crippling_crossbow'] = 3.16},
-           [5] = {['item_helm_of_the_undying'] = 29.96, ['item_fallen_sky'] = 15.64, ['item_demonicon'] = 13.84, ['item_minotaur_horn'] = 13.77, ['item_unrelenting_eye'] = 12.51, ['item_desolator_2'] = 8.02, ['item_spider_legs'] = 5.69, ['item_divine_regalia'] = 0.57},
+           [5] = {['item_helm_of_the_undying'] = 29.96, ['item_fallen_sky'] = 15.64, ['item_demonicon'] = 13.84, ['item_minotaur_horn'] = 13.77, ['item_unrelenting_eye'] = 12.51, ['item_mind_breaker'] = 8.02, ['item_spider_legs'] = 5.69, ['item_divine_regalia'] = 0.57},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 39.49, ['item_enhancement_mystical'] = 23.07, ['item_enhancement_tough'] = 18.71, ['item_enhancement_quickened'] = 14.19, ['item_enhancement_alert'] = 4.55},
@@ -1817,7 +1817,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 53, ['item_poor_mans_shield'] = 23.3, ['item_pogo_stick'] = 7.24, ['item_essence_ring'] = 6.83, ['item_mana_draught'] = 6.11, ['item_searing_signet'] = 3.52},
            [3] = {['item_gunpowder_gauntlets'] = 71.98, ['item_gale_guard'] = 19.64, ['item_jidi_pollen_bag'] = 5.44, ['item_psychic_headband'] = 1.47, ['item_whisper_of_the_dread'] = 1.46},
            [4] = {['item_giant_maul'] = 54.89, ['item_pyrrhic_cloak'] = 14.94, ['item_crippling_crossbow'] = 9.8, ['item_outworld_staff'] = 9.63, ['item_magnifying_monocle'] = 7.76, ['item_dezun_bloodrite'] = 2.97},
-           [5] = {['item_desolator_2'] = 32.05, ['item_helm_of_the_undying'] = 27.29, ['item_minotaur_horn'] = 11.26, ['item_unrelenting_eye'] = 10.52, ['item_fallen_sky'] = 7.92, ['item_spider_legs'] = 6.25, ['item_divine_regalia'] = 2.48, ['item_demonicon'] = 2.25},
+           [5] = {['item_mind_breaker'] = 32.05, ['item_helm_of_the_undying'] = 27.29, ['item_minotaur_horn'] = 11.26, ['item_unrelenting_eye'] = 10.52, ['item_fallen_sky'] = 7.92, ['item_spider_legs'] = 6.25, ['item_divine_regalia'] = 2.48, ['item_demonicon'] = 2.25},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 32.65, ['item_enhancement_tough'] = 30.21, ['item_enhancement_brawny'] = 18.37, ['item_enhancement_quickened'] = 11.47, ['item_enhancement_mystical'] = 7.31},
@@ -1833,7 +1833,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 33.58, ['item_misericorde'] = 23.18, ['item_poor_mans_shield'] = 14.38, ['item_essence_ring'] = 12.16, ['item_pogo_stick'] = 8.55, ['item_mana_draught'] = 8.15},
            [3] = {['item_gunpowder_gauntlets'] = 36.05, ['item_gale_guard'] = 27.66, ['item_psychic_headband'] = 17.79, ['item_whisper_of_the_dread'] = 11.11, ['item_jidi_pollen_bag'] = 7.4},
            [4] = {['item_magnifying_monocle'] = 32, ['item_giant_maul'] = 31.46, ['item_outworld_staff'] = 11.02, ['item_crippling_crossbow'] = 9.68, ['item_pyrrhic_cloak'] = 8.86, ['item_dezun_bloodrite'] = 6.99},
-           [5] = {['item_desolator_2'] = 26.94, ['item_helm_of_the_undying'] = 23.96, ['item_demonicon'] = 12.57, ['item_fallen_sky'] = 12.27, ['item_minotaur_horn'] = 8.98, ['item_unrelenting_eye'] = 8.42, ['item_spider_legs'] = 5.97, ['item_divine_regalia'] = 0.89},
+           [5] = {['item_mind_breaker'] = 26.94, ['item_helm_of_the_undying'] = 23.96, ['item_demonicon'] = 12.57, ['item_fallen_sky'] = 12.27, ['item_minotaur_horn'] = 8.98, ['item_unrelenting_eye'] = 8.42, ['item_spider_legs'] = 5.97, ['item_divine_regalia'] = 0.89},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 33.46, ['item_enhancement_mystical'] = 18.49, ['item_enhancement_quickened'] = 17.47, ['item_enhancement_tough'] = 15.93, ['item_enhancement_brawny'] = 14.65},
@@ -1849,7 +1849,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 54.05, ['item_essence_ring'] = 11.82, ['item_misericorde'] = 9.55, ['item_mana_draught'] = 9.08, ['item_poor_mans_shield'] = 8.67, ['item_pogo_stick'] = 6.84},
            [3] = {['item_whisper_of_the_dread'] = 27.39, ['item_gale_guard'] = 23.19, ['item_gunpowder_gauntlets'] = 17.09, ['item_psychic_headband'] = 16.64, ['item_jidi_pollen_bag'] = 15.69},
            [4] = {['item_magnifying_monocle'] = 35.93, ['item_giant_maul'] = 17.89, ['item_dezun_bloodrite'] = 16.32, ['item_outworld_staff'] = 14.68, ['item_crippling_crossbow'] = 8.98, ['item_pyrrhic_cloak'] = 6.2},
-           [5] = {['item_helm_of_the_undying'] = 25.28, ['item_demonicon'] = 21, ['item_desolator_2'] = 15.68, ['item_fallen_sky'] = 12.02, ['item_spider_legs'] = 8.39, ['item_unrelenting_eye'] = 8.23, ['item_minotaur_horn'] = 7.81, ['item_divine_regalia'] = 1.6},
+           [5] = {['item_helm_of_the_undying'] = 25.28, ['item_demonicon'] = 21, ['item_mind_breaker'] = 15.68, ['item_fallen_sky'] = 12.02, ['item_spider_legs'] = 8.39, ['item_unrelenting_eye'] = 8.23, ['item_minotaur_horn'] = 7.81, ['item_divine_regalia'] = 1.6},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 28.82, ['item_enhancement_quickened'] = 25.33, ['item_enhancement_alert'] = 19.44, ['item_enhancement_brawny'] = 18.86, ['item_enhancement_tough'] = 7.55},
@@ -1865,7 +1865,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 33.53, ['item_searing_signet'] = 31.04, ['item_poor_mans_shield'] = 15.36, ['item_mana_draught'] = 8.44, ['item_essence_ring'] = 8.4, ['item_pogo_stick'] = 3.23},
            [3] = {['item_gunpowder_gauntlets'] = 41.65, ['item_gale_guard'] = 24.89, ['item_whisper_of_the_dread'] = 16.44, ['item_jidi_pollen_bag'] = 9.31, ['item_psychic_headband'] = 7.71},
            [4] = {['item_giant_maul'] = 34.73, ['item_magnifying_monocle'] = 22.44, ['item_crippling_crossbow'] = 13.1, ['item_pyrrhic_cloak'] = 12.95, ['item_dezun_bloodrite'] = 9.33, ['item_outworld_staff'] = 7.44},
-           [5] = {['item_desolator_2'] = 29.52, ['item_helm_of_the_undying'] = 26.03, ['item_unrelenting_eye'] = 11.17, ['item_minotaur_horn'] = 9.38, ['item_fallen_sky'] = 8.54, ['item_demonicon'] = 7.44, ['item_spider_legs'] = 6.07, ['item_divine_regalia'] = 1.86},
+           [5] = {['item_mind_breaker'] = 29.52, ['item_helm_of_the_undying'] = 26.03, ['item_unrelenting_eye'] = 11.17, ['item_minotaur_horn'] = 9.38, ['item_fallen_sky'] = 8.54, ['item_demonicon'] = 7.44, ['item_spider_legs'] = 6.07, ['item_divine_regalia'] = 1.86},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 37.73, ['item_enhancement_tough'] = 17.62, ['item_enhancement_brawny'] = 17.46, ['item_enhancement_mystical'] = 13.86, ['item_enhancement_quickened'] = 13.33},
@@ -1881,7 +1881,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 32.25, ['item_misericorde'] = 28.85, ['item_poor_mans_shield'] = 16.98, ['item_essence_ring'] = 10.67, ['item_mana_draught'] = 7.58, ['item_pogo_stick'] = 3.67},
            [3] = {['item_gunpowder_gauntlets'] = 37.62, ['item_gale_guard'] = 24.5, ['item_whisper_of_the_dread'] = 20.54, ['item_psychic_headband'] = 9.3, ['item_jidi_pollen_bag'] = 8.04},
            [4] = {['item_giant_maul'] = 33.18, ['item_magnifying_monocle'] = 22.58, ['item_pyrrhic_cloak'] = 13.02, ['item_outworld_staff'] = 11.81, ['item_crippling_crossbow'] = 11.39, ['item_dezun_bloodrite'] = 8.01},
-           [5] = {['item_desolator_2'] = 30.97, ['item_helm_of_the_undying'] = 21.7, ['item_demonicon'] = 14.96, ['item_fallen_sky'] = 9.78, ['item_unrelenting_eye'] = 9.14, ['item_minotaur_horn'] = 8.73, ['item_spider_legs'] = 3.11, ['item_divine_regalia'] = 1.62},
+           [5] = {['item_mind_breaker'] = 30.97, ['item_helm_of_the_undying'] = 21.7, ['item_demonicon'] = 14.96, ['item_fallen_sky'] = 9.78, ['item_unrelenting_eye'] = 9.14, ['item_minotaur_horn'] = 8.73, ['item_spider_legs'] = 3.11, ['item_divine_regalia'] = 1.62},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 28.25, ['item_enhancement_tough'] = 20.89, ['item_enhancement_quickened'] = 18, ['item_enhancement_brawny'] = 17.9, ['item_enhancement_mystical'] = 14.96},
@@ -1897,7 +1897,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 42.36, ['item_misericorde'] = 22.78, ['item_mana_draught'] = 13.1, ['item_poor_mans_shield'] = 10.73, ['item_essence_ring'] = 8.47, ['item_pogo_stick'] = 2.56},
            [3] = {['item_gunpowder_gauntlets'] = 44.31, ['item_whisper_of_the_dread'] = 29.48, ['item_gale_guard'] = 15.54, ['item_jidi_pollen_bag'] = 6.38, ['item_psychic_headband'] = 4.3},
            [4] = {['item_giant_maul'] = 42.16, ['item_dezun_bloodrite'] = 16.64, ['item_outworld_staff'] = 14.08, ['item_magnifying_monocle'] = 13.79, ['item_pyrrhic_cloak'] = 7.89, ['item_crippling_crossbow'] = 5.43},
-           [5] = {['item_desolator_2'] = 30.33, ['item_helm_of_the_undying'] = 22.55, ['item_fallen_sky'] = 16.05, ['item_minotaur_horn'] = 10.15, ['item_unrelenting_eye'] = 7.03, ['item_demonicon'] = 6.55, ['item_divine_regalia'] = 4.29, ['item_spider_legs'] = 3.05},
+           [5] = {['item_mind_breaker'] = 30.33, ['item_helm_of_the_undying'] = 22.55, ['item_fallen_sky'] = 16.05, ['item_minotaur_horn'] = 10.15, ['item_unrelenting_eye'] = 7.03, ['item_demonicon'] = 6.55, ['item_divine_regalia'] = 4.29, ['item_spider_legs'] = 3.05},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 27.63, ['item_enhancement_tough'] = 25.73, ['item_enhancement_alert'] = 19.87, ['item_enhancement_brawny'] = 14.05, ['item_enhancement_quickened'] = 12.73},
@@ -1913,7 +1913,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 55.54, ['item_mana_draught'] = 20.2, ['item_essence_ring'] = 8.78, ['item_pogo_stick'] = 7.82, ['item_poor_mans_shield'] = 6.27, ['item_misericorde'] = 1.4},
            [3] = {['item_whisper_of_the_dread'] = 37.4, ['item_psychic_headband'] = 26.55, ['item_gale_guard'] = 24.08, ['item_jidi_pollen_bag'] = 6.61, ['item_gunpowder_gauntlets'] = 5.36},
            [4] = {['item_magnifying_monocle'] = 38.86, ['item_dezun_bloodrite'] = 35.66, ['item_outworld_staff'] = 13.74, ['item_pyrrhic_cloak'] = 5.03, ['item_giant_maul'] = 4.89, ['item_crippling_crossbow'] = 1.82},
-           [5] = {['item_demonicon'] = 30.48, ['item_helm_of_the_undying'] = 26.78, ['item_fallen_sky'] = 13.01, ['item_unrelenting_eye'] = 8.98, ['item_spider_legs'] = 8.25, ['item_minotaur_horn'] = 7.63, ['item_desolator_2'] = 3.08, ['item_divine_regalia'] = 1.78},
+           [5] = {['item_demonicon'] = 30.48, ['item_helm_of_the_undying'] = 26.78, ['item_fallen_sky'] = 13.01, ['item_unrelenting_eye'] = 8.98, ['item_spider_legs'] = 8.25, ['item_minotaur_horn'] = 7.63, ['item_mind_breaker'] = 3.08, ['item_divine_regalia'] = 1.78},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 42.86, ['item_enhancement_quickened'] = 27.76, ['item_enhancement_brawny'] = 23.22, ['item_enhancement_tough'] = 3.83, ['item_enhancement_alert'] = 2.34},
@@ -1929,7 +1929,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 42.88, ['item_searing_signet'] = 23.07, ['item_poor_mans_shield'] = 13.7, ['item_essence_ring'] = 10.31, ['item_mana_draught'] = 7.81, ['item_pogo_stick'] = 2.24},
            [3] = {['item_gunpowder_gauntlets'] = 60.37, ['item_gale_guard'] = 22.06, ['item_jidi_pollen_bag'] = 8.08, ['item_psychic_headband'] = 5.92, ['item_whisper_of_the_dread'] = 3.57},
            [4] = {['item_giant_maul'] = 45.98, ['item_magnifying_monocle'] = 19.38, ['item_crippling_crossbow'] = 15.22, ['item_outworld_staff'] = 11.01, ['item_pyrrhic_cloak'] = 5.25, ['item_dezun_bloodrite'] = 3.16},
-           [5] = {['item_desolator_2'] = 37, ['item_helm_of_the_undying'] = 25.12, ['item_minotaur_horn'] = 9.2, ['item_unrelenting_eye'] = 7.47, ['item_demonicon'] = 7.12, ['item_fallen_sky'] = 6.52, ['item_spider_legs'] = 4, ['item_divine_regalia'] = 3.57},
+           [5] = {['item_mind_breaker'] = 37, ['item_helm_of_the_undying'] = 25.12, ['item_minotaur_horn'] = 9.2, ['item_unrelenting_eye'] = 7.47, ['item_demonicon'] = 7.12, ['item_fallen_sky'] = 6.52, ['item_spider_legs'] = 4, ['item_divine_regalia'] = 3.57},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 36.82, ['item_enhancement_tough'] = 23.82, ['item_enhancement_brawny'] = 18.12, ['item_enhancement_mystical'] = 10.87, ['item_enhancement_quickened'] = 10.38},
@@ -1945,7 +1945,7 @@ local heroList = {
            [2] = {['item_misericorde'] = 41.45, ['item_searing_signet'] = 28.81, ['item_mana_draught'] = 9.63, ['item_essence_ring'] = 8.62, ['item_poor_mans_shield'] = 7.14, ['item_pogo_stick'] = 4.35},
            [3] = {['item_gunpowder_gauntlets'] = 47.37, ['item_gale_guard'] = 22.92, ['item_whisper_of_the_dread'] = 12.4, ['item_psychic_headband'] = 12.06, ['item_jidi_pollen_bag'] = 5.25},
            [4] = {['item_giant_maul'] = 38.84, ['item_magnifying_monocle'] = 23.15, ['item_crippling_crossbow'] = 16.67, ['item_outworld_staff'] = 11.67, ['item_dezun_bloodrite'] = 5.01, ['item_pyrrhic_cloak'] = 4.65},
-           [5] = {['item_desolator_2'] = 34.55, ['item_helm_of_the_undying'] = 23.88, ['item_minotaur_horn'] = 8.41, ['item_demonicon'] = 8.39, ['item_fallen_sky'] = 7.83, ['item_unrelenting_eye'] = 7.35, ['item_spider_legs'] = 6.72, ['item_divine_regalia'] = 2.87},
+           [5] = {['item_mind_breaker'] = 34.55, ['item_helm_of_the_undying'] = 23.88, ['item_minotaur_horn'] = 8.41, ['item_demonicon'] = 8.39, ['item_fallen_sky'] = 7.83, ['item_unrelenting_eye'] = 7.35, ['item_spider_legs'] = 6.72, ['item_divine_regalia'] = 2.87},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_alert'] = 31.92, ['item_enhancement_tough'] = 24.39, ['item_enhancement_mystical'] = 15.25, ['item_enhancement_quickened'] = 14.92, ['item_enhancement_brawny'] = 13.53},
@@ -1961,7 +1961,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 52.48, ['item_mana_draught'] = 16.98, ['item_essence_ring'] = 8.67, ['item_pogo_stick'] = 8.54, ['item_misericorde'] = 8.52, ['item_poor_mans_shield'] = 4.81},
            [3] = {['item_whisper_of_the_dread'] = 28.31, ['item_psychic_headband'] = 25.39, ['item_gale_guard'] = 21.13, ['item_gunpowder_gauntlets'] = 19.54, ['item_jidi_pollen_bag'] = 5.63},
            [4] = {['item_magnifying_monocle'] = 38.36, ['item_dezun_bloodrite'] = 25.29, ['item_giant_maul'] = 14.79, ['item_outworld_staff'] = 12.01, ['item_crippling_crossbow'] = 5.68, ['item_pyrrhic_cloak'] = 3.86},
-           [5] = {['item_helm_of_the_undying'] = 26.86, ['item_desolator_2'] = 19.83, ['item_demonicon'] = 16.8, ['item_fallen_sky'] = 11.49, ['item_minotaur_horn'] = 8.71, ['item_unrelenting_eye'] = 7.25, ['item_spider_legs'] = 6.56, ['item_divine_regalia'] = 2.51},
+           [5] = {['item_helm_of_the_undying'] = 26.86, ['item_mind_breaker'] = 19.83, ['item_demonicon'] = 16.8, ['item_fallen_sky'] = 11.49, ['item_minotaur_horn'] = 8.71, ['item_unrelenting_eye'] = 7.25, ['item_spider_legs'] = 6.56, ['item_divine_regalia'] = 2.51},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 36.85, ['item_enhancement_quickened'] = 27.87, ['item_enhancement_alert'] = 19.17, ['item_enhancement_brawny'] = 10.56, ['item_enhancement_tough'] = 5.55},
@@ -1977,7 +1977,7 @@ local heroList = {
            [2] = {['item_mana_draught'] = 31.37, ['item_essence_ring'] = 28.25, ['item_poor_mans_shield'] = 21.65, ['item_searing_signet'] = 9.75, ['item_pogo_stick'] = 5.72, ['item_misericorde'] = 3.26},
            [3] = {['item_gale_guard'] = 47.18, ['item_jidi_pollen_bag'] = 16.07, ['item_psychic_headband'] = 15.27, ['item_gunpowder_gauntlets'] = 12.23, ['item_whisper_of_the_dread'] = 9.26},
            [4] = {['item_outworld_staff'] = 25.16, ['item_pyrrhic_cloak'] = 23.38, ['item_magnifying_monocle'] = 19.07, ['item_giant_maul'] = 16.6, ['item_crippling_crossbow'] = 8.16, ['item_dezun_bloodrite'] = 7.63},
-           [5] = {['item_helm_of_the_undying'] = 24.47, ['item_desolator_2'] = 22.5, ['item_demonicon'] = 15.25, ['item_fallen_sky'] = 11.97, ['item_minotaur_horn'] = 11.86, ['item_unrelenting_eye'] = 8.12, ['item_spider_legs'] = 4.76, ['item_divine_regalia'] = 1.07},
+           [5] = {['item_helm_of_the_undying'] = 24.47, ['item_mind_breaker'] = 22.5, ['item_demonicon'] = 15.25, ['item_fallen_sky'] = 11.97, ['item_minotaur_horn'] = 11.86, ['item_unrelenting_eye'] = 8.12, ['item_spider_legs'] = 4.76, ['item_divine_regalia'] = 1.07},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_brawny'] = 46.7, ['item_enhancement_mystical'] = 26.09, ['item_enhancement_quickened'] = 14.52, ['item_enhancement_tough'] = 8.14, ['item_enhancement_alert'] = 4.55},
@@ -1993,7 +1993,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 52.59, ['item_mana_draught'] = 18.91, ['item_essence_ring'] = 10.17, ['item_pogo_stick'] = 9.53, ['item_poor_mans_shield'] = 6.73, ['item_misericorde'] = 2.07},
            [3] = {['item_whisper_of_the_dread'] = 34.94, ['item_psychic_headband'] = 27.08, ['item_gale_guard'] = 23.23, ['item_gunpowder_gauntlets'] = 7.43, ['item_jidi_pollen_bag'] = 7.32},
            [4] = {['item_magnifying_monocle'] = 43.78, ['item_dezun_bloodrite'] = 26.74, ['item_outworld_staff'] = 16.26, ['item_giant_maul'] = 5.95, ['item_pyrrhic_cloak'] = 4.78, ['item_crippling_crossbow'] = 2.49},
-           [5] = {['item_helm_of_the_undying'] = 32.14, ['item_demonicon'] = 21.38, ['item_fallen_sky'] = 13.9, ['item_minotaur_horn'] = 8.93, ['item_spider_legs'] = 8.59, ['item_unrelenting_eye'] = 8.23, ['item_desolator_2'] = 4.7, ['item_divine_regalia'] = 2.15},
+           [5] = {['item_helm_of_the_undying'] = 32.14, ['item_demonicon'] = 21.38, ['item_fallen_sky'] = 13.9, ['item_minotaur_horn'] = 8.93, ['item_spider_legs'] = 8.59, ['item_unrelenting_eye'] = 8.23, ['item_mind_breaker'] = 4.7, ['item_divine_regalia'] = 2.15},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 44.29, ['item_enhancement_quickened'] = 29.32, ['item_enhancement_brawny'] = 18.58, ['item_enhancement_tough'] = 4.35, ['item_enhancement_alert'] = 3.46},
@@ -2009,7 +2009,7 @@ local heroList = {
            [2] = {['item_searing_signet'] = 54.71, ['item_mana_draught'] = 28.22, ['item_pogo_stick'] = 6.2, ['item_essence_ring'] = 5.22, ['item_poor_mans_shield'] = 2.84, ['item_misericorde'] = 2.8},
            [3] = {['item_whisper_of_the_dread'] = 57.55, ['item_psychic_headband'] = 18.93, ['item_gale_guard'] = 12.52, ['item_gunpowder_gauntlets'] = 8.98, ['item_jidi_pollen_bag'] = 2.02},
            [4] = {['item_magnifying_monocle'] = 45.02, ['item_dezun_bloodrite'] = 20.94, ['item_outworld_staff'] = 16.28, ['item_giant_maul'] = 10.27, ['item_crippling_crossbow'] = 3.75, ['item_pyrrhic_cloak'] = 3.74},
-           [5] = {['item_helm_of_the_undying'] = 26.01, ['item_demonicon'] = 17.66, ['item_fallen_sky'] = 13.62, ['item_divine_regalia'] = 10.78, ['item_spider_legs'] = 9.29, ['item_minotaur_horn'] = 8.54, ['item_desolator_2'] = 7.52, ['item_unrelenting_eye'] = 6.58},
+           [5] = {['item_helm_of_the_undying'] = 26.01, ['item_demonicon'] = 17.66, ['item_fallen_sky'] = 13.62, ['item_divine_regalia'] = 10.78, ['item_spider_legs'] = 9.29, ['item_minotaur_horn'] = 8.54, ['item_mind_breaker'] = 7.52, ['item_unrelenting_eye'] = 6.58},
         },
        ['enhancement'] = {
            [1] = {['item_enhancement_mystical'] = 48.71, ['item_enhancement_quickened'] = 28.81, ['item_enhancement_brawny'] = 10.1, ['item_enhancement_alert'] = 8.77, ['item_enhancement_tough'] = 3.6},
