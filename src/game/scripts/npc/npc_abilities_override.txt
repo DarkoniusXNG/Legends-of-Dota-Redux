@@ -14,6 +14,7 @@
 #base "heroes\centaur.txt"
 #base "heroes\chaos_knight.txt"
 #base "heroes\chen.txt"
+#base "heroes\clinkz.txt"
 #base "heroes\clockwerk.txt"
 #base "heroes\crystal_maiden.txt"
 #base "heroes\dark_seer.txt"
@@ -96,6 +97,7 @@
 #base "heroes\venomancer.txt"
 #base "heroes\viper.txt"
 #base "heroes\warlock.txt"
+#base "heroes\weaver.txt"
 #base "heroes\windranger.txt"
 #base "heroes\winter_wyvern.txt"
 #base "heroes\witch_doctor.txt"
@@ -2204,12 +2206,6 @@
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand"
 	}
 
-	"weaver_time_lapse"
-	{
-		"ReduxFlags"                                                           "upgradeable | mobility"
-		"ReduxPerks"                                                           "mobility"
-	}
-
 	"shadow_demon_disruption"
 	{
 		"ReduxFlags"                                                           "stun | support | illusion | wtfAutoBan"
@@ -2413,12 +2409,6 @@
 		"ReduxPerks"                                                           "invis | physical"
 		"ReduxCost"                                                            "10"
 	}
-	"weaver_shukuchi"
-	{
-		"ReduxFlags"                                                           "mobility | invis"
-		"ReduxPerks"                                                           "mobility | invis"
-		"ReduxCost"                                                            "90"
-	}
 
 	"queenofpain_blink"
 	{
@@ -2534,13 +2524,6 @@
 	{
 		"ReduxPerks"                                                           "rage"
 		"ReduxCost"                                                            "10"
-	}
-
-	"weaver_geminate_attack"
-	{
-		"ReduxFlags"                                                           "attack_modifier | physical"
-		"ReduxPerks"                                                           "attack_modifier | physical | autocast_basic"
-		"ReduxCost"                                                            "10" // good value low winrate
 	}
 
 	"phantom_lancer_juxtapose"
@@ -2954,11 +2937,6 @@
 		"ReduxPerks"                                                           "blades"
 	}
 
-	"weaver_the_swarm"
-	{
-		"ReduxFlags"                                                           "physical"
-		"ReduxPerks"                                                           "skillshot | physical"
-	}
 	"pugna_nether_blast"
 	{
 		"ReduxPerks"                                                           "skillshot"
@@ -4467,56 +4445,6 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "visage_gravekeepers_cloak"
-	}
-
-	// Weaver
-	"special_bonus_unique_weaver_1"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "weaver_shukuchi"
-	}
-	"special_bonus_unique_weaver_2"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "weaver_geminate_attack"
-	}
-	"special_bonus_unique_weaver_3"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "weaver_the_swarm"
-	}
-	"special_bonus_unique_weaver_4"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "weaver_the_swarm"
-	}
-	"special_bonus_unique_weaver_5"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "weaver_geminate_attack"
-	}
-	"special_bonus_unique_weaver_6"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "weaver_shukuchi"
 	}
 
 	// Io
