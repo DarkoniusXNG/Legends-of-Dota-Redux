@@ -10,7 +10,7 @@ require 'bots.FretBots.Utilities'
 
 -- local debug flag
 local thisDebug = false;
-local isDebug = Debug.IsDebug() and thisDebug;
+local isDebug = thisDebug;
 
 local baseBonusRef = 120 -- must be greater than 50.
 

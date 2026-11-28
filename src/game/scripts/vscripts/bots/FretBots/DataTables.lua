@@ -19,9 +19,9 @@ local Localization = require 'bots/FunLib/localization'
 
 -- local debug flags
 local thisDebug = false
-local isDebug = Debug.IsDebug() and thisDebug
-local isChatDebug = Debug.IsDebug() and false
-local isVerboseDebug = Debug.IsDebug() and false
+local isDebug = thisDebug
+local isChatDebug = false
+local isVerboseDebug = false
 -- Set to true to initialize data tables on loading this file every time
 local isSoloDebug = false
 -- Set to true to buff Fret if he's in the game

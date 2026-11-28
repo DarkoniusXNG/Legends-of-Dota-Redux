@@ -20,7 +20,7 @@ local StaticNeutralsMatchup = require('bots.FretBots.neutrals_data')
 
 -- local debug flag
 local thisDebug = false;
-local isDebug = Debug.IsDebug() and thisDebug;
+local isDebug = thisDebug;
 local isDebugChat = isDebug and true
 
 -- announce bonuses to chat?

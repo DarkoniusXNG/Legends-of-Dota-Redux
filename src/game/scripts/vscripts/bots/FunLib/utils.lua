@@ -105,6 +105,7 @@ do
     local function wrapErrorToString(self, getDescription)
         return function(self)
             local description = getDescription(self)
+            if not debug then return description
             local caller = debug.getinfo(3, "f")
             local isClassicLua = __TS__StringIncludes(_VERSION, "Lua 5.0") or _VERSION == "Lua 5.1"
             if isClassicLua or caller and caller.func ~= error then

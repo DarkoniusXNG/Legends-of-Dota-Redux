@@ -11,7 +11,7 @@ require 'bots.FretBots.Utilities'
 
 -- local debug flag
 local thisDebug = true;
-local isDebug = Debug.IsDebug() and thisDebug;
+local isDebug = thisDebug;
 local isDebugChat = isDebug and true
 
 -- announce bonuses to chat?

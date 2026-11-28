@@ -673,7 +673,7 @@ local duplicates = {
 }
 
 local forbidden_melee = {
-	item_dragon_lance = 1,
+	--item_dragon_lance = 1,
 	item_hurricane_pike = 1,
 	item_hydras_breath = 1,
 	item_manta = 1, -- lags

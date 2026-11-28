@@ -10,7 +10,7 @@ require 'bots.FretBots.Timers'
 
 -- local debug flag
 local thisDebug = false
-local isDebug = Debug.IsDebug() and thisDebug
+local isDebug = thisDebug
 
 -- Instantiate ourself
 if HeroLoneDruid == nil then

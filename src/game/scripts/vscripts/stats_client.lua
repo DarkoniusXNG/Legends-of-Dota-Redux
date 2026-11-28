@@ -13,7 +13,7 @@ StatsClient.AuthKey = LoadKeyValues('scripts/kv/stats_client.kv').AuthKey
 StatsClient.Debug = IsInToolsMode()
 StatsClient.ServerAddress = StatsClient.Debug and "http://localhost:8080/" or "https://darkoniusxngserver.onrender.com/"
 
-StatsClient.GameVersion = "3.1.2"
+StatsClient.GameVersion = "3.1.2" -- this was maybe relevant with the older server
 StatsClient.SortedAbilityDataEntries = StatsClient.SortedAbilityDataEntries or {}
 
 function StatsClient:SubscribeToClientEvents()
@@ -310,91 +310,109 @@ function StatsClient:Send(path, data, callback, retryCount, protocol, _currentRe
 	if path == 'saveOptions' or path == 'saveBans' then
 		local already_there = false
 		local request = CreateHTTPRequestScriptVM("GET", self.ServerAddress..newpath)
-		request:SetHTTPRequestGetOrPostParameter("id", tostring(new_data.id))
-		request:Send(function(response)
-			if response.StatusCode == 200 and response.Body then
-				if response.Body ~= "[]" then
-					already_there = true
-					print("[StatsClient] "..newpath.." for this player exist on the server already.")
+		if request then
+			request:SetHTTPRequestGetOrPostParameter("id", tostring(new_data.id))
+			request:Send(function(response)
+				if response.StatusCode == 200 and response.Body then
+					if response.Body ~= "[]" then
+						already_there = true
+						print("[StatsClient] "..newpath.." for this player exist on the server already.")
+					end
+				else
+					print("status code == "..response.StatusCode)
+					print("body == "..tostring(response.Body))
 				end
-			else
-				print("status code == "..response.StatusCode)
-				print("body == "..tostring(response.Body))
-			end
-		end)
+			end)
+		else
+			GameRules:SendCustomMessage("Valve disabled HTTP requests in custom games.", 0, 0)
+		end
 		Timers:CreateTimer(2, function()
 			if already_there then
 				local request = CreateHTTPRequestScriptVM("DELETE", StatsClient.ServerAddress..newpath.."/"..new_data.id)
-				request:SetHTTPRequestHeaderValue("Auth-Key", StatsClient.AuthKey)
-				request:Send(function(response)
-					if response.StatusCode == 200 and response.Body then
-						print("[StatsClient] Deleted Old "..newpath)
-						local request2 = CreateHTTPRequestScriptVM("POST", StatsClient.ServerAddress..newpath)
-						request2:SetHTTPRequestHeaderValue("Auth-Key", StatsClient.AuthKey)
-						request2:SetHTTPRequestRawPostBody("application/json", json.encode(new_data))
-						request2:Send(function(response2)
-							if response2.StatusCode == 201 and response2.Body then
-								print("[StatsClient] New "..newpath.." Saved")
-								if callback then
-									callback()
-								end
+				if request then
+					request:SetHTTPRequestHeaderValue("Auth-Key", StatsClient.AuthKey)
+					request:Send(function(response)
+						if response.StatusCode == 200 and response.Body then
+							print("[StatsClient] Deleted Old "..newpath)
+							local request2 = CreateHTTPRequestScriptVM("POST", StatsClient.ServerAddress..newpath)
+							if request2 then
+								request2:SetHTTPRequestHeaderValue("Auth-Key", StatsClient.AuthKey)
+								request2:SetHTTPRequestRawPostBody("application/json", json.encode(new_data))
+								request2:Send(function(response2)
+									if response2.StatusCode == 201 and response2.Body then
+										print("[StatsClient] New "..newpath.." Saved")
+										if callback then
+											callback()
+										end
+									else
+										print("status code == "..response2.StatusCode)
+										print("body == "..tostring(response2.Body))
+										GameRules:SendCustomMessage("Saving "..newpath.." failed!", 0, 0)
+									end
+								end)
 							else
-								print("status code == "..response2.StatusCode)
-								print("body == "..tostring(response2.Body))
-								GameRules:SendCustomMessage("Saving "..newpath.." failed!", 0, 0)
+								GameRules:SendCustomMessage("HTTP POST request failed. Saving "..newpath.." failed!", 0, 0)
 							end
-						end)
-					else
-						print("status code == "..response.StatusCode)
-						print("body == "..tostring(response.Body))
-						GameRules:SendCustomMessage("Saving "..newpath.." failed!", 0, 0)
-					end
-				end)
+						else
+							print("status code == "..response.StatusCode)
+							print("body == "..tostring(response.Body))
+							GameRules:SendCustomMessage("Saving "..newpath.." failed!", 0, 0)
+						end
+					end)
+				else
+					GameRules:SendCustomMessage("HTTP DELETE request failed. Saving "..newpath.." failed!", 0, 0)
+				end
 			else
 				local request = CreateHTTPRequestScriptVM("POST", StatsClient.ServerAddress..newpath)
-				request:SetHTTPRequestHeaderValue("Auth-Key", StatsClient.AuthKey)
-				request:SetHTTPRequestRawPostBody("application/json", json.encode(new_data))
-				request:Send(function(response)
-					if response.StatusCode == 201 and response.Body then
-						print("[StatsClient] New "..newpath.." Saved!")
-						if callback then
-							callback()
+				if request then
+					request:SetHTTPRequestHeaderValue("Auth-Key", StatsClient.AuthKey)
+					request:SetHTTPRequestRawPostBody("application/json", json.encode(new_data))
+					request:Send(function(response)
+						if response.StatusCode == 201 and response.Body then
+							print("[StatsClient] New "..newpath.." Saved!")
+							if callback then
+								callback()
+							end
+						else
+							print("status code == "..response.StatusCode)
+							print("body == "..tostring(response.Body))
+							GameRules:SendCustomMessage("Saving "..newpath.." failed!", 0, 0)
 						end
-					else
-						print("status code == "..response.StatusCode)
-						print("body == "..tostring(response.Body))
-						GameRules:SendCustomMessage("Saving "..newpath.." failed!", 0, 0)
-					end
-				end)
+					end)
+				end
 			end
 		end)
 	elseif path == 'loadOptions' or path == 'loadBans' then
 		local request = CreateHTTPRequestScriptVM("GET", self.ServerAddress..newpath)
-		request:SetHTTPRequestGetOrPostParameter("id", tostring(new_data.id))
-		request:Send(function(response)
-			if response.StatusCode == 200 and response.Body then
-				if response.Body ~= "[]" then
-					if callback then
-						local obj = json.decode(response.Body)
-						print("[StatsClient] "..newpath.." Loaded!")
-						if obj then
-							local new_obj = {}
-							new_obj.steamID = obj[1].id
-							if path == 'loadOptions' then
-								new_obj.content = obj[1].content
-							elseif path == 'loadBans' then
-								new_obj.bans = obj[1].bans
+		if request then
+			request:SetHTTPRequestGetOrPostParameter("id", tostring(new_data.id))
+			request:Send(function(response)
+				if response.StatusCode == 200 and response.Body then
+					if response.Body ~= "[]" then
+						if callback then
+							local obj = json.decode(response.Body)
+							print("[StatsClient] "..newpath.." Loaded!")
+							if obj then
+								local new_obj = {}
+								new_obj.steamID = obj[1].id
+								if path == 'loadOptions' then
+									new_obj.content = obj[1].content
+								elseif path == 'loadBans' then
+									new_obj.bans = obj[1].bans
+								end
+								callback(new_obj)
 							end
-							callback(new_obj)
 						end
 					end
+				else
+					print("status code == "..response.StatusCode)
+					print("body == "..tostring(response.Body))
+					GameRules:SendCustomMessage("Loading "..newpath.." failed!", 0, 0)
 				end
-			else
-				print("status code == "..response.StatusCode)
-				print("body == "..tostring(response.Body))
-				GameRules:SendCustomMessage("Loading "..newpath.." failed!", 0, 0)
-			end
-		end)
+			end)
+		else
+			GameRules:SendCustomMessage("Valve disabled HTTP requests in custom games.", 0, 0)
+		end
 	end
 	
 	--local request = CreateHTTPRequestScriptVM(protocol or "POST", self.ServerAddress .. path)

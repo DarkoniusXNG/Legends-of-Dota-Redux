@@ -114,7 +114,7 @@ end
 -- Create the game mode when we activate
 function Activate()
     -- Print LoD version header
-    local versionNumber = "7.41.3"
+    local versionNumber = "7.42.1"
     print('\n\nDota 2 Redux is activating! (v'..versionNumber..')')
 
    -- Load specific modules

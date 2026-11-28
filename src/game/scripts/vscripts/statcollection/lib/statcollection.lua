@@ -540,22 +540,24 @@ function statCollection:sendStage(stageName, payload, callback, override_host)
         statCollection:print(encoded)
     end
 
-    -- Add the data
-    req:SetHTTPRequestGetOrPostParameter('payload', encoded)
+    if req then
+        -- Add the data
+        req:SetHTTPRequestGetOrPostParameter('payload', encoded)
 
-    -- Send the request
-    req:Send(function(res)
-        if res.StatusCode ~= 200 or not res.Body then
-            statCollection:print(errorFailedToContactServer)
-            return
-        end
+        -- Send the request
+        req:Send(function(res)
+            if res.StatusCode ~= 200 or not res.Body then
+                statCollection:print(errorFailedToContactServer)
+                return
+            end
 
-        -- Try to decode the result
-        local obj, pos, err = json.decode(res.Body, 1, nil)
+            -- Try to decode the result
+            local obj, pos, err = json.decode(res.Body, 1, nil)
 
-        -- Feed the result into our callback
-        callback(err, obj)
-    end)
+            -- Feed the result into our callback
+            callback(err, obj)
+        end)
+    end
 end
 
 -- Checks the error and result objects and returns whether its invalid or not

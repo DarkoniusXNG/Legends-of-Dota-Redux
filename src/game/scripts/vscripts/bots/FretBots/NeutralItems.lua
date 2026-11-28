@@ -13,7 +13,7 @@ local masterNeutralTable = dofile('bots.FretBots.SettingsNeutralItemTable')
 
 -- local debug flag
 local thisDebug = true;
-local isDebug = Debug.IsDebug() and thisDebug;
+local isDebug = thisDebug;
 local isDebugChat = isDebug and true
 
 -- Instantiate ourself
