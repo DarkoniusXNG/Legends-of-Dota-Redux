@@ -123,14 +123,14 @@
 
 		"TalentRequiredAbility"                                                   "warlock_upheaval"
 	}
-	"special_bonus_unique_warlock_upheaval_aoe"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_warlock_upheaval_aoe"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "warlock_upheaval"
-	}
+		// "TalentRequiredAbility"                                                   "warlock_upheaval"
+	// }
 	"special_bonus_unique_warlock_fatal_bonds_count"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -138,5 +138,13 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "warlock_fatal_bonds"
+	}
+	"special_bonus_unique_warlock_shadow_word_damage"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "warlock_shadow_word"
 	}
 }

@@ -177,4 +177,12 @@
 
 		"TalentRequiredAbility"                                                   "venomancer_noxious_plague"
 	}
+	"special_bonus_unique_venomancer_plague_damage"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "venomancer_noxious_plague"
+	}
 }

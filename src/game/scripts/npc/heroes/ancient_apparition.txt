@@ -96,7 +96,7 @@
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"			"ancient_apparition_ice_vortex"
+		"TalentRequiredAbility"			"ancient_apparition_cold_feet"
 	}
 
 	"special_bonus_unique_ancient_apparition_5"
@@ -117,14 +117,14 @@
 		"TalentRequiredAbility"			"ancient_apparition_chilling_touch"
 	}
 
-	"special_bonus_unique_ancient_apparition_8"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_ancient_apparition_8"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"			"ancient_apparition_death_rime"
-	}
+		// "TalentRequiredAbility"			"ancient_apparition_death_rime"
+	// }
 
 	"special_bonus_unique_ancient_apparition_ice_vortex_duration"
 	{
@@ -135,14 +135,14 @@
 		"TalentRequiredAbility"			"ancient_apparition_ice_blast"
 	}
 
-	"special_bonus_unique_ancient_apparition_cold_feet_dps"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_ancient_apparition_cold_feet_dps"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "ancient_apparition_cold_feet"
-	}
+		// "TalentRequiredAbility"                                                   "ancient_apparition_cold_feet"
+	// }
 
 	"special_bonus_unique_ancient_apparition_cold_feet_distance"
 	{
@@ -152,4 +152,22 @@
 
 		"TalentRequiredAbility"                                                   "ancient_apparition_cold_feet"
 	}
+
+	"special_bonus_unique_ancient_apparition_bone_chill"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "ancient_apparition_bone_chill"
+	}
+
+	// "special_bonus_unique_ancient_apparition_vortex_slow"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                   "ancient_apparition_ice_vortex"
+	// }
 }
