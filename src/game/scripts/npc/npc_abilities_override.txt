@@ -159,12 +159,6 @@
 		}
 	}
 
-	"clinkz_infernal_shred"
-	{
-		"ReduxFlags"                                                           "attack_modifier | physical"
-		"ReduxPerks"                                                           "attack_modifier | fire | physical"
-	}
-
 	"puck_puckish"
 	{
 		"ReduxFlags"                                                           "doNotRandom | mana"
@@ -606,85 +600,6 @@
 		"ReduxPerks"                                                           "transformation | undead"
 	}
 
-	"clinkz_bone_and_arrow"
-	{
-		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"AbilityTextureName"                                                   "custom/npc_dota_hero_clinkz_perk"
-
-		"MaxLevel"                                                             "4"
-
-		"Innate"                                                               "0"
-
-		"ReduxFlags"                                                           "doNotRandom"
-		"ReduxPerks"                                                           "undead"
-
-		"AbilityValues"
-		{
-			"skeleton_duration"
-			{
-				"value"						"15 20 25 30"
-			}
-
-			"skeleton_health"
-			{
-				"value"					"8"
-			}
-
-			"skeleton_health_tooltip"
-			{
-				"value"					"2"
-
-			}
-			"skeleton_building_damage_reduction"			"75 60 45 30"
-			"attack_rate"			"1.6 1.4 1.2 1.0"
-			"damage_percent"
-			{
-				"value"					"20 30 40 50"
-			}
-		}
-	}
-
-	"clinkz_death_pact"
-	{
-		"ReduxPerks"                                                           "undead"
-	}
-
-	"clinkz_tar_bomb"
-	{
-		"ReduxFlags"                    "physical"
-		"ReduxPerks"                    "fire | attack_modifier | autocast_basic | physical"
-
-		"AbilityCastRange"				"1000"
-		"AbilityCooldown"				"6 5 4 3"
-		"AbilityManaCost"				"40 45 55 60"
-
-		"AbilityValues"
-		{
-			"radius"
-			{
-				"value"		"325"
-				"affected_by_aoe_increase"	"1"
-			}
-			"projectile_speed"					"2000"
-			"damage_bonus"
-			{
-				"value"					"20 35 50 65"
-			}
-			"ground_duration"				"5"
-			"slow_movement_speed"			"-20 -25 -30 -35"
-			"slow_duration"					"2.5"
-			"has_multishot"
-			{
-				"special_bonus_unique_clinkz_3"		"1"
-			}
-			"impact_damage"
-			{
-				"value"				"50 75 100 125"
-				"DamageTypeTooltip"				"DAMAGE_TYPE_MAGICAL"
-			}
-		}
-	}
-
 	"shredder_twisted_chakram"
 	{
 		"ReduxFlags"                                                           "doNotRandom"
@@ -760,31 +675,6 @@
 			"damage_growth"		"10"
 			"disarm_duration"	"2 3 4 5"
 			"windup_time"		"0.5"
-		}
-	}
-
-	"clinkz_burning_barrage"
-	{
-		"ReduxFlags"					"aoe_attack | instant_attacks"
-		"ReduxPerks"					"channeled | fire | skillshot"
-
-		"MaxLevel"						"4"
-
-		"AbilityChannelTime"			"2.0"
-		"AbilityCooldown"				"17 16 15 14"
-		"AbilityManaCost"				"40"
-
-		"AbilityValues"
-		{
-			"wave_count"			"6"
-			"range"					"850"
-			"damage_pct"			"75 80 85 90"
-			"projectile_width"
-			{
-				"value"		"200"
-				"affected_by_aoe_increase"	"1"
-			}
-			"archers_use_barrage"		"0"
 		}
 	}
 
@@ -2461,13 +2351,6 @@
 		"ReduxPerks"                                                           "mobility | scientific | skillshot"
 	}
 
-	"clinkz_wind_walk"
-	{
-		"ReduxFlags"                                                           "mobility | invis"
-		"ReduxPerks"                                                           "mobility | invis | undead"
-		"ReduxCost"                                                            "40"
-	}
-
 	"treant_natures_guise"
 	{
 		"ReduxFlags"                   	"mobility | invis | semi_passive"
@@ -2632,12 +2515,6 @@
 		"ReduxPerks"                                                           "attack_modifier | physical"
 		"ReduxCost"                                                            "80"
 		"ReduxBans"                                                            "ursa_fury_swipes_lod"
-	}
-
-	"clinkz_searing_arrows"
-	{
-		"ReduxFlags"                                                           "attack_modifier | physical"
-		"ReduxPerks"                                                           "attack_modifier | fire | autocast_basic | physical | ranger"
 	}
 
 	"slark_essence_shift"
@@ -3404,25 +3281,6 @@
 		}
 	}
 
-	"clinkz_burning_army"
-	{
-		"ReduxFlags"                                                           "upgradeable | doNotRandom | summon | wtfAutoBan"
-		"ReduxPerks"                                                           "fire | summon_non_ult | undead"
-		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // lag
-
-		"MaxLevel"						"4"
-
-		"AbilityCooldown"				"70 65 60 55"
-		"AbilityManaCost"				"150"
-
-		"AbilityValues"
-		{
-			"range"			"900"
-			"count"			"6"
-			"spawn_interval"	"0.4 0.3 0.2 0.1"
-		}
-	}
-
 	"visage_silent_as_the_grave" // current innate
 	{
 		"ReduxFlags"	"mobility | invis | upgradeable"
@@ -3433,11 +3291,6 @@
 	"void_spirit_aether_remnant"
 	{
 		"ReduxPerks"                                                           "enemymoving | trap"
-	}
-
-	"clinkz_strafe"
-	{
-		"ReduxPerks"                                                           "fire | ranger"
 	}
 
 	"pangolier_rollup"
@@ -4722,64 +4575,6 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "wisp_relocate"
-	}
-
-	// Clinkz
-	"special_bonus_unique_clinkz_1"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "clinkz_strafe"
-	}
-	"special_bonus_unique_clinkz_3"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "clinkz_searing_arrows"
-	}
-	"special_bonus_unique_clinkz_4"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "clinkz_strafe"
-	}
-	"special_bonus_unique_clinkz_7"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "clinkz_strafe"
-	}
-	"special_bonus_unique_clinkz_8"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "clinkz_death_pact"
-	}
-	"special_bonus_unique_clinkz_9"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "clinkz_death_pact"
-	}
-	"special_bonus_unique_clinkz_10"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "clinkz_wind_walk"
 	}
 
 	// Broodmother
