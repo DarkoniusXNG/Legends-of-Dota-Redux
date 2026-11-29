@@ -958,13 +958,13 @@ end
 
 (function()
     util.abilityKVs = LoadKeyValues('scripts/npc/npc_abilities.txt')
-    local absOverride = LoadKeyValues('scripts/npc/npc_abilities_override.txt')
-    local absCustom = LoadKeyValues('scripts/npc/npc_abilities_custom.txt')
+    util.absOverride = LoadKeyValues('scripts/npc/npc_abilities_override.txt')
+    util.absCustom = LoadKeyValues('scripts/npc/npc_abilities_custom.txt')
 
-    util:MergeTables(util.abilityKVs, absOverride)
-    util:MergeTables(util.abilityKVs, absCustom)
+    util:MergeTables(util.abilityKVs, util.absOverride)
+    util:MergeTables(util.abilityKVs, util.absCustom)
 
-    for abilityName,data in pairs(util.abilityKVs) do
+    for abilityName, data in pairs(util.abilityKVs) do
         if type(data) ~= 'table' then
             util.abilityKVs[abilityName] = nil
         end

@@ -39,8 +39,8 @@ require('ingame')
 function Precache(context)
     -- COMMENT THE BELOW OUT IF YOU DO NOT WANT TO COMPILE ASSETS
     if IsInToolsMode() then
-        local abilities = LoadKeyValues('scripts/npc/npc_abilities_custom.txt')
-        for ability,content in pairs(abilities) do
+        local abilities = util.absCustom
+        for ability, content in pairs(abilities) do
             if type(content) == "table" then
                 for block,val in pairs(content) do
                   if block == "precache" then

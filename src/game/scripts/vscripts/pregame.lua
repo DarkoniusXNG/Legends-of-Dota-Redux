@@ -52,8 +52,8 @@ LinkLuaModifier("modifier_bat_manager","abilities/modifiers/modifier_bat_manager
 -- Load KVs
 GameRules.KVs = {}
 GameRules.KVs["npc_abilities"] = util.abilityKVs
-GameRules.KVs["npc_abilities_custom"] = LoadKeyValues('scripts/npc/npc_abilities_custom.txt')
-GameRules.KVs["npc_abilities_override"] = LoadKeyValues('scripts/npc/npc_abilities_override.txt')
+GameRules.KVs["npc_abilities_custom"] = util.absCustom
+GameRules.KVs["npc_abilities_override"] = util.absOverride
 GameRules.KVs.herolist = LoadKeyValues('scripts/npc/herolist.txt')
 GameRules.KVs.abilitylist = LoadKeyValues('scripts/kv/abilities.kv')
 
