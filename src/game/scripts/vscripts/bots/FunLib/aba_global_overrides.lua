@@ -104,6 +104,40 @@ function GetUnitToUnitDistance(unit1, unit2)
 	return original_GetUnitToUnitDistance(unit1, unit2)
 end
 
+function protectedcall(fn, ...)
+	if type(fn) ~= "function" then
+        return false, "attempt to call a " .. type(fn) .. " value [CUSTOM pcall]"
+    end
+
+    print(coroutine)
+	local co = coroutine.create(fn)
+    local results = { coroutine.resume(co, ...) }
+    return unpack(results)
+end
+
+function xprotectedcall(fn, err_handler, ...)
+    if type(fn) ~= "function" then
+        return false, err_handler("attempt to call a " .. type(fn) .. " value [CUSTOM xpcall]")
+    end
+
+    print(coroutine)
+	local co = coroutine.create(fn)
+    local results = { coroutine.resume(co, ...) }
+
+    if results[1] then
+        -- Success: return true and all results
+        return unpack(results)
+    else
+        -- Failure: run err_handler while coroutine stack is still intact
+        local ok, handled_err = protectedcall(err_handler, results[2])
+        if ok then
+            return false, handled_err
+        else
+            return false, "error in error handling [CUSTOM xpcall]"
+        end
+    end
+end
+
 local originalWasRecentlyDamagedByAnyHero = CDOTA_Bot_Script.WasRecentlyDamagedByAnyHero
 function CDOTA_Bot_Script:WasRecentlyDamagedByAnyHero(fInterval)
     if not self:IsHero() then

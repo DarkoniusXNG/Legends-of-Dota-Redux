@@ -34,25 +34,29 @@ end
 function Request.RawPostRequest(self, url, callback, postData)
     local reqData = JSON.encode(postData)
     local req = CreateRemoteHTTPRequest(url)
-    req:SetHTTPRequestRawPostBody("application/json", reqData)
-    req:Send(function(result)
-        print((("Raw " .. url) .. " Result: ") .. tostring(result))
-        local resultData = JSON.decode(result)
-        print("Jsonified result: " .. tostring(resultData))
-        if callback then
-            callback(result)
-        end
-    end)
+    if req then
+        req:SetHTTPRequestRawPostBody("application/json", reqData)
+        req:Send(function(result)
+            print((("Raw " .. url) .. " Result: ") .. tostring(result))
+            local resultData = JSON.decode(result)
+            print("Jsonified result: " .. tostring(resultData))
+            if callback then
+                callback(result)
+            end
+        end)
+    end
     return req
 end
 function Request.RawGetRequest(self, url, callback)
     local req = CreateRemoteHTTPRequest(url)
-    req:Send(function(result)
-        print((("Raw " .. url) .. " Result: ") .. tostring(result))
-        if callback then
-            callback(result)
-        end
-    end)
+    if req then
+        req:Send(function(result)
+            print((("Raw " .. url) .. " Result: ") .. tostring(result))
+            if callback then
+                callback(result)
+            end
+        end)
+    end
     return req
 end
 Request.UUID = nil

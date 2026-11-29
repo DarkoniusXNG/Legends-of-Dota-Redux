@@ -10,13 +10,13 @@ local Localization = require 'bots/FunLib/localization'
 local HeroPositions = {}
 local function tryLoadWeights()
 	-- Try bot-script-style path first
-	local ok, mod = pcall(require, GetScriptDirectory()..'/FunLib/aba_hero_pos_weights')
+	local ok, mod = protectedcall(require, GetScriptDirectory()..'/FunLib/aba_hero_pos_weights')
 	if ok and mod and mod.HeroPositions then
 		HeroPositions = mod.HeroPositions
 		return true
 	end
 	-- Try dot-separated path (server-side context)
-	ok, mod = pcall(require, 'bots.FunLib.aba_hero_pos_weights')
+	ok, mod = protectedcall(require, 'bots.FunLib.aba_hero_pos_weights')
 	if ok and mod and mod.HeroPositions then
 		HeroPositions = mod.HeroPositions
 		return true

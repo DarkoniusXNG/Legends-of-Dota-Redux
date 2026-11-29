@@ -1181,7 +1181,7 @@ function ____exports.GetDefendDesireHelper(bot, lane)
     end
     return nDefendDesire
 end
-okLoc, Localization = pcall(
+okLoc, Localization = protectedcall(
     require,
     GetScriptDirectory() .. "/FunLib/localization"
 )

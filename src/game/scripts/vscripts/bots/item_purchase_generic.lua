@@ -452,7 +452,7 @@ function ItemPurchaseThink()
 
 		-- Load new hero's item build
 		local heroFile = string.gsub(botName, "npc_dota_", "")
-		local ok, newBuild = pcall(dofile, GetScriptDirectory().."/BotLib/"..heroFile)
+		local ok, newBuild = protectedcall(dofile, GetScriptDirectory().."/BotLib/"..heroFile)
 		if ok and newBuild ~= nil and newBuild['sBuyList'] ~= nil then
 			BotBuild = newBuild
 			sPurchaseList = newBuild['sBuyList']
@@ -574,7 +574,7 @@ function ItemPurchaseThink()
 
 		-- Reload BotBuild to get new role's item list
 		local heroFile = string.gsub(botName, "npc_dota_", "")
-		local ok, newBuild = pcall(dofile, GetScriptDirectory().."/BotLib/"..heroFile)
+		local ok, newBuild = protectedcall(dofile, GetScriptDirectory().."/BotLib/"..heroFile)
 		if ok and newBuild ~= nil and newBuild['sBuyList'] ~= nil then
 			BotBuild = newBuild
 			sPurchaseList = newBuild['sBuyList']

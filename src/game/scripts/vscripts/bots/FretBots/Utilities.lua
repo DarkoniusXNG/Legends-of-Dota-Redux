@@ -300,7 +300,7 @@ function Utilities:CheatWarning()
 end
 
 function Utilities:ActuallyPlaySound(sound)
-	local success, result = pcall(function()
+	local success, result = protectedcall(function()
         if (Utilities.CanPlaySound()) then
 			EmitGlobalSound(sound)
 		end
@@ -554,10 +554,10 @@ function Utilities:RandomTableEntry(tableData)
 		return tableData[keys[math.random(#keys)]]
 end
 
--- Attempts to pcall arbitray text
+-- Attempts to protectedcall arbitray text
 function Utilities:PCallText(text)
 	local command = loadstring(text)
-	pcall(command)
+	protectedcall(command)
 end
 
 -- returns the playerID of the host

@@ -677,8 +677,8 @@ end
 
 function DataTables:GetRole(hero)
 	-- Try position weights first (covers 127 heroes, data-driven)
-	local okW, posModule = pcall(require, GetScriptDirectory()..'/FunLib/aba_hero_pos_weights')
-	if not okW then okW, posModule = pcall(require, 'bots.FunLib.aba_hero_pos_weights') end
+	local okW, posModule = protectedcall(require, GetScriptDirectory()..'/FunLib/aba_hero_pos_weights')
+	if not okW then okW, posModule = protectedcall(require, 'bots.FunLib.aba_hero_pos_weights') end
 	if okW and posModule and posModule.HeroPositions and posModule.HeroPositions[hero] then
 		local weights = posModule.HeroPositions[hero]
 		local bestRole = 3  -- default offlane

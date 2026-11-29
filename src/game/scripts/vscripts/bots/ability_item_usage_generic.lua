@@ -32,7 +32,7 @@ local nLastKnownPosition = nil  -- tracks bot's position for !pos swap detection
 local function ReloadBotBuild(reason)
 	local heroFile = string.gsub(botName, "npc_dota_", "")
 	print("[Reload] "..reason.." for "..botName..", loading BotLib/"..heroFile)
-	local ok, newBuild = pcall(dofile, GetScriptDirectory().."/BotLib/"..heroFile)
+	local ok, newBuild = protectedcall(dofile, GetScriptDirectory().."/BotLib/"..heroFile)
 	if ok and newBuild ~= nil then
 		BotBuild = newBuild
 		bDeafaultAbilityHero = BotBuild['bDeafaultAbility']
@@ -91,7 +91,7 @@ local function RefreshBotHandle()
 		bNeedARDMReload = false
 		local heroFile = string.gsub(botName, "npc_dota_", "")
 		print("[ARDM] Loading BotLib/"..heroFile..".lua for "..botName)
-		local ok, newBuild = pcall(dofile, GetScriptDirectory().."/BotLib/"..heroFile)
+		local ok, newBuild = protectedcall(dofile, GetScriptDirectory().."/BotLib/"..heroFile)
 		if not ok then
 			print("[ARDM] dofile FAILED for "..heroFile..": "..tostring(newBuild))
 		end

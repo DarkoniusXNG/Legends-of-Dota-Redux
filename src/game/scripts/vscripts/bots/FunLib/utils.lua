@@ -2272,7 +2272,7 @@ function ____exports.IsBotThinkingMeaningfulAction(bot, thinkLess, ____type)
         return cachedRes
     end
     do
-        local ____try, ____hasReturned, ____returnValue = pcall(function()
+        local ____try, ____hasReturned, ____returnValue = protectedcall(function()
             if __TS__ArrayIncludes(
                 meaningfulActivities,
                 bot:GetAnimActivity()

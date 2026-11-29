@@ -15,7 +15,7 @@ end
 function HeroSounds:PlaySoundByName(hero, soundName)
 	-- longstanding tradtion has our sounds in all caps, help the player out here
 
-	local success, result = pcall(function()
+	local success, result = protectedcall(function()
         local name = string.upper(soundName)
 		if (heroSounds[hero] ~= nil) then
 			local sounds = heroSounds[hero]
@@ -32,7 +32,7 @@ end
 
 -- Attempts to play a random sound that matches the attribute passed
 function HeroSounds:PlaySoundByAttribute(hero, attributeValue)
-	local success, result = pcall(function()
+	local success, result = protectedcall(function()
         local soundList = {}
 		local attribute = string.upper(attributeValue)
 		if (heroSounds[hero] ~= nil) then
@@ -56,7 +56,7 @@ end
 
 -- Attempts to play a random sound that matches the attribute passed
 function HeroSounds:PlayRandomSound(hero)
-	local success, result = pcall(function()
+	local success, result = protectedcall(function()
         if (hero == nil) then
 			return
 		end
@@ -76,7 +76,7 @@ end
 -- Determines if a sound matches an attribute
 function HeroSounds:MatchesAttribute(sound, attribute)
 	-- Sanity checks: Ensure sound is a table with the proper entries
-	local success, result = pcall(function()
+	local success, result = protectedcall(function()
         if (type(sound) ~= 'table') then
 			return false
 		end
@@ -112,7 +112,7 @@ end
 
 -- Attempts to translate an argument into a hero name
 function HeroSounds:ParseHero(argument)
-	local success, result = pcall(function()
+	local success, result = protectedcall(function()
         -- just to be fun and inconsistent, all of the hero aliases are lowercase
 		local arg = string.lower(argument)
 		if (VoHeroes[arg] ~= nil) then
@@ -126,7 +126,7 @@ end
 
 -- Attempts to get a sound name from a sound entry
 function HeroSounds:GetSoundName(sound)
-	local success, result = pcall(function()
+	local success, result = protectedcall(function()
 		-- if the entry is a table, it should have a .sound
 		if (type(sound) == 'table') then
 			return sound.sound
@@ -141,7 +141,7 @@ end
 
 -- Attempts to play a sound
 function HeroSounds:TryPlaySound(sound)
-	local success, result = pcall(function()
+	local success, result = protectedcall(function()
 		local name = HeroSounds:GetSoundName(sound)
 		if (name ~= nil) then
 			Utilities:TestSound(name)

@@ -58,7 +58,7 @@ if Timers == nil then
         -- Run the callback
         local status, nextCall
         if v.context then
-          status, nextCall = xpcall(
+          status, nextCall = xprotectedcall(
             function() return v.callback(v.context, v) end,
             function (msg)
               if debug then
@@ -69,7 +69,7 @@ if Timers == nil then
             end
           )
         else
-          status, nextCall = xpcall(
+          status, nextCall = xprotectedcall(
             function() return v.callback(v) end,
             function (msg)
               if debug then

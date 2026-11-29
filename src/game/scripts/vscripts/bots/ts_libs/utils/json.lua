@@ -44,7 +44,7 @@ SOFTWARE.
 -- global dependencies:
 local pairs, type, tostring, tonumber, getmetatable, setmetatable, rawset =
       pairs, type, tostring, tonumber, getmetatable, setmetatable, rawset
-local error, require, pcall, select = error, require, pcall, select
+local error, require, protectedcall, select = error, require, protectedcall, select
 local floor, huge = math.floor, math.huge
 local strrep, gsub, strsub, strbyte, strchar, strfind, strlen, strformat =
       string.rep, string.gsub, string.sub, string.byte, string.char,
@@ -60,7 +60,7 @@ end
 
 local _ENV = nil -- blocking globals in Lua 5.2
 
-pcall (function()
+protectedcall (function()
   -- Enable access to blocked metatables.
   -- Don't worry, this module doesn't change anything in them.
   local debmeta = require "debug".getmetatable
@@ -599,7 +599,7 @@ end
 
 -- removed
 if always_try_using_lpeg then
-  pcall (json.use_lpeg)
+  protectedcall (json.use_lpeg)
 end
 
 return json

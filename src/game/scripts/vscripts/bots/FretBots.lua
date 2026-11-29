@@ -79,7 +79,7 @@ function FretBots:PlayersLoadedTimer()
 	-- if all players are loaded, initialize datatables and stop timer
 	if isAllPlayersSpawned then
 		if not isDataTablesInitialized then
-			local ok, err = pcall(DataTables.Initialize, DataTables)
+			local ok, err = protectedcall(DataTables.Initialize, DataTables)
 			if ok then
 				isDataTablesInitialized = true
 			else

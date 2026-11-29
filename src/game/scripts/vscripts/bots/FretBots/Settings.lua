@@ -413,7 +413,7 @@ function Settings:OnPlayerChat(event)
 		if playerID == hostID then
 			-- check for 'light' commands
 			local isSuccess = Settings:DoSuperUserChatCommandParse(text)
-			-- if not that, then try to pcall arbitrary text
+			-- if not that, then try to protectedcall arbitrary text
 			Utilities:PCallText(text)
 		end
 	end

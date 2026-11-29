@@ -38,7 +38,7 @@ function Chat:SendHttpRequest(api, inputData, callback)
             local res = response.Body
 
             if response.StatusCode == 200 then
-                local success, resJsonObj = pcall(function() return json.decode(res) end)
+                local success, resJsonObj = protectedcall(function() return json.decode(res) end)
                 if success and resJsonObj and resJsonObj.error then
                     Chat:HandleFailMessage(tostring(resJsonObj.message), false)
                 else
@@ -48,7 +48,7 @@ function Chat:SendHttpRequest(api, inputData, callback)
                     end
                 end
             else
-                local success, resJsonObj = pcall(function() return json.decode(res) end)
+                local success, resJsonObj = protectedcall(function() return json.decode(res) end)
                 if success and resJsonObj and resJsonObj.error then
                     Chat:HandleFailMessage(tostring(resJsonObj.error), false)
                 else

@@ -328,7 +328,7 @@ end
 
 -- Manages giving items to bots from the stash
 function BonusTimers:NeutralItemDoleTimer()
-	pcall(function ()
+	protectedcall(function ()
 		repeat
 			-- Do we have something to do?
 			for team = 2, 3 do
