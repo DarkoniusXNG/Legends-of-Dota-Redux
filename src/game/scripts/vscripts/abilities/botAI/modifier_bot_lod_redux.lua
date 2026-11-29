@@ -1116,33 +1116,57 @@ end
 function modifier_bot_lod_redux:DeclareFunctions()
   return {
     MODIFIER_EVENT_ON_RESPAWN,
+	--MODIFIER_EVENT_ON_ORDER,
   }
 end
 
 if IsServer() then
-  function modifier_bot_lod_redux:OnRespawn(event)
-    local parent = self:GetParent()
-    local unit = event.unit
-    if unit ~= parent then
-      return
-    end
-    -- Grant gold and xp to bots when they respawn (or on death)
-    local gold = 0
-    local xp = 0
-    if self.difficulty == 5 then
-      if parent:HasModifier("modifier_unfairbot") then
-        gold = math.floor(600 * self.goldModifier / 100)
-        xp = math.floor(600 * self.expModifier / 100)
-      else
-        gold = math.floor(RandomInt(150, 600) * self.goldModifier / 100)
-        xp = math.floor(RandomInt(150, 600) * self.expModifier / 100)
-      end
-    elseif self.difficulty <= 4 then
-      gold = math.floor(self.difficulty * 150 * self.goldModifier / 100)
-      xp = math.floor(self.difficulty * 150 * self.expModifier / 100)
-    end
-    parent:ModifyGold(gold, true, DOTA_ModifyGold_Unspecified)
-    parent:AddExperience(xp, DOTA_ModifyXP_Unspecified, false, false)
-    self:OnIntervalThink()
-  end
+	function modifier_bot_lod_redux:OnRespawn(event)
+		local parent = self:GetParent()
+		local unit = event.unit
+		if unit ~= parent then
+			return
+		end
+		-- Grant gold and xp to bots when they respawn (or on death)
+		local gold = 0
+		local xp = 0
+		if self.difficulty == 5 then
+			if parent:HasModifier("modifier_unfairbot") then
+				gold = math.floor(600 * self.goldModifier / 100)
+				xp = math.floor(600 * self.expModifier / 100)
+			else
+				gold = math.floor(RandomInt(150, 600) * self.goldModifier / 100)
+				xp = math.floor(RandomInt(150, 600) * self.expModifier / 100)
+			end
+		elseif self.difficulty <= 4 then
+			gold = math.floor(self.difficulty * 150 * self.goldModifier / 100)
+			xp = math.floor(self.difficulty * 150 * self.expModifier / 100)
+		end
+		parent:ModifyGold(gold, true, DOTA_ModifyGold_Unspecified)
+		parent:AddExperience(xp, DOTA_ModifyXP_Unspecified, false, false)
+		self:OnIntervalThink()
+	end
+	
+	function modifier_bot_lod_redux:OnOrder(event) -- does not work
+		local parent = self:GetParent()
+		local unit = event.unit
+		if unit ~= parent then
+			return
+		end
+		if event.order_type == DOTA_UNIT_ORDER_ATTACK_TARGET then
+			local target = event.target
+			if target then
+				if target.GetUnitName then
+					if target:GetUnitName() == "npc_dota_watch_tower" or target:GetUnitName() == "npc_dota_lantern" then
+						ExecuteOrderFromTable({
+							UnitIndex = parent:GetEntityIndex(),
+							OrderType = DOTA_UNIT_ORDER_INTERACT_WITH_TARGET,
+							TargetIndex = target:GetEntityIndex(),
+							Queue = false,
+						})
+					end
+				end
+			end
+		end
+	end
 end

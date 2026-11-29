@@ -19,3 +19,8 @@ function MinionThink(hMinionUnit)
 
 	BotBuild.MinionThink(hMinionUnit)
 end
+
+-- Essential if you want to control the bot completely
+--function Think()
+
+--end

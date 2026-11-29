@@ -104,10 +104,8 @@ function Think()
 	if J.CanNotUseAction(bot) then return end
 	if J.Utils.IsBotThinkingMeaningfulAction(bot, Customize.ThinkLess, "outpost") then return end
 
-	if ClosestOutpost ~= nil
-	then
-		if GetUnitToUnitDistance(bot, ClosestOutpost) > 300
-		then
+	if ClosestOutpost ~= nil then
+		if GetUnitToUnitDistance(bot, ClosestOutpost) > 300	then
 			bot:Action_MoveToLocation(ClosestOutpost:GetLocation())
 			return
 		else

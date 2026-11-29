@@ -4,7 +4,6 @@ local J = require( GetScriptDirectory()..'/FunLib/jmz_func')
 local Version      = require(GetScriptDirectory()..'/FunLib/version')
 local Localization = require(GetScriptDirectory()..'/FunLib/localization')
 
-
 local bot = GetBot()
 local botName = bot:GetUnitName()
 if bot == nil or bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
@@ -29,6 +28,7 @@ local isChangePosMessageDone     = false
 
 if Utils.BuggyHeroesDueToValveTooLazy[botName] then local_mode_laning_generic = dofile( GetScriptDirectory().."/FunLib/override_generic/mode_laning_generic" ) end
 
+-- Essential
 function GetDesire()
 	PickOneAnnouncer()
 	AnnounceMessages()
@@ -215,7 +215,6 @@ if local_mode_laning_generic or (J.GetPosition(bot) == 1 and J.IsPosxHuman(5)) t
 	end
 end
 
-
 function PickOneAnnouncer()
 	if not hasPickedOneAnnouncer then
 		for i, _ in pairs(GetTeamPlayers(GetTeam())) do
@@ -269,3 +268,15 @@ function AnnounceMessages()
 		end
 	end
 end
+
+--function OnStart()
+
+--end
+
+--function OnEnd()
+
+--end
+
+--function Think()
+
+--end

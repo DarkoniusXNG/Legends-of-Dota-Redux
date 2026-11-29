@@ -973,8 +973,7 @@ function ThinkActualGankingInLanes()
 				if distanceToGate > 350 then
 					bot:Action_MoveToLocation(targetGate:GetLocation())
 					return
-				elseif gateWarp:IsFullyCastable()
-				then
+				elseif gateWarp:IsFullyCastable() then
 					bot:Action_UseAbilityOnEntity(gateWarp, targetGate)
 					return
 				end
