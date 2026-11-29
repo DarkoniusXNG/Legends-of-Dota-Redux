@@ -117,14 +117,14 @@
 
 		"TalentRequiredAbility"         "legion_commander_overwhelming_odds"
 	}
-	"special_bonus_unique_legion_commander_5"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_legion_commander_5"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"      	"legion_commander_press_the_attack"
-	}
+		// "TalentRequiredAbility"      	"legion_commander_press_the_attack"
+	// }
 	"special_bonus_unique_legion_commander_6"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -133,38 +133,38 @@
 
 		"TalentRequiredAbility"     	"legion_commander_press_the_attack"
 	}
-	"special_bonus_unique_legion_commander_7"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_legion_commander_7"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"       	"legion_commander_moment_of_courage"
-	}
-	"special_bonus_unique_legion_commander_8"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+		// "TalentRequiredAbility"       	"legion_commander_moment_of_courage"
+	// }
+	// "special_bonus_unique_legion_commander_8"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"       	"legion_commander_press_the_attack"
-	}
-	"special_bonus_unique_legion_commander_9"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+		// "TalentRequiredAbility"       	"legion_commander_press_the_attack"
+	// }
+	// "special_bonus_unique_legion_commander_9"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"        	"legion_commander_overwhelming_odds"
-	}
-	"special_bonus_unique_legion_commander_pta_movespeed"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+		// "TalentRequiredAbility"        	"legion_commander_overwhelming_odds"
+	// }
+	// "special_bonus_unique_legion_commander_pta_movespeed"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"         "legion_commander_press_the_attack"
-	}
+		// "TalentRequiredAbility"         "legion_commander_press_the_attack"
+	// }
 	"special_bonus_unique_legion_commander_outfight_them_armor"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -188,5 +188,21 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"       	"legion_commander_duel"
+	}
+	"special_bonus_unique_legion_commander_moment_of_courage_crit"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"       	"legion_commander_moment_of_courage"
+	}
+	"special_bonus_unique_legion_commander_overwhelming_odds_attack_speed"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"       	"legion_commander_overwhelming_odds"
 	}
 }

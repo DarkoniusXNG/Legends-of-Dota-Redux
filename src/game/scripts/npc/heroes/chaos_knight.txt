@@ -29,7 +29,29 @@
 	}
 
 	//=================================================================================================================
-	// Phantasmagoria (old Facet)
+	// Chaos Knight: Ahead, Armageddon (current Innate)
+	//=================================================================================================================
+	"chaos_knight_armageddon"
+	{
+		"ReduxFlags"                                                           "doNotRandom | mobility"
+		"ReduxPerks"                                                           "mobility"
+	}
+
+	"chaos_knight_armageddons_flank_end"
+	{
+		"ReduxFlags"                                                           "doNotRandom"
+	}
+
+	"chaos_knight_armageddons_flank"
+	{
+		"ReduxFlags"                                                           "mobility"
+		"ReduxPerks"                                                           "mobility"
+
+		"Innate"                                                               "0"
+	}
+
+	//=================================================================================================================
+	// Chaos Knight: Phantasmagoria (old Facet)
 	//=================================================================================================================
 	"chaos_knight_phantasmagoria"
 	{
@@ -53,7 +75,7 @@
 	}
 
 	//=================================================================================================================
-	// Reins of Chaos (old Innate)
+	// Chaos Knight: Reins of Chaos (old Innate)
 	//=================================================================================================================
 	"chaos_knight_reins_of_chaos"
 	{
@@ -74,16 +96,19 @@
 	}
 
 	//=================================================================================================================
-	// Fundamental Forging (current Innate)
+	// Chaos Knight: Fundamental Forging (old Innate)
 	//=================================================================================================================
-	"chaos_knight_fundamental_forging"
-	{
-		//"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		//"AbilityTextureName"            "custom/npc_dota_hero_chaos_knight_perk"
+	//"chaos_knight_fundamental_forging"
+	//{
+		//"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		//"AbilityTextureName"                                                   "custom/npc_dota_hero_chaos_knight_perk"
 
-		"ReduxFlags"                                                           "doNotRandom"
-	}
+		//"Innate"                                                               "0"
 
+		//"ReduxFlags"                                                           "doNotRandom"
+	//}
+
+	// talents
 	"special_bonus_unique_chaos_knight"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -92,6 +117,7 @@
 
 		"TalentRequiredAbility"                                                   "chaos_knight_reality_rift"
 	}
+
 	"special_bonus_unique_chaos_knight_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -100,6 +126,7 @@
 
 		"TalentRequiredAbility"                                                   "chaos_knight_reality_rift"
 	}
+
 	"special_bonus_unique_chaos_knight_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -108,14 +135,16 @@
 
 		"TalentRequiredAbility"                                                   "chaos_knight_chaos_bolt"
 	}
-	"special_bonus_unique_chaos_knight_4"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "chaos_knight_phantasm"
-	}
+	// "special_bonus_unique_chaos_knight_4"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                   "chaos_knight_phantasm"
+	// }
+
 	"special_bonus_unique_chaos_knight_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -124,6 +153,7 @@
 
 		"TalentRequiredAbility"                                                   "chaos_knight_chaos_strike"
 	}
+
 	"special_bonus_unique_chaos_knight_6"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"

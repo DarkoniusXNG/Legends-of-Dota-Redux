@@ -24,7 +24,7 @@
 	}
 
 	//=================================================================================================================
-	// Buckshot (old Innate)
+	// Snapfire: Buckshot (old Innate)
 	//=================================================================================================================
 	"snapfire_buckshot"
 	{
@@ -36,16 +36,28 @@
 
 		"ReduxFlags"                                                           "attack_modifier | doNotRandom"
 		"ReduxPerks"                                                           "attack_modifier | scientific"
+
+		"AbilityValues"
+		{
+			"miss_chance" 				"25"
+			"damage_amp"				"30 35 40 45"
+			"split_shot"				"0"
+			"split_shot_damage_pct"		"0"
+			"glancing_shot_damage_pct"	"60 65 70 75"
+		}
 	}
 
 	//=================================================================================================================
-	// Boomstick (current Innate)
+	// Snapfire: Boomstick (current Innate)
 	//=================================================================================================================
 	"snapfire_boomstick"
 	{
 		"ReduxPerks"                                                           "explosive | scientific"
 	}
 
+	//=================================================================================================================
+	// Snapfire: Gobble Up (current scepter)
+	//=================================================================================================================
 	"snapfire_gobble_up"
 	{
 		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
@@ -60,6 +72,7 @@
 		"ReduxPerks"                                                           "skillshot"
 	}
 
+	// talents
 	"special_bonus_unique_snapfire_1"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -68,6 +81,7 @@
 
 		"TalentRequiredAbility" 		"snapfire_mortimer_kisses"
 	}
+
 	"special_bonus_unique_snapfire_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -76,14 +90,16 @@
 
 		"TalentRequiredAbility" 		"snapfire_lil_shredder"
 	}
-	"special_bonus_unique_snapfire_3"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility" 		"snapfire_firesnap_cookie"
-	}
+	// "special_bonus_unique_snapfire_3"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility" 		"snapfire_firesnap_cookie"
+	// }
+
 	"special_bonus_unique_snapfire_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -92,6 +108,7 @@
 
 		"TalentRequiredAbility" 		"snapfire_mortimer_kisses"
 	}
+
 	"special_bonus_unique_snapfire_6"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -100,6 +117,7 @@
 
 		"TalentRequiredAbility" 		"snapfire_lil_shredder"
 	}
+
 	"special_bonus_unique_snapfire_7"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -108,6 +126,7 @@
 
 		"TalentRequiredAbility" 		"snapfire_scatterblast"
 	}
+
 	"special_bonus_unique_snapfire_8"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -116,12 +135,22 @@
 
 		"TalentRequiredAbility" 		"snapfire_lil_shredder"
 	}
-	"special_bonus_unique_snapfire_firesnap_cookie_additional_charge"
+
+	// "special_bonus_unique_snapfire_firesnap_cookie_additional_charge"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility" 		"snapfire_firesnap_cookie"
+	// }
+
+	"special_bonus_unique_snapfire_scatterblast_knockback"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility" 		"snapfire_firesnap_cookie"
+		"TalentRequiredAbility" 		"snapfire_scatterblast"
 	}
 }

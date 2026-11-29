@@ -62,6 +62,7 @@ function modifier_multicast_oaa:OnCreated()
     centaur_mount = 1,                                   -- bugs out?
     centaur_work_horse = 1,                              -- bugs out?
     chaos_knight_phantasm = 1,                           -- lag
+	chaos_knight_armageddons_flank_end = 1,              -- useless
     chen_holy_persuasion = 1,                            -- instant kill, dominating every creep or hero
     clinkz_burning_army = 1,                             -- lag
     clinkz_death_pact = 1,                               -- instant kill
@@ -74,6 +75,7 @@ function modifier_multicast_oaa:OnCreated()
     dawnbreaker_land = 1,                                -- useless
     dazzle_nothl_projection = 1,                         -- multiple projections?
     dazzle_nothl_projection_end = 1,                     -- useless
+    dazzle_through_the_realm = 1,                        -- useless
     doom_bringer_devour = 1,                             -- instant kill, DOTA_UNIT_TARGET_TEAM_CUSTOM, DOTA_UNIT_TARGET_CUSTOM
     --doom_bringer_devour_lod = 1,                         -- instant kill (not able to target heroes in code)
     --doom_bringer_doom = 1,                             -- powerful

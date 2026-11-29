@@ -103,14 +103,14 @@
 
 		"TalentRequiredAbility"       	"medusa_split_shot"
 	}
-	"special_bonus_unique_medusa_3"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_medusa_3"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"    		"medusa_mystic_snake"
-	}
+		// "TalentRequiredAbility"    		"medusa_mystic_snake"
+	// }
 	"special_bonus_unique_medusa_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -127,14 +127,14 @@
 
 		"TalentRequiredAbility"        	"medusa_stone_gaze"
 	}
-	"special_bonus_unique_medusa_gorgons_grasp_volleys"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_medusa_gorgons_grasp_volleys"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"        	"medusa_gorgon_grasp"
-	}
+		// "TalentRequiredAbility"        	"medusa_gorgon_grasp"
+	// }
 	"special_bonus_unique_medusa_gorgons_grasp_radius"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -151,13 +151,21 @@
 
 		"TalentRequiredAbility"      	"medusa_mystic_snake"
 	}
-	"special_bonus_unique_medusa_stone_gaze_cooldown"
+	// "special_bonus_unique_medusa_stone_gaze_cooldown"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"        	"medusa_stone_gaze"
+	// }
+	"special_bonus_unique_medusa_gorgons_grasp_duration"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"        	"medusa_stone_gaze"
+		"TalentRequiredAbility"        	"medusa_gorgon_grasp"
 	}
 }
 

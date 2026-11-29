@@ -8539,7 +8539,7 @@
 //"DOTA_Tooltip_modifier_lina_slow_burn"              "Burning"
 //"DOTA_Tooltip_modifier_lina_slow_burn_Description"  "Burning for damage over time."
 "DOTA_Tooltip_ability_naga_siren_crit"              "Siren Critical Strike"
-"DOTA_Tooltip_ability_naga_siren_crit_Description"  "Attacks inflict critical damage.<br><br><font color='#FF4949'>Warning:</font> This ability maybe does not work because there is no visual crit indicator or because the crit is magical damage."
+"DOTA_Tooltip_ability_naga_siren_crit_Description"  "Attacks inflict critical damage.<br><br><font color='#FF4949'>Warning:</font> This ability maybe does not work. If it does work it may require Aghanim Scepter."
 "DOTA_Tooltip_ability_naga_siren_crit_chance"       "%CRITICAL CHANCE:"
 "DOTA_Tooltip_ability_naga_siren_crit_crit"         "%CRITICAL DAMAGE:"
 // "DOTA_Tooltip_ability_obsidian_destroyer_essence_aura"                 "Essence Aura"

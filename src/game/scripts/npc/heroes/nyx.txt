@@ -12,7 +12,7 @@
 		// "ReduxPerks" 	"fire"
 	// }
 
-	"nyx_assassin_jolt"
+	"nyx_assassin_jolt" // Mind Flare
 	{
 		"ReduxFlags"		"mana"
 		"ReduxPerks"		"lightning"
@@ -62,6 +62,10 @@
 		"ReduxFlags" 			"doNotRandom"
 	}
 
+	"nyx_assassin_scarab_metabolism" // current Innate
+	{
+		"ReduxFlags"                    "tank"
+	}
 
 	"nyx_assassin_nyxth_sense" // old Innate
 	{
@@ -84,7 +88,7 @@
 		}
 	}
 
-	"nyx_assassin_innate_mana_burn"
+	"nyx_assassin_innate_mana_burn" // old Facet
 	{
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "custom/npc_dota_hero_nyx_assassin_perk"
@@ -97,26 +101,36 @@
 
 		"AbilityValues"
 		{
-			"mana_pct"		"15 18 21 24"
+			"mana_pct"					"15 18 21 24"
 		}
 	}
 
-	"nyx_assassin_neuro_sting" // current Innate
+	"nyx_assassin_neuro_sting" // old Innate
 	{
-		"ReduxFlags"			"mana"
-		"ReduxPerks"			"fire"
-		"ReduxCost"				"30"
+		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"ReduxFlags"                    "mana"
+		"ReduxPerks"                    "fire"
+		"ReduxCost"                     "30"
+
+		"MaxLevel"                      "4"
+		"Innate"                        "0"
+
+		"AbilityValues"
+		{
+			"mana_burn_pct"				"12 15 18 21"
+		}
 	}
 
 	// Talents
-	"special_bonus_unique_nyx"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_nyx"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "nyx_assassin_jolt"
-	}
+		// "TalentRequiredAbility"                                                   "nyx_assassin_jolt"
+	// }
 	"special_bonus_unique_nyx_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -164,5 +178,13 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "nyx_assassin_jolt"
+	}
+	"special_bonus_unique_nyx_assassin_scarab_metabolism"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "nyx_assassin_scarab_metabolism"
 	}
 }

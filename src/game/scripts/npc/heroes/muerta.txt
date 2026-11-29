@@ -26,18 +26,24 @@
 		"ReduxBans"                                                            "leshrac_greater_lightning_storm"
 	}
 
+	//=================================================================================================================
+	// Muerta: Parting Shot (old scepter)
+	//=================================================================================================================
 	"muerta_parting_shot"
 	{
 		"ReduxFlags"                                                           "stun | support | doNotRandom"
 		"ReduxPerks"                                                           "support | enemymoving | undead"
 
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_NORMAL_WHEN_STOLEN"
+
 		"MaxLevel"						"4"
+
 		"AbilityCastRange"				"850"
-		"AbilityCastPoint"				"0.3"
-		"AbilityCooldown"				"18 17 16 15"
+
+		"AbilityCooldown"				"30 25 20 15"
 		"AbilityDamage"					"90 180 270 360"
-		"AbilityManaCost"				"120 135 150 165"
+		"AbilityManaCost"				"100 150 200 250"
+
 		"AbilityValues"
 		{
 			"projectile_speed"			"2500"
@@ -48,12 +54,12 @@
 			"movement_slow"				"0"
 			"soul_return_time"			"0.75"
 			"soul_return_min_speed"		"500"
-			"damage_reduction_percent"	"20"
+			"damage_reduction_percent"	"25"
 		}
 	}
 
 	//=================================================================================================================
-	// Supernatural (Innate)
+	// Muerta: Supernatural (current Innate)
 	//=================================================================================================================
 	"muerta_supernatural"
 	{
@@ -64,7 +70,7 @@
 	}
 
 	//=================================================================================================================
-	// Ofrenda (old Facet)
+	// Muerta: Ofrenda (old Facet)
 	//=================================================================================================================
 	"muerta_ofrenda"
 	{
@@ -86,25 +92,27 @@
 		}
 	}
 
+	//=================================================================================================================
+	// Muerta: Spectral Slug (current shard)
+	//=================================================================================================================
 	"muerta_spectral_slug"
 	{
 		"MaxLevel"						"4"
 
-		"AbilityCastRange"				"500"
-		"AbilityCastPoint"				"0.2"
-		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_5"
-		"AbilityCooldown"				"12"
 		"AbilityManaCost"				"75 90 105 120"
 
 		"ReduxPerks"                                                           "undead"
 
 		"AbilityValues"
 		{
+			"AbilityCharges"					"2"
+			"AbilityCooldown"					"0"
+			"AbilityChargeRestoreTime"			"12"
 			"projectile_speed"			"2500"
-			"damage"					"225 245 265 285"
+			"damage"					"125 150 175 200"
 			"knockback_distance"		"250"
 			"knockback_duration"		"0.2"
-			"duration"					"3.0"
+			"duration"					"2.25 2.5 2.75 3.0"
 			"slow_pct"					"-30 -35 -40 -45"
 			"bonus_spell_damage_pct"
 			{
@@ -114,7 +122,7 @@
 		}
 	}
 
-
+	// talents
 	"special_bonus_unique_muerta_dead_shot_range"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -147,22 +155,14 @@
 
 		"TalentRequiredAbility"                                                   "muerta_dead_shot"
 	}
-	"special_bonus_unique_muerta_calling_hp_regen"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_muerta_gunslinger_bonus_damage"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "muerta_the_calling"
-	}
-	"special_bonus_unique_muerta_gunslinger_bonus_damage"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "muerta_gunslinger"
-	}
+		// "TalentRequiredAbility"                                                   "muerta_gunslinger"
+	// }
 	"special_bonus_unique_muerta_pierce_the_veil_duration"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -170,5 +170,13 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "muerta_pierce_the_veil"
+	}
+	"special_bonus_unique_muerta_the_calling_slow"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "muerta_the_calling"
 	}
 }
