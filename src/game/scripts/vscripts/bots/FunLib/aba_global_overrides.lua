@@ -109,7 +109,6 @@ function protectedcall(fn, ...)
         return false, "attempt to call a " .. type(fn) .. " value [CUSTOM pcall]"
     end
 
-    print(coroutine)
 	local co = coroutine.create(fn)
     local results = { coroutine.resume(co, ...) }
     return unpack(results)
@@ -120,7 +119,6 @@ function xprotectedcall(fn, err_handler, ...)
         return false, err_handler("attempt to call a " .. type(fn) .. " value [CUSTOM xpcall]")
     end
 
-    print(coroutine)
 	local co = coroutine.create(fn)
     local results = { coroutine.resume(co, ...) }
 

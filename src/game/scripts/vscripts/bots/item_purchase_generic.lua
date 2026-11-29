@@ -438,6 +438,7 @@ local function TurboModeGeneralPurchase()
 	end
 end
 
+-- Essential
 function ItemPurchaseThink()
 	currentTime = DotaTime()
 

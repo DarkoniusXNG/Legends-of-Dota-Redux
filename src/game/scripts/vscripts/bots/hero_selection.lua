@@ -1017,6 +1017,7 @@ end
 
 local teamPlayerNames = Dota2Teams.generateTeams(playerNameOverrides)
 
+-- Essential
 function GetBotNames()
 	return GetTeam() == TEAM_RADIANT and teamPlayerNames.Radiant or teamPlayerNames.Dire
 end
@@ -1025,6 +1026,7 @@ end
 -- Lane assignment plumbing
 --==============================================================================
 
+-- Essential
 function UpdateLaneAssignments()
 	local team = GetTeam() == TEAM_RADIANT and 'TEAM_RADIANT' or 'TEAM_DIRE'
 

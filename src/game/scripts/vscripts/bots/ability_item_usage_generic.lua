@@ -8373,6 +8373,7 @@ local function UseGlyph()
 
 end
 
+-- Essential
 function ItemUsageThink()
 	if RefreshBotHandle() then return end
 	if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
@@ -8382,6 +8383,7 @@ function ItemUsageThink()
 	if not J.IsNoItemIllution(bot) then ItemUsageComplement() end
 end
 
+-- Essential
 function AbilityUsageThink()
 	if RefreshBotHandle() then return end
 	if bot:IsInvulnerable() or not bot:IsHero() or not bot:IsAlive() or not string.find(botName, "hero") or bot:IsIllusion() then return end
@@ -8391,6 +8393,7 @@ function AbilityUsageThink()
 	if BotBuild ~= nil and not J.IsNoAbilityIllution(bot) then BotBuild.SkillsComplement() end
 end
 
+-- Essential
 function BuybackUsageThink()
 	if RefreshBotHandle() then return end
 	if bot.lastBuybackFrameProcessTime == nil then bot.lastBuybackFrameProcessTime = DotaTime() end
@@ -8400,6 +8403,7 @@ function BuybackUsageThink()
 	if not bot:IsIllusion() then UseGlyph() end
 end
 
+-- Essential
 function CourierUsageThink()
 	if RefreshBotHandle() then return end
 	if bot.lastCourierFrameProcessTime == nil then bot.lastCourierFrameProcessTime = DotaTime() end
@@ -8408,6 +8412,7 @@ function CourierUsageThink()
 	if not bot:IsIllusion() then CourierUsageComplement() end
 end
 
+-- Essential
 function AbilityLevelUpThink()
 	if RefreshBotHandle() then return end
 	if bot.lastLevelUpFrameProcessTime == nil then bot.lastLevelUpFrameProcessTime = DotaTime() end

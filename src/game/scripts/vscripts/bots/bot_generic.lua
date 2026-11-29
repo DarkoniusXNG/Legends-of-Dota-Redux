@@ -5,12 +5,12 @@ if bot == nil or bot:IsInvulnerable() or not bot:IsHero() or not string.find(bot
 local Utils = require( GetScriptDirectory()..'/FunLib/utils' )
 local BotBuild = dofile(GetScriptDirectory() .. "/BotLib/" .. string.gsub(botName, "npc_dota_", ""));
 
-if BotBuild == nil
-then
+if BotBuild == nil then
 	print('[ERROR] No build config file found for bot: '..botName)
 	return
 end
 
+-- Essential for summons, illusions etc.
 function MinionThink(hMinionUnit)
 	if not Utils.IsValidUnit(hMinionUnit) then return end
 	if hMinionUnit.lastMinionFrameProcessTime == nil then hMinionUnit.lastMinionFrameProcessTime = DotaTime() end
