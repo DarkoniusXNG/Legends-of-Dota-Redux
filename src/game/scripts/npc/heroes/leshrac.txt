@@ -25,7 +25,9 @@
 		"ReduxBans"                                                            "tinker_rearm"
 	}
 
-	// nihilism
+	//=================================================================================================================
+	// Leshrac: Nihilism (current scepter)
+	//=================================================================================================================
 	"leshrac_greater_lightning_storm"
 	{
 		"ReduxFlags"					"upgradeable | disarm_break"
@@ -33,18 +35,16 @@
 		"MaxLevel"                      "4"
 
 		"AbilityCooldown"               "25 21 19 16"
-		"AbilityManaCost"               "75"
 
 		"AbilityValues"
 		{
-			"duration"		"4"
-			"magic_amp"		"30 35 40 45"
-			"slow"		"30 35 40 45"
+			"duration"		"4.0"
 			"radius"
 			{
-				"value"		"500"
+				"value"		"550"
 				"affected_by_aoe_increase"		"1"
 			}
+			"self_movement_speed_bonus_pct"		"0"
 		}
 	}
 

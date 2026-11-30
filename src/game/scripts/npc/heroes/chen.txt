@@ -9,7 +9,7 @@
 
 	"chen_zealot" // current Innate
 	{
-		"ReduxFlags"                                                           "summon | doNotRandom"
+		"ReduxFlags"                                                           "doNotRandom | semi_passive | summon"
 		"ReduxPerks"                                                           "summon_non_ult"
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand" // lag
 	}

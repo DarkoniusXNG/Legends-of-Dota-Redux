@@ -147,6 +147,21 @@
 		"ReduxFlags"					"doNotRandom | upgradeable"
 		"ReduxPerks"                	"enemymoving | water | channeled"
 	}
+	
+	//=================================================================================================================
+	// Naga Siren: Slithereen Cutlass (unknown)
+	//=================================================================================================================
+	"naga_siren_slithereen_cutlass"
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"                                                   "custom/npc_dota_hero_naga_siren_perk"
+
+		"MaxLevel"                                                             "1"
+		"Innate"                                                               "0"
+
+		"ReduxFlags"                                                           "doNotRandom"
+		"ReduxPerks"                                                           "water"
+	}
 
 	// Talents
 	"special_bonus_unique_naga_siren"

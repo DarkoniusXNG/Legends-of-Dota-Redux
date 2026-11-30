@@ -106,16 +106,47 @@
 
 "DOTAAbilities"
 {
-	"naga_siren_slithereen_cutlass" // unknown
+	"pugna_oblivion_savant"
 	{
-		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"AbilityTextureName"                                                   "custom/npc_dota_hero_naga_siren_perk"
+		"ReduxFlags"                                                           "cooldown"
+		"ReduxPerks"                                                           "undead"
+		"ReduxCost"                                                            "20"
+	}
 
-		"MaxLevel"                                                             "1"
-		"Innate"                                                               "0"
-
-		"ReduxFlags"                                                           "doNotRandom"
-		"ReduxPerks"                                                           "water"
+	"odobenus_blight"
+	{
+		"ReduxFlags"                                                           "attack_modifier"
+		"ReduxPerks"                                                           "attack_modifier | neutral | undead"
+	}
+	"eimermole_miners_aura"
+	{
+		//"ReduxFlags"                                                           ""
+		"ReduxPerks"                                                           "aura | neutral" // not support because it affects enemies
+	}
+	"ogre_seal_pup_disapproval_aura"
+	{
+		//"ReduxFlags"                                                           ""
+		"ReduxPerks"                                                           "aura | neutral" // not support because it affects enemies
+	}
+	"ogre_seal_flop"
+	{
+		"ReduxFlags"                                                           "mobility"
+		"ReduxPerks"                                                           "mobility | neutral"
+	}
+	"mud_golem_hurl_big_boulder"
+	{
+		"ReduxFlags"                                                           "stun"
+		"ReduxPerks"                                                           "earth | neutral | skillshot"
+	}
+	"eimermole_miners_slam"
+	{
+		//"ReduxFlags"                                                           ""
+		"ReduxPerks"                                                           "earth | neutral"
+	}
+	"radigull_eggstremism"
+	{
+		"ReduxFlags"                                                           "silence"
+		"ReduxPerks"                                                           "explosive | neutral | silence"
 	}
 
 	"spirit_breaker_bull_rush"
@@ -182,7 +213,7 @@
 			"alt_cast_castrange_pct"	"50"
 			"buff_duration"
 			{
-				"value"								"6.0"
+				"value"								"7.0"
 			}
 			"pull_duration"				"0.2"
 
@@ -439,7 +470,7 @@
 		{
 			"bash_chance"
 			{
-				"value" "10 20 30 40"
+				"value" "20 30 40 50"
 			}
 			"bonus_damage"
 			{
@@ -458,6 +489,37 @@
 
 		"ReduxFlags"                                                           "stun"
 		"ReduxPerks"                                                           "earth | nature | neutral | skillshot"
+
+		"MaxLevel"                                                             "4"
+
+		"AbilityCastRange"                                                     "700"
+		"AbilityCooldown"                                                      "16.0"
+		"AbilityDamage"                                                        "90 160 230 300"
+		"AbilityManaCost"                                                      "100"
+
+		"AbilityValues"
+		{
+			"speed"
+			{
+				"value" "1050"
+			}
+			"radius_start"
+			{
+				"value" "180"
+			}
+			"radius_end"
+			{
+				"value" "200"
+			}
+			"distance"
+			{
+				"value" "980"
+			}
+			"stun_duration"
+			{
+				"value" "1.5"
+			}
+		}
 	}
 
 	"treant_innate_attack_damage"
@@ -480,14 +542,14 @@
 	{
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
 
-		"ReduxPerks"                    "ice"
+		"ReduxPerks"                    "aura | ice" // not support because it affects enemies
 		"ReduxCost"                     "20" // really good
 	}
 
 	"frogmen_riverborn_aura"
 	{
-		"ReduxFlags"                                                           "mobility"
-		"ReduxPerks"                                                           "aura | mobility | neutral | water"
+		"ReduxFlags"                                                           "mobility | support"
+		"ReduxPerks"                                                           "aura | mobility | neutral | support | water"
 	}
 
 	"frogmen_arm_of_the_deep"
@@ -568,7 +630,6 @@
 		"AbilityTextureName"                                                   "custom/npc_dota_hero_visage_perk"
 
 		"MaxLevel"                                                             "4"
-
 		"Innate"                                                               "0"
 
 		"ReduxFlags"                                                           "cooldown"
@@ -583,7 +644,7 @@
 
 			"stack_gain_time"			"2.0"
 			"cooldown_speed_per_stack"	"2.0"
-			"linger_duration"			"4"
+			"linger_duration"			"2"
 		}
 	}
 
@@ -612,7 +673,7 @@
 
 	"flagbearer_creep_aura_effect"
 	{
-		"ReduxFlags"                                                           "support"
+		"ReduxFlags"                                                           "support | tank"
 		"ReduxPerks"                                                           "support | neutral | aura"
 
 		"MaxLevel"						"4"
@@ -620,7 +681,11 @@
 		"AbilityValues"
 		{
 			"bonus_health_regen"					"3 5 7 9"
-			"radius"								"700 800 900 1000"
+			"radius"
+			{
+				"value"								"700 800 900 1000"
+				"affected_by_aoe_increase"			"1"
+			}
 			"bonus_gold"							"10"
 			"bonus_xp"								"3"
 			"bonus_magic_resistance_per_interval"	"4"
@@ -638,7 +703,7 @@
 
 		"MaxLevel"						"4"
 
-		"ReduxPerks"                    "neutral | aura"
+		"ReduxPerks"                    "aura | neutral" // not support because it affects enemies
 
 		"AbilityValues"
 		{
@@ -647,7 +712,7 @@
 				"value"		"1000"
 				"affected_by_aoe_increase"	"1"
 			}
-			"aura_damage"			"60 75 90 105"
+			"aura_damage"			"60 75 90 105" // buffed
 			"aura_damage_per_upgrade"	"2"
 			"aura_interval"			"0.2"
 			"attack_timer_duration"		"10"
@@ -689,8 +754,10 @@
 
 		"AbilityValues"
 		{
-			"passive_reflection_pct"					"30 40 50 60"
+			"passive_reflection_pct"					"15 25 35 45"
 			"passive_reflection_bonus_per_interval"		"1.5"
+			"passive_reflection_bonus_per_kill"			"5"
+			"passive_reflection_max_from_kills"			"60" // buffed
 			"passive_reflection_base"					"0"
 			"passive_reflection_base_per_interval"		"0"
 			"radius"
@@ -727,14 +794,15 @@
 		"ReduxPerks"                                                           "neutral"
 		"ReduxCost"                                                            "120"
 
-		"MaxLevel"                      "4"
+		"MaxLevel"                      "3" // because it's an ultimate
 
-		"AbilityCooldown"				"60 50 40 30"
+		"AbilityCooldown"				"60 50 40"
+
 		"AbilityValues"
 		{
 			"duration"
 			{
-				"value" "2 3 4 5"
+				"value" "2 3 4"
 			}
 		}
 	}
@@ -775,8 +843,8 @@
 	"tornado_tempest"
 	{
 		"ReduxFlags"                                                           "tank | doNotRandom"
-		"ReduxPerks"                                                           "neutral | aura | nature"
-		"ReduxCost"                                                            "500"
+		"ReduxPerks"                                                           "neutral | aura | nature" // not support because it affects enemies
+		"ReduxCost"                                                            "500" // makes you invulnerable
 
 		"MaxLevel"						"4"
 		"AbilityValues"
@@ -842,7 +910,7 @@
 		}
 	}
 
-	"black_dragon_fireball"
+	"black_dragon_fireball" // Searing Swoop
 	{
 		"ReduxPerks"                                                           "dragon | fire | neutral"
 
@@ -854,12 +922,24 @@
 		{
 			"radius"
 			{
-				"value"			"300 350 400 450"
+				"value"			"150 160 170 180"
 				"affected_by_aoe_increase"		"1"
 			}
-			"damage"			"85 90 95 100"
-			"duration"			"8 9 10 12"
+			"damage"			"65 75 85 95"
+			"duration"			"6 7 8 9"
 			"burn_interval"			"0.5"
+			"dive_length"			"800"
+			"dive_width"
+			{
+				"value"			"400"
+				"affected_by_aoe_increase"		"1"
+			}
+			"dive_duration"			"1.9"
+			"fireball_spacing"			"225"
+			"fireball_forward_offset"			"150"
+			"player_cast_point"			"0.3"
+			"neutral_chance_to_cast"			"60"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -871,7 +951,7 @@
 		"MaxLevel"                                                             "4"
 
 		"AbilityManaCost"                                                      "120 110 100 90" // buffed
-		"AbilityCastRange"													   "350 450 550 650" // buffed
+		"AbilityCastRange"													   "450 500 550 600" // buffed
 
 		"AbilityValues"
 		{
@@ -879,14 +959,17 @@
 			{
 				"value" "5"
 			}
-			"duration" // slow duration, cd is 3s
+			"duration" // slow duration
 			{
-				"value" "5 6 7 8"
+				"value" "4 5 6 7"
 			}
+			"base_slow"				"80"
 			"summon_damage"
 			{
 				"value" "400 600 800 1000"
 			}
+			"neutral_chance_to_cast"			"40"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -899,6 +982,11 @@
 		"MaxLevel"                                                             "4"
 
 		"AbilityCooldown"               "15.0 12.0 9.0 6.0"
+
+		"AbilityValues"
+		{
+			"status_resistance"			"25 26 27 28"
+		}
 	}
 
 	"roshan_bash"
@@ -961,6 +1049,8 @@
 			"movespeed_slow"		"-25 -30 -35 -40"
 			"attackspeed_slow"		"-25 -30 -35 -40"
 			"duration"				"3.0 3.25 3.5 3.75"
+			"neutral_chance_to_cast"			"100"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -1026,17 +1116,19 @@
 		"MaxLevel"                                                             "4"
 
 		"AbilityCooldown"                                                      "12 11 10 9"
-		"AbilityDamage"														   "50 100 175 250"
+		"AbilityDamage"														   "50 125 200 275"
 
 		"AbilityValues"
 		{
 			"radius"
 			{
-				"value"						"250 300 350 400"
+				"value"						"250 275 300 325"
 				"affected_by_aoe_increase"		"1"
 			}
-			"non_hero_stun_duration"		"3.0 4.0 5.0 6.0"
+			"non_hero_stun_duration"		"3.0 3.2 3.4 3.6"
 			"hero_stun_duration"			"1.6 1.8 2.0 2.2"
+			"neutral_chance_to_cast"			"100"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -1108,12 +1200,10 @@
 
 	"mudgolem_cloak_aura"
 	{
-		"ReduxFlags"    "tank | support"
-		"ReduxPerks"	"neutral | support | aura"
+		"ReduxFlags"    "support | tank"
+		"ReduxPerks"	"aura | neutral | support"
 
 		"MaxLevel"                      "4"
-
-		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 
 		"AbilityValues"
 		{
@@ -1123,7 +1213,7 @@
 			}
 			"bonus_magical_armor_creeps"
 			{
-				"value" "20 25 30 35"
+				"value" "20 24 28 32"
 			}
 			"radius"
 			{
@@ -1151,15 +1241,15 @@
 	"big_thunder_lizard_wardrums_aura"
 	{
 		"ReduxFlags"    "support"
-		"ReduxPerks"	"neutral | support | aura"
+		"ReduxPerks"	"aura | neutral | support"
 
 		"MaxLevel"                                                             "4"
 
 		"AbilityValues"
 		{
-			"speed_bonus"
+			"speed_bonus" // buffed
 			{
-				"value" "25 28 31 34"
+				"value" "25 30 35 40"
 			}
 			"accuracy" // buffed
 			{
@@ -1175,8 +1265,8 @@
 
 	"forest_troll_high_priest_mana_aura"
 	{
-		"ReduxFlags"                                                           "support | mana"
-		"ReduxPerks"                                                           "support | neutral | aura"
+		"ReduxFlags"                                                           "mana | support"
+		"ReduxPerks"                                                           "aura | neutral | support"
 
 		"MaxLevel"						"4"
 
@@ -1205,24 +1295,24 @@
 
 		"MaxLevel"						"4"
 
-		"AbilityCastRange"				"350 450 550 650"
-		"AbilityCastPoint"				"0.5"
-		"AbilityCooldown"				"10 8 6 4"
-		"AbilityManaCost"				"60"
+		"AbilityCastRange"				"350 450 550 650" // buffed
+		"AbilityCooldown"				"10 8 6 4" // buffed
 
 		"AbilityValues"
 		{
 			"health"
 			{
-				"value" "100 150 200 250"
+				"value" "100 150 200 250" // buffed
 			}
+			"neutral_chance_to_cast"			"100"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
 	"satyr_hellcaller_unholy_aura"
 	{
-		"ReduxFlags"                                                           "support"
-		"ReduxPerks"                                                           "support | neutral | aura"
+		"ReduxFlags"                                                           "support | tank"
+		"ReduxPerks"                                                           "aura | neutral | support"
 
 		"MaxLevel"                                                             "4"
 
@@ -1230,7 +1320,7 @@
 		{
 			"health_regen"
 			{
-				"value" "3.0 6.0 9.0 12.0"
+				"value" "3.0 6.0 9.0 12.0" // buffed
 			}
 			"radius"
 			{
@@ -1246,9 +1336,8 @@
 
 		"MaxLevel"                                                             "4"
 
-		"AbilityCastRange"                                                     "1760" // radius_start + radius_end + distance
-		"AbilityDamage"                                                        "150 200 250 300"
-		"AbilityManaCost"                                                      "100"
+		"AbilityCastRange"                                                     "1480" // radius_start + radius_end + distance
+		"AbilityDamage"                                                        "150 200 250 300" // buffed
 
 		"AbilityValues"
 		{
@@ -1263,7 +1352,9 @@
 				"value"								"200"
 				"affected_by_aoe_increase"			"1"
 			}
-			"distance"				"1380"
+			"distance"				"1100"
+			"neutral_chance_to_cast"			"60"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -1296,6 +1387,8 @@
 			{
 				"value" "400 500 600 700"
 			}
+			"neutral_chance_to_cast"			"60"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -1324,7 +1417,7 @@
 
 		"AbilityValues"
 		{
-			"spell_amp"			"5 10 15 20"
+			"spell_amp"			"5 10 15 20" // buffed
 			"radius"
 			{
 				"value"		"1200"
@@ -1336,13 +1429,13 @@
 	"frostbitten_golem_time_warp_aura"
 	{
 		"ReduxFlags"	"support"
-		"ReduxPerks"	"support | aura | neutral"
+		"ReduxPerks"	"aura | neutral | support"
 
 		"MaxLevel"						"4"
 
 		"AbilityValues"
 		{
-			"bonus_cdr"			"10 14 18 22"
+			"bonus_cdr"			"8 10 12 14" // buffed
 			"radius"
 			{
 				"value"	"1200"
@@ -1353,30 +1446,22 @@
 
 	"kobold_disarm"
 	{
-		"ReduxFlags"	                "attack_modifier | disarm_break"
-		"ReduxPerks"	                "attack_modifier | neutral"
+		"ReduxFlags"	                "disarm_break"
+		"ReduxPerks"	                "neutral | skillshot"
 
 		"MaxLevel"						"4"
 
-		"AbilityCooldown"				"9 7 5 3"
+		"AbilityCooldown"				"9 8 7 6"
 	}
 
 	"berserker_troll_break"
 	{
-		"ReduxFlags"	        "attack_modifier | disarm_break"
-		"ReduxPerks"	        "attack_modifier | neutral"
+		"ReduxFlags"	        "disarm_break"
+		"ReduxPerks"	        "neutral | skillshot"
 
 		"MaxLevel"				"4"
 
-		"AbilityCooldown"		"10 9 8 6"
-
-		"AbilityValues"
-		{
-			"duration"
-			{
-				"value" "3.0 3.25 3.5 3.75"
-			}
-		}
+		"AbilityCooldown"		"9 8 7 6"
 	}
 
 	"harpy_scout_take_off"
@@ -1386,19 +1471,19 @@
 
 		"MaxLevel"						"4"
 
-		"AbilityCastPoint"				"1.5 1.0 0.5 0.0"
-		"AbilityCooldown"				"10 9 8 7"
+		"AbilityCastPoint"				"1.5 1.0 0.5 0.0" // buffed
+		"AbilityCooldown"				"10 9 8 7" // buffed
 		"AbilityManaCost"				"20"
 
 		"AbilityValues"
 		{
 			"move_speed_penalty"
 			{
-				"value" "50 25 0 -25"
+				"value" "50 25 0 -25" // buffed
 			}
 			"cost_per_second"
 			{
-				"value" "4 3 2 1"
+				"value" "4 3 2 1" // buffed
 			}
 		}
 	}
@@ -1406,7 +1491,7 @@
 	"kobold_tunneler_prospecting"
 	{
 		"ReduxFlags"		"support"
-		"ReduxPerks"		"support | aura | neutral | gold"
+		"ReduxPerks"		"aura | gold | neutral | support"
 
 		"MaxLevel"						"4"
 
@@ -1414,7 +1499,7 @@
 		{
 			"gpm_aura"
 			{
-				"value" "20 50 80 110"
+				"value" "20 50 80 110" // buffed
 			}
 			"radius"
 			{
@@ -1427,7 +1512,7 @@
 	"forest_troll_high_priest_heal_amp_aura"
 	{
 		"ReduxFlags"	"support"
-		"ReduxPerks"	"support | aura | neutral"
+		"ReduxPerks"	"aura | neutral | support"
 
 		"MaxLevel"				"4"
 
@@ -1435,7 +1520,7 @@
 		{
 			"heal_amp"
 			{
-				"value" "15 25 35 45"
+				"value" "15 25 35 45" // buffed
 			}
 			"radius"
 			{
@@ -1454,19 +1539,18 @@
 
 		"AbilityCastRange"		"600 700 800 900"
 		"AbilityCooldown"		"15 13 11 7"
-		"AbilityManaCost"		"75"
 
 		"AbilityValues"
 		{
-			"projectile_speed"	"500 600 700 800"
-			"duration"				"3 4 5 6"
+			"projectile_speed"	"500 600 700 800" // AbilityCastRange - 100
+			"duration"				"3 4 5 6" // buffed
 		}
 	}
 
 	"hill_troll_rally"
 	{
 		"ReduxFlags"		"support"
-		"ReduxPerks"		"support | aura | neutral | undead"
+		"ReduxPerks"		"aura | neutral | support | undead"
 
 		"MaxLevel"				"4"
 
@@ -1479,7 +1563,7 @@
 			}
 			"damage_bonus"
 			{
-				"value" "3 6 12 24"
+				"value" "3 6 12 24" // extremely buffed
 			}
 		}
 	}
@@ -1490,19 +1574,19 @@
 
 		"MaxLevel"						"4"
 
-		"AbilityCastPoint"				"0.2"
-		"AbilityCooldown"				"16.0 15.0 14.0 13.0"
-		"AbilityManaCost"				"50"
+		"AbilityCooldown"				"16.0 15.0 14.0 13.0" // buffed
 
 		"AbilityValues"
 		{
 			"radius"
 			{
-				"value"						"300 350 400 500"
+				"value"						"350 400 450 500" // buffed
 				"affected_by_aoe_increase"		"1"
 			}
 			"damage_reduction"				"60"
-			"duration"			"4.0 5.0 6.0 7.0"
+			"duration"			"4.0 4.5 5.0 5.5" // buffed
+			"neutral_chance_to_cast"			"60"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -1513,9 +1597,8 @@
 
 		"MaxLevel"						"4"
 
-		"AbilityCastPoint"				"2.8 2.1 1.4 0.7"
-		"AbilityCooldown"				"12.0 11.0 10.0 9.0"
-		"AbilityManaCost"				"0"
+		"AbilityCastPoint"				"2.8 2.3 1.8 1.3" // buffed
+		"AbilityCooldown"				"12.0 11.0 10.0 9.0" // buffed
 
 		"AbilityValues"
 		{
@@ -1525,37 +1608,41 @@
 				"affected_by_aoe_increase"		"1"
 			}
 			"damage"						"200 250 300 400"
-			"damage_pct"					"8 10 12 14"
+			"damage_pct"					"8 10 12 14" // buffed
 			"hero_stun_duration"			"2.4"
+			"player_cast_point"					"1.4 1.3 1.2 1.1" // buffed
+			"neutral_chance_to_cast"			"25"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
-	"warpine_raider_seed_shot"
+	"warpine_raider_seed_shot" // Snowball Shot
 	{
-		"ReduxPerks"                                                           "neutral | nature"
+		"ReduxPerks"                                                           "neutral | ice"
 
 		"MaxLevel"						"4"
 
-		"AbilityCooldown"				"15 14 13 12"
-		"AbilityCastRange"				"575 625 675 725"
-		"AbilityCastPoint"				"0.2"
-		"AbilityManaCost"				"100 110 120 130"
+		"AbilityCooldown"				"15 14 13 12" // buffed
+		"AbilityCastRange"				"575 625 675 725" // buffed
+		"AbilityManaCost"				"100 110 120 130" // nerfed
 
 		"AbilityValues"
 		{
-			"damage"		"100 150 200 250"
-			"bounces"			"4 6 8 12"
-			"bounce_range"			"500"
-			"duration"				"1.0 1.5 2.0 2.5"
-			"slow"					"100"
-			"bounce_delay"			"0.3 0.24 0.18 0.12"
+			"damage"					"70 100 130 160" // buffed
+			"bounces"					"4 6 8 12"
+			"bounce_range"				"500"
+			"duration"					"1.0 1.5 2.0 2.5" // buffed
+			"slow"						"100"
+			"bounce_delay"				"0.3 0.25 0.2 0.15" // buffed
+			"neutral_chance_to_cast"			"60"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
 	"kobold_taskmaster_speed_aura"
 	{
 		"ReduxFlags"                                                           "mobility | support"
-		"ReduxPerks"                                                           "mobility | support | neutral | aura"
+		"ReduxPerks"                                                           "aura | mobility | neutral | support"
 
 		"MaxLevel"                                                             "4"
 
@@ -1563,7 +1650,7 @@
 		{
 			"bonus_movement_speed"
 			{
-				"value" "12 15 18 21"
+				"value" "12 15 18 21" // buffed
 			}
 			"radius"
 			{
@@ -1576,7 +1663,7 @@
 	"granite_golem_hp_aura"
 	{
 		"ReduxFlags"                                                           "support | tank"
-		"ReduxPerks"                                                           "earth | support | neutral | aura"
+		"ReduxPerks"                                                           "aura | earth | neutral | support"
 
 		"MaxLevel"                                                             "4"
 
@@ -1584,7 +1671,7 @@
 		{
 			"bonus_hp"
 			{
-				"value" "16 18 20 22"
+				"value" "16 18 20 22" // buffed
 			}
 			"radius"
 			{
@@ -1602,21 +1689,24 @@
 		"MaxLevel"                                                             "4"
 
 		"AbilityCastRange"				"700 725 750 800"
-		"AbilityCooldown"				"30 25 20 15"
+		"AbilityCooldown"				"30 25 20 15" // buffed
 		"AbilityManaCost"				"100 95 90 80"
 
 		"AbilityValues"
 		{
-			"duration"				"8"
-			"burn_damage"			"50 70 90 110"
-			"building_damage_pct"	"25 40 55 70"
+			"duration"							"8"
+			"burn_damage"						"50 70 90 110" // buffed
+			"building_damage_pct"				"25 40 55 70" // buffed
+			"health_threshold_pct"				"90"
+			"neutral_chance_to_cast"			"60"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
 	"enraged_wildkin_toughness_aura"
 	{
 		"ReduxFlags"                                                           "support | tank"
-		"ReduxPerks"                                                           "support | neutral | aura"
+		"ReduxPerks"                                                           "aura | neutral | support"
 
 		"MaxLevel"                                                             "4"
 
@@ -1624,7 +1714,7 @@
 		{
 			"bonus_armor"
 			{
-				"value" "3 5 7 9"
+				"value" "3 5 7 9" // buffed
 			}
 			"radius"
 			{
@@ -1650,10 +1740,10 @@
 			"air_time"					"1.0"
 			"push_length"				"1400"
 			"move_slow"					"40"
-			"slow_duration"				"2 3 4 5"
+			"slow_duration"				"2 2.5 3 3.5"
 			"damage"
 			{
-				"value"					"100 200 300 400"
+				"value"					"100 250 400 550" // nerfed intentionally
 				"CalculateSpellDamageTooltip"	"1"
 			}
 			"search_radius"
@@ -1673,9 +1763,7 @@
 
 		"MaxLevel"                                                             "4"
 
-		"AbilityCastPoint"                                                     "0.3"
 		"AbilityCooldown"                                                      "20.0 16.0 12.0 8.0"
-		"AbilityManaCost"                                                      "50"
 
 		"AbilityValues"
 		{
@@ -1683,6 +1771,8 @@
 			"skeletons_created"		"3"
 			"skeletons_health"		"250 275 300 375"
 			"skeletons_damage"		"12 15 18 21"
+			"neutral_chance_to_cast"			"100"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -1694,19 +1784,20 @@
 		"MaxLevel"                     	"4"
 
 		"AbilityCastRange"				"550 625 700 825"
-		"AbilityCooldown"				"15.0 14.0 13.0 12.0"
-		"AbilityManaCost"               "75"
+		"AbilityCooldown"				"15.0 14.0 13.0 12.0" // buffed
 
 		"AbilityValues"
 		{
 			"duration"
 			{
-				"value" "1.75 2.75 3.75 4.75"
+				"value" "1.75 2.75 3.75 4.75" // buffed
 			}
 			"net_speed"
 			{
 				"value" "1500"
 			}
+			"neutral_chance_to_cast"			"50"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -1721,7 +1812,7 @@
 		{
 			"bonus_armor"
 			{
-				"value" "3 5 7 9"
+				"value" "3 5 7 9" // buffed
 			}
 			"radius"
 			{
@@ -1734,7 +1825,7 @@
 	"centaur_khan_endurance_aura"
 	{
 		"ReduxFlags"                                                           "support"
-		"ReduxPerks"                                                           "support | neutral | aura"
+		"ReduxPerks"                                                           "aura | neutral | support"
 
 		"MaxLevel"                                                             "4"
 
@@ -1742,7 +1833,7 @@
 		{
 			"bonus_attack_speed"
 			{
-				"value" "15 30 45 60"
+				"value" "15 30 45 60" // buffed
 			}
 			"radius"
 			{
@@ -1758,13 +1849,13 @@
 
 		"MaxLevel"                      "4"
 
-		"AbilityManaCost"				"60 70 80 90"
+		"AbilityManaCost"				"60 70 80 90" // nerfed
 
 		"AbilityValues"
 		{
 			"initial_damage"
 			{
-				"value" "140 210 280 350"
+				"value" "130 180 230 280" // buffed, dont overbuff! reminder: 4s cd
 			}
 			"jump_range"
 			{
@@ -1772,7 +1863,7 @@
 			}
 			"jump_delay"
 			{
-				"value" "0.25 0.22 0.19 0.16"
+				"value" "0.25 0.22 0.19 0.16" // buffed
 			}
 			"damage_percent_loss"
 			{
@@ -1780,8 +1871,10 @@
 			}
 			"max_targets"
 			{
-				"value" "4 6 8 10"
+				"value" "4 6 8 10" // buffed
 			}
+			"neutral_chance_to_cast"			"60"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -1796,7 +1889,7 @@
 		{
 			"bonus_armor"
 			{
-				"value" "3 5 7 9"
+				"value" "3 5 7 9" // buffed
 			}
 			"radius"
 			{
@@ -1819,11 +1912,11 @@
 		{
 			"armor_bonus"
 			{
-				"value" "4 6 8 11"
+				"value" "4 6 8 11" // buffed
 			}
 			"duration"
 			{
-				"value" "45 60 75 90"
+				"value" "45" // reminder: 5s cd
 			}
 			"movespeed_slow"
 			{
@@ -1851,11 +1944,11 @@
 		{
 			"attackspeed_bonus"
 			{
-				"value" "75 90 105 120"
+				"value" "75 90 105 120" // buffed
 			}
 			"duration"
 			{
-				"value" "8"
+				"value" "8" // reminder: 8s cd
 			}
 		}
 	}
@@ -1863,14 +1956,14 @@
 	"alpha_wolf_command_aura"
 	{
 		"ReduxFlags"                                                           "support"
-		"ReduxPerks"                                                           "support | neutral | aura"
+		"ReduxPerks"                                                           "aura | neutral | support"
 		"ReduxCost"                                                            "20"
 
 		"MaxLevel"                      "4"
 
 		"AbilityValues"
 		{
-			"bonus_damage_pct"	"20 25 30 35"
+			"bonus_damage_pct"	"20 25 30 35" // buffed
 			"radius"
 			{
 				"value"		"1200"
@@ -1881,8 +1974,8 @@
 
 	"spawnlord_aura"
 	{
-		"ReduxFlags"		"support"
-		"ReduxPerks"		"support | neutral | aura"
+		"ReduxFlags"		"support | tank"
+		"ReduxPerks"		"aura | neutral | support"
 		"ReduxCost"			"10"
 
 		"MaxLevel"			"4"
@@ -1891,11 +1984,11 @@
 		{
 			"lifesteal"
 			{
-				"value" "10 14 18 22"
+				"value" "10 14 18 22" // buffed
 			}
 			"hp_regen"
 			{
-				"value" "10 11 12 13"
+				"value" "10 11 12 13" // buffed
 			}
 			"radius"
 			{
@@ -1943,7 +2036,7 @@
 			}
 			"duration"
 			{
-				"value" "1.5 2.0 2.5 3.0"
+				"value" "1.5 2.0 2.5 3.0" // buffed
 			}
 		}
 	}
@@ -1953,7 +2046,7 @@
 		"ReduxFlags"                                                           "attack_modifier | crit | doNotRandom"
 		"ReduxPerks"                                                           "attack_modifier | neutral"
 
-		"MaxLevel"                                                             "1"
+		"MaxLevel"                                                             "1" // putting more values does not work
 
 		"AbilityValues"
 		{
@@ -1983,8 +2076,8 @@
 
 		"MaxLevel"      				"4"
 
-		"AbilityCastPoint"				"0.4 0.3 0.2 0.1"
-		"AbilityCooldown"				"12.0 11.0 10.0 9.0"
+		"AbilityCastPoint"				"0.4 0.3 0.2 0.1" // buffed
+		"AbilityCooldown"				"12.0 11.0 10.0 9.0" // buffed
 
 		"AbilityValues"
 		{
@@ -1995,16 +2088,18 @@
 			}
 			"damage"
 			{
-				"value" "200 225 250 275"
+				"value" "200 225 250 275" // buffed
 			}
 			"duration"
 			{
-				"value" "6 6.5 7 7.5"
+				"value" "6 6.5 7 7.5" // buffed
 			}
-			"armor_reduction_pct"
+			"armor_reduction_pct" // reduces base armor
 			{
-				"value" "50 60 70 80"
+				"value" "50 60 70 80" // buffed
 			}
+			"neutral_chance_to_cast"			"60"
+			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
 
@@ -2015,13 +2110,13 @@
 
 		"MaxLevel"                                                             "4"
 
-		"AbilityCooldown"				"30 24 18 12"
+		"AbilityCooldown"				"30 24 18 12" // buffed
 
 		"AbilityValues"
 		{
-			"damage"					"75 150 225 300"
-			"damage_creeps"				"150 300 450 600"
-			"duration"					"0.5 1.0 1.5 2.0"
+			"damage"					"75 150 225 300" // buffed
+			"damage_creeps"				"150 300 450 600" // damage x 2
+			"duration"					"0.5 1.0 1.5 2.0" // buffed
 			"speed"						"800"
 		}
 	}
@@ -2060,7 +2155,7 @@
 		"ReduxFlags"                                                           "doNotRandom"
 		"ReduxPerks"                                                           "dragon | neutral"
 
-		"MaxLevel"                      "1"
+		"MaxLevel"                      "1" // putting more values does not work
 
 		"AbilityValues"
 		{
@@ -2076,7 +2171,7 @@
 		"ReduxFlags"                                                           "doNotRandom"
 		"ReduxPerks"                                                           "dragon | neutral"
 
-		"MaxLevel"                      "1"
+		"MaxLevel"                      "1" // putting more values does not work
 
 		"AbilityValues"
 		{
@@ -2100,7 +2195,6 @@
 		"AbilityCastRange"				"350 400 450 500"
 		"AbilityCharges"				"2"
 		"AbilityChargeRestoreTime"		"135 100 65 30"
-		"AbilityManaCost"				"30"
 
 		"AbilityValues"
 		{
@@ -2157,7 +2251,7 @@
 
 	"pugna_life_drain"
 	{
-		"ReduxFlags"                                                           "upgradeable | support"
+		"ReduxFlags"                                                           "support"
 		"ReduxPerks"                                                           "support | drain | self_damage | channeled | undead"
 		"ReduxBans"                                                            "batrider_sticky_napalm"
 	}
@@ -2226,12 +2320,14 @@
 		"ReduxFlags"                                                           "invis | doNotRandom"
 		"ReduxPerks"                                                           "trap"
 	}
+
 	"tusk_snowball"
 	{
 		"ReduxFlags"                                                           "support | mobility | stun | wtfAutoBan"
 		"ReduxPerks"                                                           "support | mobility | ice"
 		"ReduxBans"                                                            "tinker_rearm | dazzle_bad_juju_redux | arc_warden_tempest_double | meepo_divided_we_stand" // trolling and invulnerability
 	}
+
 	"undying_soul_rip"
 	{
 		"ReduxFlags"                                                           "support"
@@ -2242,6 +2338,7 @@
 	{
 		"ReduxPerks"                                                           "ice | skillshot"
 	}
+
 	"wisp_tether"
 	{
 		"ReduxFlags"                                                           "instant_attacks | support | mobility"
@@ -2249,20 +2346,23 @@
 		"ReduxBans"                                                            "spell_lab_symbiotic | life_stealer_infest"
 		"ReduxCost"                                                            "10"
 	}
+
 	"wisp_relocate"
 	{
 		"ReduxFlags"                                                           "support | mobility"
 		"ReduxPerks"                                                           "support | mobility | light | teleport"
 	}
+
 	"wisp_overcharge"
 	{
 		"ReduxPerks"                                                           "light | lightning"
 	}
+
 	"pugna_nether_ward"
 	{
 		"ReduxFlags"                                                           "mana | summon"
 		"ReduxPerks"                                                           "lightning | summon_non_ult"
-		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // lag
+		//"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // lag, uncomment if multiple wards are allowed again
 	}
 
 	"treant_living_armor"
@@ -2270,10 +2370,11 @@
 		"ReduxFlags"                                                           "support | tank"
 		"ReduxPerks"                                                           "support | nature"
 	}
+
 	"spirit_breaker_empowering_haste"
 	{
 		"ReduxFlags"                                                           "support | semi_passive"
-		"ReduxPerks"                                                           "support | aura"
+		"ReduxPerks"                                                           "aura | support"
 		"AbilityCooldown"				"20 18 16 14"
 		"AbilityValues"
 		{
@@ -2333,7 +2434,6 @@
 		"ReduxCost"                                                            "30"
 	}
 
-
 	"void_spirit_dissimilate"
 	{
 		"ReduxFlags"                                                           "mobility | wtfAutoBan"
@@ -2348,6 +2448,7 @@
 		"ReduxCost"                                                            "20"
 		"ReduxBans"                                                            "tinker_rearm | dazzle_bad_juju_redux | arc_warden_tempest_double | meepo_divided_we_stand" // lag
 	}
+
 	"shredder_timber_chain"
 	{
 		"ReduxFlags"                                                           "mobility"
@@ -2410,6 +2511,7 @@
 		"ReduxCost"                                                            "90"
 		"ReduxBans"                                                            "tinker_rearm | dazzle_bad_juju_redux" // invulnerability
 	}
+
 	"templar_assassin_meld"
 	{
 		"ReduxFlags"                                                           "invis | physical"
@@ -2452,6 +2554,7 @@
 		"ReduxBans"                                                            "tinker_rearm" // invulnerability
 		"ReduxCost"                                                            "120"
 	}
+
 	"slardar_sprint"
 	{
 		"ReduxFlags"                                                           "mobility"
@@ -2477,6 +2580,7 @@
 		"ReduxPerks"                                                           "bash | attack_modifier | physical"
 		"ReduxCost"                                                            "120"
 	}
+
 	"spirit_breaker_greater_bash"
 	{
 		"ReduxFlags"                                                           "bash | attack_modifier"
@@ -2489,7 +2593,7 @@
 		"ReduxFlags"                                                           "attack_modifier | semi_passive"
 		"ReduxPerks"                                                           "attack_modifier | rage"
 		"ReduxCost"                                                            "30"
-		//"ReduxBans"                                                            "lone_druid_true_form"
+		//"ReduxBans"                                                            "lone_druid_true_form" // uncomment if switch stance is part of this ability again
 	}
 
 	"tusk_walrus_punch"
@@ -2527,6 +2631,7 @@
 		"ReduxPerks"                                                           "attack_modifier | poison"
 		"ReduxCost"                                                            "10"
 	}
+
 	"broodmother_insatiable_hunger"
 	{
 		"ReduxPerks"                                                           "rage"
@@ -2567,6 +2672,7 @@
 		"ReduxPerks"                                                           "nature"
 		"ReduxCost"                                                            "30"
 	}
+
 	"broodmother_spawn_spiderlings"
 	{
 		"ReduxFlags"                                                           "summon | wtfAutoBan"
@@ -2585,7 +2691,7 @@
 	{
 		"ReduxFlags"                                                           "attack_modifier"
 		"ReduxPerks"                                                           "attack_modifier"
-		"ReduxCost"                                                            "30"
+		"ReduxCost"                                                            "30" // works for any damage
 	}
 
 	"pangolier_shield_crash"
@@ -2620,11 +2726,13 @@
 		"ReduxPerks"                                                           "illusion | undead"
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand" // lag
 	}
+
 	"terrorblade_reflection"
 	{
 		"ReduxFlags"                                                           "illusion"
 		"ReduxPerks"                                                           "illusion | demon"
 	}
+
 	"terrorblade_conjure_image"
 	{
 		"ReduxFlags"                                                           "illusion | wtfAutoBan"
@@ -2637,6 +2745,7 @@
 		"ReduxPerks"                                                           "fire | self_damage | skillshot"
 		"ReduxBans"                                                            "batrider_sticky_napalm"
 	}
+
 	"phoenix_launch_fire_spirit"
 	{
 		"ReduxFlags"                                                           "doNotRandom"
@@ -2650,6 +2759,8 @@
 		//"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // lag
 
 		"MaxLevel"						"4"
+
+		"AbilityCooldown"				"30 29 28 27"
 
 		"AbilityValues"
 		{
@@ -2676,6 +2787,7 @@
 	{
 		"ReduxPerks"                                                           "ice | drain | undead"
 	}
+
 	"visage_gravekeepers_cloak"
 	{
 		"ReduxFlags"                                                           "tank | wtfAutoBan"
@@ -2704,6 +2816,7 @@
 	{
 		"ReduxPerks"                        "blades | scientific | skillshot"
 	}
+
 	"shredder_return_chakram"
 	{
 		"ReduxFlags"						"doNotRandom"
@@ -2735,9 +2848,57 @@
 		"ReduxPerks"                                                           "attack_modifier | autocast_basic | bash | drain | nature | support"
 		"ReduxCost"                                                            "10"
 	}
+
 	"treant_natures_grasp"
 	{
 		"ReduxPerks"                                                           "nature"
+	}
+
+	"troll_warlord_whirling_axes_ranged"
+	{
+		"ReduxFlags"														   "upgradeable"
+		"ReduxPerks"                                                           "blades | skillshot"
+	}
+
+	"troll_warlord_whirling_axes_melee"
+	{
+		"ReduxFlags"														   "upgradeable"
+		"ReduxPerks"                                                           "blades"
+	}
+
+	"pugna_nether_blast"
+	{
+		"ReduxPerks"                                                           "skillshot"
+	}
+
+	"necronomicon_warrior_sight"
+	{
+		//"ReduxFlags"                                                           ""
+		"ReduxPerks"                                                           "aura | neutral" // not support because it affects enemies
+
+		"MaxLevel"						"4"
+
+		"AbilityValues"
+		{
+			"radius"
+			{
+				"value" "1000 1200 1400 1600" // buffed
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	"queenofpain_shadow_strike"
+	{
+		"ReduxFlags"                                                           "upgradeable"
+		"ReduxPerks"                                                           "blades | dagger | poison"
+	}
+
+	"ursa_overpower"
+	{
+		"ReduxPerks"                                                           "rage"
+		"ReduxCost"                                                            "30" // high value low winrate
+		"ReduxBans"                                                            "tusk_walrus_punch"
 	}
 
 	"item_sheepstick"
@@ -2784,6 +2945,10 @@
 	{
 		"ReduxPerks"                                                           "channeled"
 	}
+	"item_starforge"
+	{
+		"ReduxPerks"                                                           "channeled"
+	}
 	"item_lotus_orb"
 	{
 		"ReduxPerks"                                                           "support"
@@ -2794,37 +2959,28 @@
 	}
 	"item_blood_grenade"
 	{
-		"ReduxPerks"                                                           "support | blood"
+		"ReduxPerks"                                                           "blood | self_damage"
+	}
+	"item_bloodslinger"
+	{
+		"ReduxPerks"                                                           "blood | self_damage"
 	}
 	"item_dust"
 	{
 		"ReduxPerks"                                                           "support"
 	}
 
-	"necronomicon_warrior_sight"
-	{
-		"ReduxFlags"                                                           "support"
-		"ReduxPerks"                                                           "support | aura | neutral"
-
-		"MaxLevel"						"4"
-
-		"AbilityValues"
-		{
-			"radius"
-			{
-				"value" "1000 1200 1400 1600"
-				"affected_by_aoe_increase"	"1"
-			}
-		}
-	}
-
 	"item_ancient_janggo"
+	{
+		"ReduxPerks"                                                           "aura | support"
+	}
+	"item_boots_of_bearing"
 	{
 		"ReduxPerks"                                                           "aura | support"
 	}
 	"item_assault"
 	{
-		"ReduxPerks"                                                           "aura"
+		"ReduxPerks"                                                           "aura" // not support because it affects enemies too
 	}
 	"item_bloodstone"
 	{
@@ -2832,7 +2988,7 @@
 	}
 	"item_shivas_guard"
 	{
-		"ReduxPerks"                                                           "aura | ice"
+		"ReduxPerks"                                                           "aura | ice" // not support because it affects enemies
 	}
 	"item_guardian_greaves"
 	{
@@ -2876,7 +3032,7 @@
 	}
 	"item_crimson_guard"
 	{
-		"ReduxPerks"                                                           "support"
+		"ReduxPerks"                                                           "aura | support"
 	}
 	"item_pipe"
 	{
@@ -2886,13 +3042,17 @@
 	{
 		"ReduxPerks"                                                           "aura | support"
 	}
+	"item_ristuls_devotion"
+	{
+		"ReduxPerks"                                                           "aura | support"
+	}
 	"item_ring_of_basilius"
 	{
 		"ReduxPerks"                                                           "aura | support"
 	}
 	"item_radiance"
 	{
-		"ReduxPerks"                                                           "aura"
+		"ReduxPerks"                                                           "aura" // not support because it affects enemies
 	}
 	"item_manta"
 	{
@@ -2910,10 +3070,7 @@
 	{
 		"ReduxPerks"                                                           "summon_non_ult"
 	}
-	"item_boots_of_bearing"
-	{
-		"ReduxPerks"                                                           "aura | support"
-	}
+
 	"item_solar_crest"
 	{
 		"ReduxPerks"                                                           "support"
@@ -2924,36 +3081,17 @@
 	}
 	"item_crellas_crozier"
 	{
-		"ReduxPerks"                                                           "aura | support"
+		"ReduxPerks"                                                           "aura" // not support because it affects enemies
 	}
-
-	"queenofpain_shadow_strike"
-	{
-		"ReduxFlags"                                                           "upgradeable"
-		"ReduxPerks"                                                           "blades | dagger | poison"
-	}
-
-	"troll_warlord_whirling_axes_ranged"
-	{
-		"ReduxFlags"														   "upgradeable"
-		"ReduxPerks"                                                           "blades | skillshot"
-	}
-	"troll_warlord_whirling_axes_melee"
-	{
-		"ReduxFlags"														   "upgradeable"
-		"ReduxPerks"                                                           "blades"
-	}
-
-	"pugna_nether_blast"
-	{
-		"ReduxPerks"                                                           "skillshot"
-	}
-
 	"item_force_staff"
 	{
 		"ReduxPerks"                                                           "enemymoving | support"
 	}
 	"item_hurricane_pike"
+	{
+		"ReduxPerks"                                                           "enemymoving" // not support
+	}
+	"item_caduceus"
 	{
 		"ReduxPerks"                                                           "enemymoving | support"
 	}
@@ -2971,13 +3109,6 @@
 		"ReduxPerks"                                                           "support | nature"
 	}
 
-	"ursa_overpower"
-	{
-		"ReduxPerks"                                                           "rage"
-		"ReduxCost"                                                            "30" // high value low winrate
-		"ReduxBans"                                                            "tusk_walrus_punch"
-	}
-
 	"item_mask_of_madness"
 	{
 		"ReduxPerks"                                                           "rage | silence"
@@ -2992,6 +3123,7 @@
 		"ReduxPerks"                                                           "trap"
 		"ReduxFlags"                                                           "doNotRandom"
 	}
+
 	"templar_assassin_trap_teleport"
 	{
 		"ReduxPerks"                                                           "mobility | trap | channeled | teleport"
@@ -3026,7 +3158,9 @@
 	"puck_ethereal_jaunt"
 	{
 		"ReduxFlags"                                                           "doNotRandom"
+		"ReduxPerks"                                                           "blink"
 	}
+
 	"shredder_chakram_2"
 	{
 		"ReduxFlags"                                                           "doNotRandom"
@@ -3281,7 +3415,7 @@
 	"pangolier_rollup"
 	{
 		"ReduxFlags"					"stun | doNotRandom"
-		"ReduxPerks"					"enemymoving"
+		"ReduxPerks"					"enemymoving | transformation"
 
 		"MaxLevel"						"4"
 
@@ -4656,7 +4790,7 @@
 	}
 	"item_ocean_heart"
 	{
-		"ItemCost"                      "500"
+		"ItemCost"                      "600"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
@@ -4672,21 +4806,9 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	//"item_faded_broach"
-	//{
-		//"ItemCost"                      "500"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-	//}
 	"item_arcane_ring"
 	{
-		"ItemCost"                      "500"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
-	"item_royal_jelly"
-	{
-		"ItemCost"                      "500"
+		"ItemCost"                      "600"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
@@ -4750,7 +4872,43 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	"item_safety_bubble"
+	"item_ash_legion_shield"
+	{
+		"ItemCost"                      "500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_red_ledger"
+	{
+		"ItemCost"                      "500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_weighted_dice"
+	{
+		"ItemCost"                      "500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_polliwog_charm"
+	{
+		"ItemCost"                      "500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_foragers_kit"
+	{
+		"ItemCost"                      "500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_kobold_cup"
+	{
+		"ItemCost"                      "500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_stonefeather_satchel"
 	{
 		"ItemCost"                      "500"
 		"ItemPurchasable"               "1"
@@ -4761,49 +4919,30 @@
 
 	"item_ring_of_aquila"
 	{
-		"ItemCost"                      "750"
+		"ItemCost"                      "900"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
-		"ReduxPerks"                    "aura"
+		"ReduxPerks"                    "aura | support"
 		"IsObsolete"					"0"
 	}
 	"item_imp_claw"
 	{
-		"ItemCost"                      "750"
+		"ItemCost"                      "1000"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	//"item_nether_shawl"
-	//{
-		//"ItemCost"                      "750"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-		//"IsObsolete"					"0"
-	//}
 	"item_dragon_scale"
 	{
 		"ItemCost"                      "750"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	//"item_pupils_gift"
-	//{
-		//"ItemCost"                      "750"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-	//}
 	"item_grove_bow"
 	{
 		"ItemCost"                      "1000"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	//"item_philosophers_stone"
-	//{
-		//"ItemCost"                      "750"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-	//}
 	"item_essence_ring"
 	{
 		"ItemCost"                      "750"
@@ -4840,12 +4979,6 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	"item_specialists_array"
-	{
-		"ItemCost"                      "750"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
 	"item_eye_of_the_vizier"
 	{
 		"ItemCost"                      "750"
@@ -4860,7 +4993,7 @@
 	}
 	"item_whisper_of_the_dread"
 	{
-		"ItemCost"                      "750"
+		"ItemCost"                      "900"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
@@ -4888,6 +5021,72 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
+	"item_psychic_headband"
+	{
+		"ItemCost"                      "900"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_safety_bubble"
+	{
+		"ItemCost"                      "750"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_metamorphic_mandible"
+	{
+		"ItemCost"                      "750"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_jidi_pollen_bag"
+	{
+		"ItemCost"                      "750"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_brick"
+	{
+		"ItemCost"                      "750"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_crippling_crossbow"
+	{
+		"ItemCost"                      "900"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_gunpowder_gauntlets"
+	{
+		"ItemCost"                      "900"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_defiant_shell"
+	{
+		"ItemCost"                      "900"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_partisans_brand"
+	{
+		"ItemCost"                      "900"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_spellslinger"
+	{
+		"ItemCost"                      "900"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_mana_draught"
+	{
+		"ItemCost"                      "750"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
 
 	// Tier 3
 
@@ -4903,15 +5102,9 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	//"item_paladin_sword"
-	//{
-		//"ItemCost"                      "1000"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-	//}
 	"item_titan_sliver"
 	{
-		"ItemCost"                      "1000"
+		"ItemCost"                      "1500"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
@@ -4929,19 +5122,7 @@
 	}
 	"item_cloak_of_flames"
 	{
-		"ItemCost"                      "1000"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
-	//"item_ceremonial_robe"
-	//{
-		//"ItemCost"                      "1000"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-	//}
-	"item_psychic_headband"
-	{
-		"ItemCost"                      "1000"
+		"ItemCost"                      "1500"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
@@ -4963,12 +5144,6 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	//"item_defiant_shell"
-	//{
-		//"ItemCost"                      "1000"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-	//}
 	"item_vindicators_axe"
 	{
 		"ItemCost"                      "1000"
@@ -4999,15 +5174,75 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
+	"item_prophets_pendulum"
+	{
+		"ItemCost"                      "1000"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_idol_of_screeauk"
+	{
+		"ItemCost"                      "1000"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_balmhook"
+	{
+		"ItemCost"                      "750"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_rattlecage"
+	{
+		"ItemCost"                      "1500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_stormcrafter"
+	{
+		"ItemCost"                      "1500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_enchanters_bauble"
+	{
+		"ItemCost"                      "2000"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_ceremonial_robe"
+	{
+		"ItemCost"                      "1500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_harmonizer"
+	{
+		"ItemCost"                      "1500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_vile_phial"
+	{
+		"ItemCost"                      "1500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_serrated_shiv"
+	{
+		"ItemCost"                      "1500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_revenants_brooch"
+	{
+		"ItemCost"                      "1500"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
 
 	// Tier 4
 
-	//"item_timeless_relic"
-	//{
-		//"ItemCost"                      "2000"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-	//}
 	"item_spell_prism"
 	{
 		"ItemCost"                      "2000"
@@ -5041,7 +5276,7 @@
 	}
 	"item_minotaur_horn"
 	{
-		"ItemCost"                      "2000"
+		"ItemCost"                      "3000"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
@@ -5052,12 +5287,6 @@
 		"ItemSellable"                  "1"
 	}
 	"item_trickster_cloak"
-	{
-		"ItemCost"                      "2000"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
-	"item_stormcrafter"
 	{
 		"ItemCost"                      "2000"
 		"ItemPurchasable"               "1"
@@ -5081,25 +5310,7 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	"item_harpoon"
-	{
-		"ItemCost"                      "2000"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
-	"item_barricade"
-	{
-		"ItemCost"                      "2000"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
 	"item_martyrs_plate"
-	{
-		"ItemCost"                      "2000"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
-	"item_horizons_equilibrium"
 	{
 		"ItemCost"                      "2000"
 		"ItemPurchasable"               "1"
@@ -5137,7 +5348,7 @@
 	}
 	"item_mind_breaker"
 	{
-		"ItemCost"                      "2000"
+		"ItemCost"                      "2500"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
@@ -5147,9 +5358,33 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	"item_rattlecage"
+	"item_divine_regalia"
 	{
 		"ItemCost"                      "2000"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_helm_of_the_hivemind"
+	{
+		"ItemCost"                      "2000"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_dezun_bloodrite"
+	{
+		"ItemCost"                      "3000"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_conjurers_catalyst"
+	{
+		"ItemCost"                      "3000"
+		"ItemPurchasable"               "1"
+		"ItemSellable"                  "1"
+	}
+	"item_riftshadow_prism"
+	{
+		"ItemCost"                      "2500"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
@@ -5174,12 +5409,6 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	//"item_apex"
-	//{
-		//"ItemCost"                      "5000"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-	//}
 	"item_ballista"
 	{
 		"ItemCost"                      "7500"
@@ -5195,18 +5424,6 @@
 	"item_fallen_sky"
 	{
 		"ItemCost"                      "5000"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
-	//"item_pirate_hat"
-	//{
-		//"ItemCost"                      "5000"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-	//}
-	"item_ex_machina"
-	{
-		"ItemCost"                      "7500"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
@@ -5260,7 +5477,6 @@
 	}
 
 	// Old
-
 	"item_poor_mans_shield"
 	{
 		"ItemCost"                      "500"
@@ -5280,12 +5496,6 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	//"item_witless_shako"
-	//{
-		//"ItemCost"                      "2750"
-		//"ItemPurchasable"               "1"
-		//"ItemSellable"                  "1"
-	//}
 	"item_phoenix_ash"
 	{
 		"ItemCost"                      "4000"
@@ -5300,13 +5510,7 @@
 	}
 	"item_helm_of_the_undying"
 	{
-		"ItemCost"                      "2500"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
-	"item_trident"
-	{
-		"ItemCost"                      "7500"
+		"ItemCost"                      "5000"
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}

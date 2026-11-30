@@ -35,7 +35,9 @@
 	{
 		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		
-		"ReduxFlags"                                                           "cooldown | doNotRandom | upgradeable"
+		"ReduxFlags"                                                           "invis | cooldown | doNotRandom"
+		"ReduxPerks"                                                           "invis"
+		"ReduxCost"                                                            "40"
 	}
 
 	"phantom_assassin_fan_of_knives"

@@ -64,7 +64,8 @@
 
 	"nyx_assassin_scarab_metabolism" // current Innate
 	{
-		"ReduxFlags"                    "tank"
+		"ReduxFlags"                                                           "mana | mobility | tank"
+		"ReduxPerks"                                                           "mobility"
 	}
 
 	"nyx_assassin_nyxth_sense" // old Innate

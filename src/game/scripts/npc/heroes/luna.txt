@@ -25,8 +25,8 @@
 	//=================================================================================================================
 	"luna_moon_glaive"
 	{
-		"ReduxFlags"		"aoe_attack | attack_modifier | physical"
-		"ReduxPerks"		"attack_modifier | physical"
+		"ReduxFlags"		"aoe_attack | attack_modifier | instant_attacks"
+		"ReduxPerks"		"attack_modifier"
 		"ReduxCost"			"30"
 	}
 

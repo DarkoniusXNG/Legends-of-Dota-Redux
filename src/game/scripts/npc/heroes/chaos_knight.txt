@@ -33,7 +33,7 @@
 	//=================================================================================================================
 	"chaos_knight_armageddon"
 	{
-		"ReduxFlags"                                                           "doNotRandom | mobility"
+		"ReduxFlags"                                                           "doNotRandom | mobility | semi_passive"
 		"ReduxPerks"                                                           "mobility"
 	}
 
