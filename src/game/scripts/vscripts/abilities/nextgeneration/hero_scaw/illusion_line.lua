@@ -16,7 +16,9 @@ function CreateIllusionLine( keys )
 	local sideVec = caster:GetRightVector()
 	local padding = caster:GetHullRadius()
 
+	local number_of_illusions = 4
 	local randomPos = RandomInt(1,5)
+
 	if caster:HasModifier("modifier_spirit_realm") then randomPos = 0 end
 
 	local vec = {}
@@ -35,12 +37,11 @@ function CreateIllusionLine( keys )
 
 	local projectiles = {}
 
-	for i = 1, 5 do
+	for i = 1, number_of_illusions + 1 do
 		distance = (vec[i] - origin):Length2D() + 0.1
 		vector = (vec[i] - origin):Normalized()
 		speed = distance / delay
-		local projectileTable =
-		{
+		local projectileTable =	{
 			EffectName = "particles/units/heroes/hero_ember_spirit/ember_spirit_fire_remnant_trail.vpcf",
 			Ability = ability,
 			vSpawnOrigin = origin,
@@ -52,7 +53,6 @@ function CreateIllusionLine( keys )
 		}
 
 		projectiles[i] = ProjectileManager:CreateLinearProjectile(projectileTable)
-
 	end
 
 	caster:AddNoDraw()
@@ -61,7 +61,6 @@ function CreateIllusionLine( keys )
 
 	FindClearSpaceForUnit(caster, casterVec, false)
 
-	local illusion = {}
 	local illu_table = {
 		outgoing_damage = outgoingDamage - 100,
 		incoming_damage = incomingDamage,
@@ -84,25 +83,28 @@ function CreateIllusionLine( keys )
 			})
 		end
 
-		local number_of_illusions = 5
+		local illusions = CreateIllusions(caster, caster, illu_table, number_of_illusions, padding, false, false)
+
 		for j = 1, number_of_illusions do
-			if randomPos ~= j then
-				illusion[j] = CreateIllusions(caster, caster, illu_table, 1, padding, false, false)[j]
-
-				--make sure this unit actually has stats
-				if illusion[j].GetStrength then
-					--copy over all the stat modifiers from the original hero
-					for _, v in pairs(caster:FindAllModifiersByName("modifier_stats_tome")) do
-						local instance = illusion[j]:AddNewModifier(caster, ability, "modifier_stats_tome", {stat = v.stat})
-						instance:SetStackCount(v:GetStackCount())
-					end
+			--make sure this unit actually has stats
+			if illusions[j].GetStrength then
+				--copy over all the stat modifiers from the original hero
+				for _, v in pairs(caster:FindAllModifiersByName("modifier_stats_tome")) do
+					local instance = illusions[j]:AddNewModifier(caster, ability, "modifier_stats_tome", {stat = v.stat})
+					instance:SetStackCount(v:GetStackCount())
 				end
-
-				FindClearSpaceForUnit(illusion[j], vec[j], false)
-				illusion[j]:SetForwardVector(forwardVec)
-				ability:ApplyDataDrivenModifier(caster, illusion[j], "modifier_fire_spawn", {})
-				illusion[j]:EmitSound("Hero_Jakiro.LiquidFire")
 			end
+
+			local illusion_location
+			if j ~= randomPos then
+				illusion_location = vec[j]
+			else
+				illusion_location = vec[number_of_illusions + 1]
+			end
+			FindClearSpaceForUnit(illusions[j], illusion_location, false)
+			illusions[j]:SetForwardVector(forwardVec)
+			ability:ApplyDataDrivenModifier(caster, illusions[j], "modifier_fire_spawn", {})
+			illusions[j]:EmitSound("Hero_Jakiro.LiquidFire")
 		end
 	end)
 end

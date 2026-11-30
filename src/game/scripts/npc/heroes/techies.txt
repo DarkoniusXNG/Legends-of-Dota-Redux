@@ -26,7 +26,7 @@
 
 	"techies_mutually_assured_destruction" // current Innate
 	{
-		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE" // maybe it breaks with Aghanim Shard
+		//"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE" // maybe it breaks with Aghanim Shard
 
 		"ReduxFlags"                                                           "mana | upgradeablewithshard"
 		"ReduxPerks"                                                           "scientific | trap | explosive"
@@ -91,10 +91,12 @@
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand"
 	}
 
-	"techies_focused_detonate" // old sub-ability for Remote Mines
+	"techies_focused_detonate" // old sub-ability for Remote Mines; currently sub-ability for M.A.D.
 	{
 		"ReduxFlags"                                                           "doNotRandom"
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand"
+		
+		"Innate"                                                               "1" // does not fix Techies shard
 	}
 
 	"techies_stasis_trap"

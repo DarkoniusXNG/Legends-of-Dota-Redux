@@ -31,9 +31,10 @@ function mirage( keys )
   -- Order the illusion to attack-move
   local order = {
     UnitIndex = illusion:entindex(),
-    OrderType = DOTA_UNIT_ORDER_ATTACK_MOVE,
-    --TargetIndex = target:entindex(),
-    Position = position,
+    OrderType = DOTA_UNIT_ORDER_ATTACK_TARGET, --DOTA_UNIT_ORDER_ATTACK_MOVE,
+    TargetIndex = target:entindex(),
+    --Position = target:GetAbsOrigin(),
+    Queue = false,
   }
 
   ExecuteOrderFromTable(order)

@@ -29,8 +29,8 @@
 
 	"morphling_replicate" // Morph - current Ultimate
 	{
-		"ReduxFlags"                                                           "illusion | upgradeable" // illusion tag because of scepter
-		"ReduxPerks"                                                           "illusion | transformation | water" // illusion tag because of scepter
+		"ReduxFlags"                                                           "upgradeable"
+		"ReduxPerks"                                                           "transformation | water"
 		"ReduxCost"                                                            "120" // made Single Player because of bugs
 	}
 

@@ -93,6 +93,7 @@
 #base "heroes\tinker.txt"
 #base "heroes\tiny.txt"
 #base "heroes\underlord.txt"
+#base "heroes\undying.txt"
 #base "heroes\vengeful_spirit.txt"
 #base "heroes\venomancer.txt"
 #base "heroes\viper.txt"
@@ -651,16 +652,6 @@
 	"visage_soul_assumption"
 	{
 		"ReduxPerks"                                                           "undead"
-	}
-
-	"undying_ceaseless_dirge"
-	{
-		"ReduxPerks"                                                           "undead"
-	}
-
-	"undying_flesh_golem"
-	{
-		"ReduxPerks"                                                           "transformation | undead"
 	}
 
 	"shredder_twisted_chakram"
@@ -2285,13 +2276,6 @@
 		"ReduxPerks"                                                           "mobility | blink"
 	}
 
-	"undying_decay"
-	{
-		"ReduxFlags"                                                           "upgradeable"
-		"ReduxPerks"                                                           "drain | skillshot | undead"
-		"ReduxCost"                                                            "20"
-	}
-
 	"ursa_enrage"
 	{
 		"ReduxFlags"                                                           "upgradeable | tank | wtfAutoBan"
@@ -2326,12 +2310,6 @@
 		"ReduxFlags"                                                           "support | mobility | stun | wtfAutoBan"
 		"ReduxPerks"                                                           "support | mobility | ice"
 		"ReduxBans"                                                            "tinker_rearm | dazzle_bad_juju_redux | arc_warden_tempest_double | meepo_divided_we_stand" // trolling and invulnerability
-	}
-
-	"undying_soul_rip"
-	{
-		"ReduxFlags"                                                           "support"
-		"ReduxPerks"                                                           "support | drain | undead"
 	}
 
 	"tusk_ice_shards"
@@ -2652,14 +2630,6 @@
 		"ReduxCost"                                                            "20" // good value low winrate
 	}
 
-	"undying_tombstone_zombie_deathstrike"
-	{
-		"ReduxFlags"                                                           "attack_modifier | doNotRandom"
-		"ReduxPerks"                                                           "attack_modifier | undead"
-
-		"MaxLevel"                                                             "4"
-	}
-
 	"slardar_slithereen_crush"
 	{
 		"ReduxFlags"                                                           "stun | physical | upgradeable"
@@ -2704,14 +2674,6 @@
 	{
 		"ReduxFlags"                                                           "mobility | stun | physical"
 		"ReduxPerks"                                                           "mobility | enemymoving | physical | transformation"
-	}
-
-	"undying_tombstone"
-	{
-		"ReduxFlags"                                                           "summon | wtfAutoBan"
-		"ReduxPerks"                                                           "summon_non_ult | undead"
-		"ReduxCost"                                                            "10"
-		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // trolling and lag
 	}
 
 	"puck_waning_rift"
@@ -4408,68 +4370,6 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "tusk_walrus_punch"
-	}
-
-	// Undying
-	"special_bonus_unique_undying"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "undying_tombstone"
-	}
-	"special_bonus_unique_undying_2"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "undying_decay"
-	}
-	"special_bonus_unique_undying_3" // still exists
-	{
-		"TalentRequiredAbility"                                                   "undying_tombstone"
-	}
-	"special_bonus_unique_undying_4"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "undying_flesh_golem"
-	}
-	"special_bonus_unique_undying_5"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "undying_tombstone"
-	}
-	"special_bonus_unique_undying_6"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "undying_soul_rip"
-	}
-	"special_bonus_unique_undying_7"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "undying_tombstone"
-	}
-	"special_bonus_unique_undying_8"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "undying_decay"
 	}
 
 	// Ursa
