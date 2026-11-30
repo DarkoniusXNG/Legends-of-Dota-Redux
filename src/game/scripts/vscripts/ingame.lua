@@ -317,11 +317,6 @@ function Ingame:FilterExecuteOrder(filterTable)
 		end
     end
 
-    -- if units[1] and order_type == DOTA_UNIT_ORDER_SELL_ITEM and ability and not units[1]:IsIllusion() and not units[1]:IsTempestDouble() then
-    --     PanoramaShop:SellItem(units[1], ability)
-    --     return false
-    -- end
-
     if unit then
         if unit:IsRealHero() then
             local unitPlayerID = unit:GetPlayerID()

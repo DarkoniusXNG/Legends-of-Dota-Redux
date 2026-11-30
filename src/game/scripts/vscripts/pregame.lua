@@ -395,15 +395,6 @@ function Pregame:init()
         this:onPlayerSelectRandomHero(eventSourceIndex, args)
     end)
 
-    -- CustomGameEventManager:RegisterListener('lodSetShopItemsPurchasable', function(eventSourceIndex, args)
-    --     local playerID = args.PlayerID
-    --     if self:getPhase() == constants.PHASE_OPTION_SELECTION and
-    --        isPlayerHost(PlayerResource:GetPlayer(playerID)) then
-    --         if args.silent == 1 then playerID = -1 end
-    --         PanoramaShop:SetItemsPurchasable(args.items, args.purchasable == 1, playerID)
-    --     end
-    -- end)
-
     --List of keys in perks.kv, that aren't perks
     local NotPerks = {
         chen_creep_abilities = true,
@@ -638,8 +629,6 @@ function Pregame:init()
     Convars:RegisterCommand('LoadTalents', StoreTalents, 'LoadTalents', 0)
 
     StoreTalents()
-
-    -- PanoramaShop:InitializeItemTable()
 end
 
 -- Load Default Values
@@ -962,7 +951,7 @@ function Pregame:sendPatreonFeatures()
         -- Push the patrons
         local patreon_features = util.patreon_features
         CustomNetTables:SetTableValue('phase_pregame', 'patreonMutators', patreon_features)
-        --PlayerTables:CreateTable("patreonMutators", , true)
+
         local date = string.gsub(GetSystemDate(),"/","")
         math.randomseed(tonumber(date))
         local count = 0
@@ -975,7 +964,7 @@ function Pregame:sendPatreonFeatures()
 
         print("MutatorOfTheDay",MutatorOfTheDay,count)
         CustomNetTables:SetTableValue('phase_pregame', 'MutatorOfTheDay', {value = MutatorOfTheDay-1})
-        --PlayerTables:CreateTable("MutatorOfTheDay", {number = MutatorOfTheDay-1}, true)
+
         network:setPatreonFeatures(util.patreon_features)
 
         -- Change random seed
@@ -1989,7 +1978,10 @@ function Pregame:networkHeroes()
                     theData['Ability' .. sn] = abName
                     sn = sn + 1
                     if IsInnateCustom(abName) then
-                        self.vanillaInnates[heroName] = abName
+                        if not self.vanillaInnates[heroName] then
+                            self.vanillaInnates[heroName] = {}
+                        end
+                        table.insert(self.vanillaInnates[heroName], abName)
                     end
                 end
             end
@@ -7731,17 +7723,18 @@ function Pregame:fixSpawnedHero( spawnedUnit )
 
 	-- Add vanilla Innate
 	if not util:isPlayerBot(playerID) and IsValidEntity(spawnedUnit) then
-		local vanillaInnateName = self.vanillaInnates[spawnedUnit:GetUnitName()]
 		local disabledInnates = {
-			invoker_invoke = true,
-		}
-		-- Add vanilla innate if it's not disabled and if the hero does not have it already
-		if vanillaInnateName and not disabledInnates[vanillaInnateName] and not spawnedUnit:HasAbility(vanillaInnateName) then
-			local vanillaInnate = spawnedUnit:AddAbility(vanillaInnateName)
-			if vanillaInnate then
-				print('Pregame:fixSpawnedHero: Innate '..vanillaInnateName..' sucessfully added to '..spawnedUnit:GetUnitName())
-			end
-		end
+            invoker_invoke = true,
+        }
+        for _, vanillaInnateName in pairs(self.vanillaInnates[spawnedUnit:GetUnitName()]) do
+            -- Add vanilla innate if it's not disabled and if the hero does not have it already
+            if vanillaInnateName and not disabledInnates[vanillaInnateName] and not spawnedUnit:HasAbility(vanillaInnateName) then
+                local vanillaInnate = spawnedUnit:AddAbility(vanillaInnateName)
+                if vanillaInnate then
+                    print('Pregame:fixSpawnedHero: Innate '..vanillaInnateName..' sucessfully added to '..spawnedUnit:GetUnitName())
+                end
+            end
+        end
 	end
 
     -- Count empty slots and fill them with generic_hidden

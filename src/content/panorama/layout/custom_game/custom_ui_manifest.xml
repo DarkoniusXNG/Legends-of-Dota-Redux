@@ -2,22 +2,19 @@
     <scripts>
         <include src="file://{resources}/scripts/custom_game/init.js" />
         <include src="file://{resources}/scripts/custom_game/playertables_base.js" />
-        <include src="file://{resources}/scripts/custom_game/keybinds.js" />
         <include src="file://{resources}/scripts/custom_game/util.js" />
         <include src="file://{resources}/scripts/custom_game/stat_uploader.js" />
         <include src="file://{resources}/scripts/custom_game/ability_costs.js" />
         <include src="file://{resources}/scripts/custom_game/ui_hack.js" />
-        <include src="file://{resources}/scripts/custom_game/camera_zoom.js" />
 
         <include src="file://{resources}/scripts/custom_game/display_error.js" />
-        <include src="file://{resources}/scripts/custom_game/neutral_items_in_shop.js" />
+        <!--<include src="file://{resources}/scripts/custom_game/neutral_items_in_shop.js" />-->
     </scripts>
 
 	<Panel>
         <CustomUIElement type="GameSetup" layoutfile="file://{resources}/layout/custom_game/game_setup/game_setup.xml" />
         <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/hero_selection.xml" />
         <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/statcollection.xml" />
-        <!-- <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/panorama_shop.xml" /> -->
 
         <!-- <CustomUIElement type="EndScreen" layoutfile="file://{resources}/layout/custom_game/multiteam_end_screen.xml" /> -->
 
