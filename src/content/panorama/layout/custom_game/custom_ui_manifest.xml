@@ -5,16 +5,12 @@
         <include src="file://{resources}/scripts/custom_game/util.js" />
         <include src="file://{resources}/scripts/custom_game/stat_uploader.js" />
         <include src="file://{resources}/scripts/custom_game/ability_costs.js" />
-        <include src="file://{resources}/scripts/custom_game/ui_hack.js" />
-
         <include src="file://{resources}/scripts/custom_game/display_error.js" />
-        <!--<include src="file://{resources}/scripts/custom_game/neutral_items_in_shop.js" />-->
     </scripts>
 
 	<Panel>
         <CustomUIElement type="GameSetup" layoutfile="file://{resources}/layout/custom_game/game_setup/game_setup.xml" />
         <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/hero_selection.xml" />
-        <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/statcollection.xml" />
 
         <!-- <CustomUIElement type="EndScreen" layoutfile="file://{resources}/layout/custom_game/multiteam_end_screen.xml" /> -->
 
@@ -28,15 +24,12 @@
 		<CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/cheats.xml" />
         <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/duel_ui.xml" />
 
-        <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/hud_hack_700.xml" />
-
         <CustomUIElement type="FlyoutScoreboard" layoutfile="file://{resources}/layout/custom_game/scoreboard_flyout.xml" />
 
         <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/ingame_votings.xml" />
 
         <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/barebones_notifications.xml" />
         <!-- Textures compiling stuff
-            <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/dummy.xml" />
-            -->
+        <CustomUIElement type="Hud" layoutfile="file://{resources}/layout/custom_game/dummy.xml" /> -->
     </Panel>
 </root>

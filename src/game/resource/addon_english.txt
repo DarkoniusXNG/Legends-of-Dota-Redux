@@ -11453,6 +11453,8 @@
 "votingPlayerBanned" "You can't initiate votings, because too much of your votings were rejected"
 "votingsDisabled" "Player votings are disabled during option selection phase"
 "wards_cooldown" "Wards still on cooldown"
+"lod_hud_error_cant_purchase_neutral_items"	"Can't Purchase Neutral Items"
+"lod_hud_error_cant_purchase_neutral_enchantments"	"Can't Purchase Neutral Enchantments"
 
 }
 }

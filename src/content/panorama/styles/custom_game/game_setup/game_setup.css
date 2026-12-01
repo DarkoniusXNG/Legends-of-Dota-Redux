@@ -844,6 +844,13 @@ Button:enabled:hover {
 .gamemodesScrollLeft {
 	width: 30px;
 	height: 100%;
+	z-index: 1;
+	wash-color: #66aadd;
+
+	transition-property: wash-color;
+	transition-duration: 0.4s;
+	transition-delay: 0s;
+	transition-timing-function: ease-in-out;
 }
 
 .gamemodesScrollLeft Image {
@@ -858,6 +865,13 @@ Button:enabled:hover {
 .gamemodesScrollRight {
 	width: 30px;
 	height: 100%;
+	z-index: 1;
+	wash-color: #66aadd;
+
+	transition-property: wash-color;
+	transition-duration: 0.4s;
+	transition-delay: 0s;
+	transition-timing-function: ease-in-out;
 }
 
 .gamemodesScrollRight Image {
@@ -869,18 +883,10 @@ Button:enabled:hover {
 	transform: rotateZ(-90deg);
 }
 
-.gamemodesScrollLeft,
-.gamemodesScrollRight {
-	z-index: 1;
-	wash-color: #66aadd;
-
-	transition-property: wash-color;
-	transition-duration: 0.4s;
-	transition-delay: 0s;
-	transition-timing-function: ease-in-out;
+.gamemodesScrollLeft:hover {
+	wash-color: white;
 }
 
-.gamemodesScrollLeft:hover,
 .gamemodesScrollRight:hover {
 	wash-color: white;
 }
@@ -1027,7 +1033,10 @@ Button:enabled:hover {
 	visibility: collapse;
 }
 
-#heroBuilderLockButton:hover,
+#heroBuilderLockButton:hover {
+	wash-color: white;
+}
+
 #heroBuilderLockButton.pressed {
 	wash-color: white;
 }
@@ -1536,7 +1545,10 @@ Button:enabled:hover {
 	transition-duration: 0.2s;
 }
 
-.filtersButton:hover,
+.filtersButton:hover {
+	wash-color: white;
+}
+
 .filtersButton.lod_hero_filter_selected {
 	wash-color: white;
 }
@@ -1589,7 +1601,10 @@ Button:enabled:hover {
 	padding-left: 12px;
 }
 
-#banningAbilityContainer,
+#banningAbilityContainer {
+	flow-children: right;
+}
+
 #banningHeroContainer {
 	flow-children: right;
 }
@@ -1629,9 +1644,9 @@ Button:enabled:hover {
 }
 
 #pickingPhaseSelectedHeroImageCon {
-	//align: left center;
-	//margin-left: 35px;
-	//margin-top: 20px;
+	/* align: left center; */
+	/* margin-left: 35px; */
+	/* margin-top: 20px; */
 	horizontal-align: center;
 }
 
@@ -2359,7 +2374,7 @@ Button:enabled:hover {
 }
 
 .buildingHelperInfoText {
-	//margin-left: 8px;
+	/* margin-left: 8px; */
 }
 
 .addMarginBelow {
@@ -2368,7 +2383,7 @@ Button:enabled:hover {
 
 #pickingPhaseMainTabContent {
 	padding: 8px;
-	//flow-children: down;
+	/* flow-children: down; */
 }
 
 #buildSortingProperties {
@@ -2432,7 +2447,10 @@ Button:enabled:hover {
 	opacity: 1;
 }
 
-.AspectRatio4x3 .pickingPhaseRecommendedBuildContainer,
+.AspectRatio4x3 .pickingPhaseRecommendedBuildContainer {
+	padding-left: 115px;
+}
+
 .AspectRatio5x4 .pickingPhaseRecommendedBuildContainer {
 	padding-left: 115px;
 }
@@ -2548,7 +2566,10 @@ Button:enabled:hover {
 	background-position: -5px 0;
 }
 
-.recommendedBuildVote.up:hover,
+.recommendedBuildVote.up:hover {
+	background-position: -27px 0;
+}
+
 .votedUp .recommendedBuildVote.up {
 	background-position: -27px 0;
 }
@@ -2557,7 +2578,10 @@ Button:enabled:hover {
 	background-position: -49px 0;
 }
 
-.recommendedBuildVote.down:hover,
+.recommendedBuildVote.down:hover {
+	background-position: -71px 0;
+}
+
 .votedDown .recommendedBuildVote.down {
 	background-position: -71px 0;
 }
@@ -2714,6 +2738,7 @@ Button:enabled:hover {
 }
 
 .veryBasicVoting #optionVoting {
+
 }
 
 .phase_option_voting_selected #optionVoting {
@@ -2907,7 +2932,7 @@ Button:enabled:hover {
 
 	flow-children: down;
 
-	//visibility: collapse;
+	/* visibility: collapse; */
 
 	transition-property: opacity, transform;
 	transition-duration: 0.4s;
@@ -2989,12 +3014,19 @@ Button:enabled:hover {
 	width: 192px;
 }
 
-.AspectRatio16x10 #gamemodesPanel .option,
+.AspectRatio16x10 #gamemodesPanel .option {
+	width: 235px;
+}
+
 .AspectRatio16x9 #gamemodesPanel .option {
 	width: 235px;
 }
 
-#gamemodesPanel .option.active,
+#gamemodesPanel .option.active {
+	opacity: 1;
+	border-color: #ffffff;
+}
+
 #mutatorPanel .mutator.active {
 	opacity: 1;
 	border-color: #ffffff;
@@ -3057,16 +3089,6 @@ Button:enabled:hover {
 
 #mutatorPanel .mutator.patreonMutator:hover {
 	border: 2px solid #ff661a;
-}
-
-.patreonExtra {
-	width: 24px;
-	height: 24px;
-
-	margin: 0px 0px 0px 0px;
-	align: left bottom;
-
-	opacity: 0;
 }
 
 #mutatorPanel .mutator.patreonMutator:hover .patreonExtra {
@@ -3223,13 +3245,20 @@ Button:enabled:hover {
 	transition-timing-function: ease-in-out;
 }
 
-.optionSwitch Label,
+.optionSwitch Label {
+	letter-spacing: 2px;
+	vertical-align: center;
+}
+
 .optionSwitch .ExpandDownArrow {
 	letter-spacing: 2px;
 	vertical-align: center;
 }
 
-#optionAdvancedSwitcherPanel.optionSwitch:hover,
+#optionAdvancedSwitcherPanel.optionSwitch:hover {
+	wash-color: white;
+}
+
 #optionBasicSwitcherPanel.optionSwitch:hover {
 	wash-color: white;
 }
@@ -3445,11 +3474,8 @@ Button:enabled:hover {
 	width: 100%;
 	height: 48px;
 	flow-children: right;
-}
-
-.optionSlotPanel.patreon {
-	//border: 1px solid #FF661A;
-	//border-radius: 4px;
+	/* border: 1px solid #FF661A; */
+	/* border-radius: 4px; */
 }
 
 .optionSlotPanelLabel {
@@ -3487,9 +3513,7 @@ Button:enabled:hover {
 	visibility: visible;
 }
 
-.player_has_host_privileges.phase_option_selection.disallow_custom_settings
-	.optionButtonCustomRequired
-	.optionsSlotPanelHost {
+.player_has_host_privileges.phase_option_selection.disallow_custom_settings	.optionButtonCustomRequired	.optionsSlotPanelHost {
 	visibility: collapse;
 }
 
@@ -3497,9 +3521,7 @@ Button:enabled:hover {
 	visibility: collapse;
 }
 
-.player_has_host_privileges.phase_option_selection.disallow_custom_settings
-	.optionButtonCustomRequired
-	.optionsSlotPanelSlave {
+.player_has_host_privileges.phase_option_selection.disallow_custom_settings	.optionButtonCustomRequired	.optionsSlotPanelSlave {
 	visibility: visible;
 }
 
@@ -3538,7 +3560,7 @@ Button:enabled:hover {
 	opacity: 0.1;
 }
 
-/* A comment (aka, invisible) */
+/* A comment (aka invisible) */
 .comment {
 	visibility: collapse;
 }
@@ -3562,8 +3584,8 @@ Button:enabled:hover {
 }
 
 #tabsSearch {
-	//padding: 4px;
-	//height: 100%;
+	/* padding: 4px; */
+	/* height: 100%; */
 	margin: 4px;
 	horizontal-align: right;
 }
@@ -3587,7 +3609,10 @@ Button:enabled:hover {
 	font-size: 16px;
 }
 
-.SettingsNavBarButton.lodSkillTabActivated Label,
+.SettingsNavBarButton.lodSkillTabActivated Label {
+	color: #ffffff;
+}
+
 .SettingsNavBarButton.tabHighlight Label {
 	color: #ffffff;
 }
@@ -3610,7 +3635,7 @@ Button:enabled:hover {
 
 #pickingPhaseTabBar .heroBuildMenuButton {
 	height: 50px;
-	//width: fill-parent-flow(1);
+	/* width: fill-parent-flow(1); */
 	padding-left: 0px;
 }
 
@@ -3619,7 +3644,10 @@ Button:enabled:hover {
 	vertical-align: middle;
 }
 
-.ingame_menu #theRadiant,
+.ingame_menu #theRadiant {
+	visibility: collapse;
+}
+
 .ingame_menu #theDire {
 	visibility: collapse;
 }
@@ -3637,7 +3665,10 @@ Button:enabled:hover {
 	visibility: visible;
 }
 
-.ingame_menu #optionSelection,
+.ingame_menu #optionSelection {
+	height: 825px;
+}
+
 .ingame_menu #pickingPhase {
 	height: 825px;
 }
@@ -3661,9 +3692,13 @@ Button:enabled:hover {
 	background-image: url("file://{images}/custom_game/savebuild.png");
 	background-size: 100%;
 
-	//visibility: collapse;
+	/* visibility: collapse; */
 }
-#pickingPhaseSaveSelectedBuild:hover,
+
+#pickingPhaseSaveSelectedBuild:hover {
+	opacity: 1;
+}
+
 #pickingPhaseSaveSelectedBuild:active {
 	opacity: 1;
 }
@@ -3672,13 +3707,14 @@ Button:enabled:hover {
 	flow-children: down;
 }
 
-#pickingPhaseSaveCurrentBuildTitle,
-#pickingPhaseSaveCurrentBuildDescription {
+#pickingPhaseSaveCurrentBuildTitle {
 	width: 100%;
 	margin: 0 25px;
 }
 
 #pickingPhaseSaveCurrentBuildDescription {
+	width: 100%;
+	margin: 0 25px;
 	margin-top: 4px;
 	height: 72px;
 }
@@ -3851,8 +3887,6 @@ Button:enabled:hover {
 	font-size: 26px;
 }
 
-#patreonButton,
-#discordButton,
 #thankyouButton {
 	align: left bottom;
 	height: 39px;
@@ -3863,27 +3897,34 @@ Button:enabled:hover {
 }
 
 #discordButton {
+	align: left bottom;
+	height: 39px;
+	width: 155px;
 	margin-left: 675px;
+	margin-bottom: 16px;
+	background-color: none;
 }
 
-#patreonButton Image,
 #discordButton Image {
 	transition-property: transform;
 	transition-duration: 0.05s;
 	transition-timing-function: ease-in;
 }
 
-#patreonButton:hover Image,
+#discordButton Image {
+	transition-property: transform;
+	transition-duration: 0.05s;
+	transition-timing-function: ease-in;
+}
+
 #discordButton:hover Image {
 	transform: scaleX(1.02) scaleY(1.02);
 }
 
-#patreonButton:active Image,
 #discordButton:active Image {
 	transform: scaleX(0.96) scaleY(0.96);
 }
 
-#patreonButtonClose,
 #discordButtonClose {
 	align: right center;
 	margin-top: 2px;
@@ -3903,18 +3944,15 @@ Button:enabled:hover {
 	transition-timing-function: ease-in;
 }
 
-#patreonButton:hover #patreonButtonClose,
 #discordButton:hover #discordButtonClose {
 	opacity: 0.7;
 }
 
-#patreonButtonClose:hover,
 #discordButtonClose:hover {
 	opacity: 0.9;
 	transform: scaleX(1.1) scaleY(1.1);
 }
 
-#patreonButtonClose:active,
 #discordButtonClose:active {
 	transform: scaleX(0.9) scaleY(0.9);
 }

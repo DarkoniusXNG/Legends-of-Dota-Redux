@@ -29,7 +29,7 @@
 	}
 
 	//=================================================================================================================
-	// Chaos Knight: Ahead, Armageddon (current Innate)
+	// Chaos Knight: Ahead, Armageddon (current Innate) - bugged, disappears sometimes after use (maybe only bugged for CK?), requires Phantasm
 	//=================================================================================================================
 	"chaos_knight_armageddon"
 	{
@@ -37,11 +37,17 @@
 		"ReduxPerks"                                                           "mobility"
 	}
 
+	//=================================================================================================================
+	// Chaos Knight: Heel, Armageddon (sub-ability of Ahead, Armageddon and Armageddon's Flank) - bugged, disappears sometimes after use (maybe only CK?)
+	//=================================================================================================================
 	"chaos_knight_armageddons_flank_end"
 	{
 		"ReduxFlags"                                                           "doNotRandom"
 	}
 
+	//=================================================================================================================
+	// Chaos Knight: Armageddon's Flank (unknown) - like Ahead, Armageddon but doesnt require Phantasm
+	//=================================================================================================================
 	"chaos_knight_armageddons_flank"
 	{
 		"ReduxFlags"                                                           "mobility"

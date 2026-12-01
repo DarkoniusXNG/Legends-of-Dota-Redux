@@ -301,19 +301,26 @@ function Ingame:FilterExecuteOrder(filterTable)
 		end
 		local item_kvs = GetAbilityKeyValuesByName(shop_item_name)
 		local isNeutral = false
+        local isNeutralEnchantment = false
         if item_kvs then
-			local hasKey1 = item_kvs.ItemIsNeutralActiveDrop
+            local hasKey1 = item_kvs.ItemIsNeutralActiveDrop
 			local hasKey2 = item_kvs.ItemIsNeutralPassiveDrop
-			if hasKey1 then
-				isNeutral = tonumber(hasKey1) == 1
-			elseif hasKey2 then
-				isNeutral = tonumber(hasKey2) == 1
-			end
+            if hasKey2 then
+			    isNeutralEnchantment = tonumber(hasKey2) == 1
+            end
+            if hasKey1 then
+                isNeutral = tonumber(hasKey1) == 1 or isNeutralEnchantment
+            end
 		end
 
-		if isNeutral and OptionManager:GetOption('neutralItems') == 0 then
-			CustomGameEventManager:Send_ServerToPlayer(PlayerResource:GetPlayer(issuer), "display_custom_error", { message = "#you_cannot_buy_neutral_item" })
-			return false
+		if isNeutral then
+            if OptionManager:GetOption('neutralItems') == 0 then
+			    CustomGameEventManager:Send_ServerToPlayer(PlayerResource:GetPlayer(issuer), "display_custom_error", { message = "#lod_hud_error_cant_purchase_neutral_items" })
+			    return false
+            elseif isNeutralEnchantment then
+                CustomGameEventManager:Send_ServerToPlayer(PlayerResource:GetPlayer(issuer), "display_custom_error", { message = "#lod_hud_error_cant_purchase_neutral_enchantments" })
+                return false
+            end
 		end
     end
 
@@ -481,7 +488,7 @@ function Ingame:onStart()
             Convars:SetBool("dota_all_vision", false)
         end, 'disable_all_vision_fix', 5.2)
     end
-	
+
     -- secondary fix for randomly not getting skill points for levels 18-24
     -- the other method is inconsistant
     Timers:CreateTimer(function()

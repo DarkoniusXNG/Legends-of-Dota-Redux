@@ -256,73 +256,7 @@ function util:fetchPlayerData()
         -- Did we fail to find anyone?
         if #fullPlayerArray <= 0 then return end
 
-        --local statInfo = LoadKeyValues('scripts/vscripts/statcollection/settings.kv')
-        --local gameInfoHost = 'https://api.getdotastats.com/player_summary.php'
-
-        --local payload = {
-            --modIdentifier = statInfo.modID,
-            --schemaVersion = 1,
-            --players = fullPlayerArray
-        --}
-
-        -- Make the request
-        --local req = CreateHTTPRequestScriptVM('POST', gameInfoHost)
-
-        --if not req then return end
-        --this.fetchedPlayerData = true
-
-        -- Add the data
-        --req:SetHTTPRequestGetOrPostParameter('payload', json.encode(payload))
-
-        -- Send the request
-        --req:Send(function(res)
-            --if res.StatusCode ~= 200 or not res.Body then
-                --print('Failed to query for player info!')
-                --return
-            --end
-
-            -- Try to decode the result
-            --local obj, pos, err = json.decode(res.Body, 1, nil)
-
-            -- Feed the result into our callback
-            --if err then
-                --print(err)
-                --return
-            --end
-
-            --[[if obj and obj.result then
-                local mapData = {}
-
-                for k,data in pairs(obj.result) do
-                    local steamID = tostring(data.sid)
-
-                    local totalAbandons = data.na
-                    local totalWins = data.nw
-                    local totalGames = data.ng
-                    local totalFails = data.nf
-
-                    local lastAbandon = data.la
-                    local lastFail = data.lf
-                    local lastGame = data.lr
-                    local lastUpdate = data.lu
-
-                    mapData[steamID] = {
-                        totalAbandons = totalAbandons,
-                        totalWins = totalWins,
-                        totalGames = totalGames,
-                        totalFails = totalFails,
-
-                        lastAbandon = lastAbandon,
-                        lastFail = lastFail,
-                        lastGame = lastGame,
-                        lastUpdate = lastUpdate
-                    }
-                end
-
-                -- Push to pregame
-                Pregame:onGetPlayerData(mapData)
-            end]]--
-        --end)
+        this.fetchedPlayerData = true
     end)
 
     -- Failure?
@@ -783,7 +717,7 @@ function IsNearFriendlyClass(unit, radius, class)
 			return true
 		end
 	end
-	
+
 	return false
 end
 

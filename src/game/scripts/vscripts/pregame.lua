@@ -6,7 +6,6 @@ end
 local constants = require('constants')
 local SU = require('lib/StatUploaderFunctions')
 local SpellFixes = require('spellfixes')
-require('statcollection.init')
 local Debug = require('lod_debug')              -- Debug library with helper functions, by Ash47
 local challenge = require('challenge')
 if not Ingame then
@@ -83,8 +82,8 @@ function Pregame:init()
     self.selectedSkills = {}
     self.selectedRandomBuilds = {}
 
-    self.NotFirstRun = {} 
-    self.originalSkillsCount = {} 
+    self.NotFirstRun = {}
+    self.originalSkillsCount = {}
     self.extraSkillsCount = {}
 
     -- Mirror draft stuff
@@ -4177,114 +4176,118 @@ function Pregame:processOptions()
             -- We are using option voting
 
             -- Did anyone actually post to the banning vote?
-            if this.optionVotingBanning ~= nil then
+            if this.optionVotingBanning ~= nil and statCollection then
                 -- Someone actually voted
                 statCollection:setFlags(this.votingStatFlags)
             end
         else
             -- We are using option selection
             if this.optionStore['lodOptionGamemode'] == -1 then
-                -- Players can pick all options, store all options
-                statCollection:setFlags({
-                    ['Advanced: Allow Selecting Primary Attribute'] = this.optionStore['lodOptionAdvancedSelectPrimaryAttr'],
-                    ['Advanced: Allow Custom Skills'] = this.optionStore['lodOptionAdvancedCustomSkills'],
-                    ['Advanced: Allow Hero Abilities'] = this.optionStore['lodOptionAdvancedHeroAbilities'],
-                    ['Advanced: Allow Neutral Abilities'] = this.optionStore['lodOptionAdvancedNeutralAbilities'],
-                    ['Advanced: Allow IMBA Abilities'] = this.optionStore['lodOptionAdvancedImbaAbilities'],
-                    ['Advanced: Hide Enemy Picks'] = this.optionStore['lodOptionAdvancedHidePicks'],
-                    ['Advanced: Unique Heroes'] = this.optionStore['lodOptionAdvancedUniqueHeroes'],
-                    ['Advanced: Unique Skills'] = this.optionStore['lodOptionAdvancedUniqueSkills'],
-                    ['Bans: Points Mode Banning'] = this.optionStore['lodOptionBanningBalanceMode'],
-                    ['Bans: Block Invis Abilities'] = this.optionStore['lodOptionBanningBanInvis'],
-                    ['Bans: Block OP Abilities'] = this.optionStore['lodOptionAdvancedOPAbilities'],
-                    ['Bans: Block Troll Combos'] = this.optionStore['lodOptionBanningBlockTrollCombos'],
-                    ['Bans: Disable Perks'] = this.optionStore['lodOptionDisablePerks'],
-                    ['Bans: Consumeable Items'] = this.optionStore['lodOptionConsumeItems'],
-                    ['Bans: Limit Passives'] = this.optionStore['lodOptionLimitPassives'],
-                    ['Bans: Host Banning'] = this.optionStore['lodOptionBanningHostBanning'],
-                    ['Bans: Max Ability Bans'] = this.optionStore['lodOptionBanningMaxBans'],
-                    ['Bans: Max Hero Bans'] = this.optionStore['lodOptionBanningMaxHeroBans'],
-                    ['Bans: Use LoD BanList'] = this.optionStore['lodOptionBanningUseBanList'],
-                    ['Creeps: Increase Creep Power Over Time'] = this.optionStore['lodOptionCreepPower'],
-                    ['Creeps: Increase Neutral Creep Power Over Time'] = this.optionStore['lodOptionNeutralCreepPower'],
-                    ['Other: You can buy neutral items in shop'] = this.optionStore['lodOptionBuyingNeutralItems'],
-                    ['Creeps: Multiply Neutral Camps'] = this.optionStore['lodOptionNeutralMultiply'],
-                    ['Creeps: Multiply Lane Creeps'] = this.optionStore['lodOptionLaneMultiply'],
-                    ['Creeps: Creep Ability'] = this.optionStore['lodOptionLaneCreepBonusAbility'],
-                    ['Creeps: Neutral Stacking'] = this.optionStore['lodOptionStacking'],
-                    ['Game Speed: Bonus Starting Gold'] = this.optionStore['lodOptionGameSpeedStartingGold'],
-                    ['Game Speed: Buyback Cooldown Constant'] = this.optionStore['lodOptionBuybackCooldownTimeConstant'],
-                    ['Game Speed: Gold Modifier'] = math.floor(this.optionStore['lodOptionGameSpeedGoldModifier']),
-                    --['Game Speed: Gold Per Tick'] = this.optionStore['lodOptionGameSpeedGoldTickRate'],
-                    ['Game Speed: Max Hero Level'] = this.optionStore['lodOptionGameSpeedMaxLevel'],
-                    ['Game Speed: Respawn Modifier Constant'] = this.optionStore['lodOptionGameSpeedRespawnTimeConstant'],
-                    ['Game Speed: Respawn Modifier Percentage'] = math.floor(this.optionStore['lodOptionGameSpeedRespawnTimePercentage']),
-                    ['Game Speed: Shared XP'] = this.optionStore['lodOptionGameSpeedSharedEXP'],
-                    ['Game Speed: Start With Upgraded Ults'] = this.optionStore['lodOptionGameSpeedUpgradedUlts'],
-                    ['Game Speed: Starting Level'] = this.optionStore['lodOptionGameSpeedStartingLevel'],
-                    ['Game Speed: XP Modifier'] = math.floor(this.optionStore['lodOptionGameSpeedEXPModifier']),
-                    ['Gamemode: Points Mode'] = this.optionStore['lodOptionBalanceMode'],
-                    ['Gamemode: Duels'] = this.optionStore['lodOptionDuels'],
-                    ['Gamemode: Gamemode'] = this.optionStore['lodOptionCommonGamemode'],
-                    ['Gamemode: Max Skills'] = this.optionStore['lodOptionCommonMaxSkills'],
-                    ['Gamemode: Max Slots'] = this.optionStore['lodOptionCommonMaxSlots'],
-                    ['Gamemode: Max Ults'] = this.optionStore['lodOptionCommonMaxUlts'],
-                    ['Gamemode: Preset Gamemode'] = this.optionStore['lodOptionGamemode'],
-                    ['Other: Enable Ingame Hero Builder'] = this.optionStore['lodOptionIngameBuilder'],
-                    ['Other: Enable Multicast Madness'] = this.optionStore['lodOptionCrazyMulticast'],
-                    ['Other: Enable WTF Mode'] = this.optionStore['lodOptionCrazyWTF'],
-                    ['Other: Fat-O-Meter'] = this.optionStore['lodOptionCrazyFatOMeter'],
-                    ['Other: Stop Fountain Camping'] = this.optionStore['lodOptionCrazyNoCamping'],
-                    ['Other: 322'] = this.optionStore['lodOption322'],
-                    ['Other: Free Extra Ability'] = this.optionStore['lodOptionExtraAbility'],
-                    ['Other: Global Cast Range'] = this.optionStore['lodOptionGlobalCast'],
-                    ['Other: Refresh Cooldowns On Death'] = this.optionStore['lodOptionRefreshCooldownsOnDeath'],
-                    ['Other: Gotta Go Fast!'] = this.optionStore['lodOptionGottaGoFast'],
-                    ['Other: Memes Redux'] = this.optionStore['lodOptionMemesRedux'],
-                    ['Other: Battle Thirst'] = this.optionStore['lodOptionBattleThirst'],
-                    ['Other: Item Drops'] = this.optionStore['lodOptionDarkMoon'],
-                    ['Other: Black Forest'] = this.optionStore['lodOptionBlackForest'],
-                    ['Other: Anti Perma-Stun'] = this.optionStore['lodOptionAntiBash'],
-                    ['Other: Turbo Courier'] = this.optionStore['lodOptionTurboCourier'],
-                    ['Other: Random on Death'] = this.optionStore['lodOptionRandomOnDeath'],
-                    ['Towers: Anti-Rat'] = this.optionStore['lodOptionAntiRat'],
-                    ['Towers: Enable Stronger Towers'] = this.optionStore['lodOptionGameSpeedStrongTowers'],
-                    ['Towers: Towers Per Lane'] = this.optionStore['lodOptionGameSpeedTowersPerLane'],
-                    ['Bots: Unique Skills'] = this.optionStore['lodOptionBotsUniqueSkills'],
-                    ['Bots: Stupefy'] = this.optionStore['lodOptionBotsStupid'],
-                    ['Mutators: Fast Runes'] = this.optionStore['fastRunes'],
-                    ['Mutators: Periodic Spell Cast'] = this.optionStore['periodicSpellCast'],
-                    ['Mutators: Vampirism'] = this.optionStore['vampirism'],
-                    ['Mutators: Kill Streak Power'] = this.optionStore['killstreakPower'],
-                    ['Mutators: Cooldown Reduction'] = this.optionStore['cooldownReduction'],
-                    ['Mutators: Explode On Death'] = this.optionStore['explodeOnDeath'],
-                    ['Mutators: Gold Drop On Death'] = this.optionStore['goldDropOnDeath'],
-                    ['Mutators: Resurrect Allies'] = this.optionStore['resurrectAllies'],
-                    ['Mutators: Random Lane Creeps'] = this.optionStore['randomLaneCreeps'],
-                    ['Mutators: No Healthbars'] = this.optionStore['noHealthbars'],
-                    ['Mutators: Convertable Towers'] = this.optionStore['convertableTowers'],
-                })
-                -- ['Mutators: Super Runes'] = this.optionStore['superRunes'],
-                -- Draft arrays
-                if this.useDraftArrays then
+                if statCollection then
+                    -- Players can pick all options, store all options
                     statCollection:setFlags({
-                        ['Draft Abilities'] = this.optionStore['lodOptionDraftAbilities'],
+                        ['Advanced: Allow Selecting Primary Attribute'] = this.optionStore['lodOptionAdvancedSelectPrimaryAttr'],
+                        ['Advanced: Allow Custom Skills'] = this.optionStore['lodOptionAdvancedCustomSkills'],
+                        ['Advanced: Allow Hero Abilities'] = this.optionStore['lodOptionAdvancedHeroAbilities'],
+                        ['Advanced: Allow Neutral Abilities'] = this.optionStore['lodOptionAdvancedNeutralAbilities'],
+                        ['Advanced: Allow IMBA Abilities'] = this.optionStore['lodOptionAdvancedImbaAbilities'],
+                        ['Advanced: Hide Enemy Picks'] = this.optionStore['lodOptionAdvancedHidePicks'],
+                        ['Advanced: Unique Heroes'] = this.optionStore['lodOptionAdvancedUniqueHeroes'],
+                        ['Advanced: Unique Skills'] = this.optionStore['lodOptionAdvancedUniqueSkills'],
+                        ['Bans: Points Mode Banning'] = this.optionStore['lodOptionBanningBalanceMode'],
+                        ['Bans: Block Invis Abilities'] = this.optionStore['lodOptionBanningBanInvis'],
+                        ['Bans: Block OP Abilities'] = this.optionStore['lodOptionAdvancedOPAbilities'],
+                        ['Bans: Block Troll Combos'] = this.optionStore['lodOptionBanningBlockTrollCombos'],
+                        ['Bans: Disable Perks'] = this.optionStore['lodOptionDisablePerks'],
+                        ['Bans: Consumeable Items'] = this.optionStore['lodOptionConsumeItems'],
+                        ['Bans: Limit Passives'] = this.optionStore['lodOptionLimitPassives'],
+                        ['Bans: Host Banning'] = this.optionStore['lodOptionBanningHostBanning'],
+                        ['Bans: Max Ability Bans'] = this.optionStore['lodOptionBanningMaxBans'],
+                        ['Bans: Max Hero Bans'] = this.optionStore['lodOptionBanningMaxHeroBans'],
+                        ['Bans: Use LoD BanList'] = this.optionStore['lodOptionBanningUseBanList'],
+                        ['Creeps: Increase Creep Power Over Time'] = this.optionStore['lodOptionCreepPower'],
+                        ['Creeps: Increase Neutral Creep Power Over Time'] = this.optionStore['lodOptionNeutralCreepPower'],
+                        ['Other: You can buy neutral items in shop'] = this.optionStore['lodOptionBuyingNeutralItems'],
+                        ['Creeps: Multiply Neutral Camps'] = this.optionStore['lodOptionNeutralMultiply'],
+                        ['Creeps: Multiply Lane Creeps'] = this.optionStore['lodOptionLaneMultiply'],
+                        ['Creeps: Creep Ability'] = this.optionStore['lodOptionLaneCreepBonusAbility'],
+                        ['Creeps: Neutral Stacking'] = this.optionStore['lodOptionStacking'],
+                        ['Game Speed: Bonus Starting Gold'] = this.optionStore['lodOptionGameSpeedStartingGold'],
+                        ['Game Speed: Buyback Cooldown Constant'] = this.optionStore['lodOptionBuybackCooldownTimeConstant'],
+                        ['Game Speed: Gold Modifier'] = math.floor(this.optionStore['lodOptionGameSpeedGoldModifier']),
+                        --['Game Speed: Gold Per Tick'] = this.optionStore['lodOptionGameSpeedGoldTickRate'],
+                        ['Game Speed: Max Hero Level'] = this.optionStore['lodOptionGameSpeedMaxLevel'],
+                        ['Game Speed: Respawn Modifier Constant'] = this.optionStore['lodOptionGameSpeedRespawnTimeConstant'],
+                        ['Game Speed: Respawn Modifier Percentage'] = math.floor(this.optionStore['lodOptionGameSpeedRespawnTimePercentage']),
+                        ['Game Speed: Shared XP'] = this.optionStore['lodOptionGameSpeedSharedEXP'],
+                        ['Game Speed: Start With Upgraded Ults'] = this.optionStore['lodOptionGameSpeedUpgradedUlts'],
+                        ['Game Speed: Starting Level'] = this.optionStore['lodOptionGameSpeedStartingLevel'],
+                        ['Game Speed: XP Modifier'] = math.floor(this.optionStore['lodOptionGameSpeedEXPModifier']),
+                        ['Gamemode: Points Mode'] = this.optionStore['lodOptionBalanceMode'],
+                        ['Gamemode: Duels'] = this.optionStore['lodOptionDuels'],
+                        ['Gamemode: Gamemode'] = this.optionStore['lodOptionCommonGamemode'],
+                        ['Gamemode: Max Skills'] = this.optionStore['lodOptionCommonMaxSkills'],
+                        ['Gamemode: Max Slots'] = this.optionStore['lodOptionCommonMaxSlots'],
+                        ['Gamemode: Max Ults'] = this.optionStore['lodOptionCommonMaxUlts'],
+                        ['Gamemode: Preset Gamemode'] = this.optionStore['lodOptionGamemode'],
+                        ['Other: Enable Ingame Hero Builder'] = this.optionStore['lodOptionIngameBuilder'],
+                        ['Other: Enable Multicast Madness'] = this.optionStore['lodOptionCrazyMulticast'],
+                        ['Other: Enable WTF Mode'] = this.optionStore['lodOptionCrazyWTF'],
+                        ['Other: Fat-O-Meter'] = this.optionStore['lodOptionCrazyFatOMeter'],
+                        ['Other: Stop Fountain Camping'] = this.optionStore['lodOptionCrazyNoCamping'],
+                        ['Other: 322'] = this.optionStore['lodOption322'],
+                        ['Other: Free Extra Ability'] = this.optionStore['lodOptionExtraAbility'],
+                        ['Other: Global Cast Range'] = this.optionStore['lodOptionGlobalCast'],
+                        ['Other: Refresh Cooldowns On Death'] = this.optionStore['lodOptionRefreshCooldownsOnDeath'],
+                        ['Other: Gotta Go Fast!'] = this.optionStore['lodOptionGottaGoFast'],
+                        ['Other: Memes Redux'] = this.optionStore['lodOptionMemesRedux'],
+                        ['Other: Battle Thirst'] = this.optionStore['lodOptionBattleThirst'],
+                        ['Other: Item Drops'] = this.optionStore['lodOptionDarkMoon'],
+                        ['Other: Black Forest'] = this.optionStore['lodOptionBlackForest'],
+                        ['Other: Anti Perma-Stun'] = this.optionStore['lodOptionAntiBash'],
+                        ['Other: Turbo Courier'] = this.optionStore['lodOptionTurboCourier'],
+                        ['Other: Random on Death'] = this.optionStore['lodOptionRandomOnDeath'],
+                        ['Towers: Anti-Rat'] = this.optionStore['lodOptionAntiRat'],
+                        ['Towers: Enable Stronger Towers'] = this.optionStore['lodOptionGameSpeedStrongTowers'],
+                        ['Towers: Towers Per Lane'] = this.optionStore['lodOptionGameSpeedTowersPerLane'],
+                        ['Bots: Unique Skills'] = this.optionStore['lodOptionBotsUniqueSkills'],
+                        ['Bots: Stupefy'] = this.optionStore['lodOptionBotsStupid'],
+                        ['Mutators: Fast Runes'] = this.optionStore['fastRunes'],
+                        ['Mutators: Periodic Spell Cast'] = this.optionStore['periodicSpellCast'],
+                        ['Mutators: Vampirism'] = this.optionStore['vampirism'],
+                        ['Mutators: Kill Streak Power'] = this.optionStore['killstreakPower'],
+                        ['Mutators: Cooldown Reduction'] = this.optionStore['cooldownReduction'],
+                        ['Mutators: Explode On Death'] = this.optionStore['explodeOnDeath'],
+                        ['Mutators: Gold Drop On Death'] = this.optionStore['goldDropOnDeath'],
+                        ['Mutators: Resurrect Allies'] = this.optionStore['resurrectAllies'],
+                        ['Mutators: Random Lane Creeps'] = this.optionStore['randomLaneCreeps'],
+                        ['Mutators: No Healthbars'] = this.optionStore['noHealthbars'],
+                        ['Mutators: Convertable Towers'] = this.optionStore['convertableTowers'],
                     })
+                    -- ['Mutators: Super Runes'] = this.optionStore['superRunes'],
+                    -- Draft arrays
+                    if this.useDraftArrays then
+                        statCollection:setFlags({
+                            ['Draft Abilities'] = this.optionStore['lodOptionDraftAbilities'],
+                        })
+                    end
                 end
             else
-                -- Store presets
-                statCollection:setFlags({
-                    ['Preset Gamemode'] = this.optionStore['lodOptionGamemode'],
-                    ['Preset Banning'] = this.optionStore['lodOptionBanning'],
-                    ['Preset Max Slots'] = this.optionStore['lodOptionSlots'],
-                    ['Preset Max Ults'] = this.optionStore['lodOptionUlts'],
-                })
-
-                -- Store draft array setting if it is being used
-                if this.useDraftArrays then
+                if statCollection then
+                    -- Store presets
                     statCollection:setFlags({
-                        ['Preset Draft Heroes'] = this.optionStore['lodOptionCommonDraftAbilities'],
+                        ['Preset Gamemode'] = this.optionStore['lodOptionGamemode'],
+                        ['Preset Banning'] = this.optionStore['lodOptionBanning'],
+                        ['Preset Max Slots'] = this.optionStore['lodOptionSlots'],
+                        ['Preset Max Ults'] = this.optionStore['lodOptionUlts'],
                     })
+
+                    -- Store draft array setting if it is being used
+                    if this.useDraftArrays then
+                        statCollection:setFlags({
+                            ['Preset Draft Heroes'] = this.optionStore['lodOptionCommonDraftAbilities'],
+                        })
+                    end
                 end
             end
         end
@@ -4293,25 +4296,29 @@ function Pregame:processOptions()
 
         -- If bots are enabled, add a bots flags
         if this.enabledBots then
-            statCollection:setFlags({
-                ['Bots: Bots Enabled'] = 1,
-                ['Bots: Desired Radiant Bots'] = this.optionStore['lodOptionBotsRadiant'],
-                ['Bots: Desired Dire Bots'] = this.optionStore['lodOptionBotsDire'],
-                ['Bots: Unique Skills'] = this.optionStore['lodOptionBotsUniqueSkills'],
-                ['Bots: Radiant Difficulty'] = this.optionStore['lodOptionBotsRadiantDiff'],
-                ['Bots: Dire Difficulty'] = this.optionStore['lodOptionBotsDireDiff'],
-                ['Bots: Stupefy'] = this.optionStore['lodOptionBotsStupid'],
-                ['Bots: Same Hero'] = this.optionStore['lodOptionBotsSameHero'],
-                ['Bots: Allow Duplicates'] = this.optionStore['lodOptionBotsUnique'],
-            })
+            if statCollection then
+                statCollection:setFlags({
+                    ['Bots: Bots Enabled'] = 1,
+                    ['Bots: Desired Radiant Bots'] = this.optionStore['lodOptionBotsRadiant'],
+                    ['Bots: Desired Dire Bots'] = this.optionStore['lodOptionBotsDire'],
+                    ['Bots: Unique Skills'] = this.optionStore['lodOptionBotsUniqueSkills'],
+                    ['Bots: Radiant Difficulty'] = this.optionStore['lodOptionBotsRadiantDiff'],
+                    ['Bots: Dire Difficulty'] = this.optionStore['lodOptionBotsDireDiff'],
+                    ['Bots: Stupefy'] = this.optionStore['lodOptionBotsStupid'],
+                    ['Bots: Same Hero'] = this.optionStore['lodOptionBotsSameHero'],
+                    ['Bots: Allow Duplicates'] = this.optionStore['lodOptionBotsUnique'],
+                })
+            end
         else
-            statCollection:setFlags({
-                ['Bots: Bots Enabled'] = 0,
-            })
+            if statCollection then
+                statCollection:setFlags({
+                    ['Bots: Bots Enabled'] = 0,
+                })
+            end
         end
 
         -- Challenge mode
-        if this.challengeMode then
+        if this.challengeMode and statCollection then
             statCollection:setFlags({
                 ['Challenge Mode'] = challenge:getChallengeName()
             })
