@@ -55,26 +55,27 @@
 		{
 			"radius"
 			{
-				"value"		"600"
+				"value"		"525 550 575 600"
 				"affected_by_aoe_increase"	"1"
 			}
 			"max_stacks"					"20"
 			"stack_decay_time"				"1.0"
 			"min_drum_hit_interval"			"0.5 0.45 0.4 0.35"
 			"max_drum_hit_interval"			"3"
-
 			"base_damage"
 			{
-				"value"			"85"
+				"value"			"70 75 80 85"
 				"CalculateSpellDamageTooltip" "1"
 			}
-			"heal_pct"						"20 24 28 32"
+			"heal_pct"						"20 22 24 26"
+			"creep_damage_pct"				"100"
 			"creep_heal_pct"				"5 8 11 13"
 			"aura_radius"
 			{
 				"value"			"1200"
 				"affected_by_aoe_increase"	"1"
 			}
+			"primal_roar_stacks"			"10"
 		}
 	}
 
@@ -107,8 +108,9 @@
 
 		"ReduxFlags"                                                           "crit"
 
-		"AbilityCooldown"				"16.0 15.0 14.0 13.0"
-		"AbilityManaCost"				"75"
+		"AbilityCooldown"                                                      "16 15 14 13"
+		"AbilityManaCost"                                                      "75"
+
 		"AbilityValues"
 		{
 			"duration"		"6"
@@ -116,15 +118,33 @@
 		}
 	}
 
+	"beastmaster_summon_thunderhide"
+	{
+		"ReduxFlags"                                                           "summon | wtfAutoBan"
+		"ReduxPerks"                                                           "summon_non_ult"
+		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand" // lag
+	}
+
+	"beastmaster_thunderhide_drum"
+	{
+		"ReduxFlags"                                                           "attack_modifier | tank"
+		"ReduxPerks"                                                           "attack_modifier"
+	}
+
 	// talents
-	"special_bonus_unique_beastmaster_2"
+	"special_bonus_unique_beastmaster_2" // works only for summons affected by Inner Beast and always for Summon Raptor (no need for Inner Beast)
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "beastmaster_inner_beast"
+		"TalentRequiredAbility"
+		{
+			"1"	"beastmaster_inner_beast"
+			"2"	"beastmaster_summon_raptor" // no need to list other summon abilities because they are only tooltip changes
+		}
 	}
+
 	"special_bonus_unique_beastmaster_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -133,14 +153,29 @@
 
 		"TalentRequiredAbility"                                                   "beastmaster_primal_roar"
 	}
-	"special_bonus_unique_beastmaster_5" // still exists
+
+	"special_bonus_unique_beastmaster_5" // still exists, this talent works for any summon on any hero
 	{
-		"TalentRequiredAbility"                                                   "beastmaster_inner_beast"
+		"TalentRequiredAbility"
+		{
+			"1"	"beastmaster_inner_beast"
+			"2"	"beastmaster_summon_raptor"
+			"3" "beastmaster_summon_razorback"
+			"4" "beastmaster_summon_thunderhide"
+		}
 	}
-	"special_bonus_unique_beastmaster_6" // still exists
+
+	"special_bonus_unique_beastmaster_6" // still exists, this talent works for any summon on any hero
 	{
-		"TalentRequiredAbility"                                                   "beastmaster_inner_beast"
+		"TalentRequiredAbility"
+		{
+			"1"	"beastmaster_inner_beast"
+			"2"	"beastmaster_summon_raptor"
+			"3" "beastmaster_summon_razorback"
+			"4" "beastmaster_summon_thunderhide"
+		}
 	}
+
 	"special_bonus_unique_beastmaster_7"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -149,6 +184,7 @@
 
 		"TalentRequiredAbility"                                                   "beastmaster_primal_roar"
 	}
+
 	"special_bonus_unique_beastmaster_9"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -157,6 +193,7 @@
 
 		"TalentRequiredAbility"                                                   "beastmaster_wild_axes"
 	}
+
 	"special_bonus_unique_beastmaster_wild_axe_cooldown"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"

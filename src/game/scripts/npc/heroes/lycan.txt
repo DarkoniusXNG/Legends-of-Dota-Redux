@@ -58,7 +58,7 @@
 		}
 	}
 
-	"lycan_summon_wolves_critical_strike"
+	"lycan_summon_wolves_critical_strike" // Cripple
 	{
 		"ReduxFlags"                                                           "attack_modifier" // not a crit despite the name
 		"ReduxPerks"                                                           "attack_modifier"
@@ -156,6 +156,7 @@
 	"lycan_apex_predator"
 	{
 		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"                                                   "custom/npc_dota_hero_lycan_perk"
 
 		"MaxLevel"                                                             "1" // scales per lvl
 		"Innate"                                                               "0"

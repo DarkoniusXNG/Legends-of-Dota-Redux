@@ -2340,7 +2340,7 @@
 	{
 		"ReduxFlags"                                                           "mana | summon"
 		"ReduxPerks"                                                           "lightning | summon_non_ult"
-		//"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // lag, uncomment if multiple wards are allowed again
+		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand" // lag, add tinker_rearm if multiple wards are allowed again
 	}
 
 	"treant_living_armor"

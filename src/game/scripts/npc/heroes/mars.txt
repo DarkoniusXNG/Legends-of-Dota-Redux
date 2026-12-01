@@ -27,11 +27,12 @@
 	}
 
 	//=================================================================================================================
-	// Immovable (unknown) TODO: add tooltip
+	// Immovable (unknown)
 	//=================================================================================================================
 	"mars_immovable"
 	{
-		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"                                                   "mars_bulwark"
 
 		"MaxLevel"	"1"
 		"Innate"	"0"
