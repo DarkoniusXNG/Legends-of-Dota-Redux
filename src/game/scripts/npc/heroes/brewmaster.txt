@@ -64,7 +64,7 @@
 
 	"brewmaster_earth_hurl_boulder"
 	{
-		"MaxLevel"                                                             "3"
+		"MaxLevel"                                                             "4"
 		"ReduxFlags"                                                           "stun"
 		"ReduxPerks"                                                           "earth"
 		"ReduxCost"                                                            "80"
@@ -80,7 +80,7 @@
 
 	"brewmaster_earth_pulverize"
 	{
-		"MaxLevel"                                                             "3"
+		"MaxLevel"                                                             "4"
 		"ReduxFlags"                                                           "attack_modifier | doNotRandom"
 		"ReduxPerks"                                                           "attack_modifier | earth"
 		"ReduxCost"                                                            "30"
@@ -93,6 +93,7 @@
 		"ReduxCost"                                                            "80"
 
 		"MaxLevel"                                                             "4"
+
 		"AbilityValues"
 		{
 			"damage"
@@ -108,7 +109,7 @@
 
 	"brewmaster_storm_cyclone"
 	{
-		"MaxLevel"                                                             "3"
+		"MaxLevel"                                                             "4"
 		"ReduxFlags"                                                           "stun | doNotRandom"
 		"ReduxPerks"                                                           "nature"
 		"ReduxBans"                                                            "tinker_rearm | dazzle_bad_juju_redux | arc_warden_tempest_double | meepo_divided_we_stand" // trolling
@@ -117,7 +118,7 @@
 
 	"brewmaster_storm_wind_walk"
 	{
-		"MaxLevel"                                                             "3"
+		"MaxLevel"                                                             "4"
 		"ReduxFlags"                                                           "mobility | invis | doNotRandom"
 		"ReduxPerks"                                                           "mobility | invis"
 		"ReduxCost"                                                            "40"
@@ -125,12 +126,33 @@
 
 	"brewmaster_void_astral_pulse"
 	{
-		"MaxLevel"                                                             "3"
+		"MaxLevel"                                                             "4"
 		"ReduxFlags"                                                           "disarm_break"
+
+		"AbilityCooldown"			"12 11 10 9"
+
+		"AbilityValues"
+		{
+			"radius"
+			{
+				"value"							"500"
+				"affected_by_aoe_increase"		"1"
+			}
+			"duration"
+			{
+				"value" "2.5 2.75 3.0 3.25"
+			}
+			"slow"
+			{
+				"value" "20 30 40 50"
+			}
+		}
 	}
 
 	"brewmaster_fire_pull"
 	{
+		"MaxLevel"                                                             "4"
+
 		"ReduxFlags"                                                           "support"
 		"ReduxPerks"                                                           "fire | support | enemymoving"
 	}
@@ -144,18 +166,19 @@
 
 		"AbilityValues"
 		{
-			"status_resistance"				"30 40 50 60"
+			"status_resistance"				"30 35 40 45"
 		}
 	}
 
 	"brewmaster_fire_permanent_immolation"
 	{
-		"MaxLevel"                                                             "3"
+		"MaxLevel"                                                             "4"
 		"ReduxPerks"                                                           "fire | aura"
 		"ReduxCost"                                                            "80"
 		"ReduxBans"                                                            "batrider_sticky_napalm"
 	}
 
+	// talents
 	"special_bonus_unique_brewmaster"
 	{
 		"AbilityType"                                                          "ABILITY_TYPE_ATTRIBUTES"
@@ -164,6 +187,7 @@
 
 		"TalentRequiredAbility"                                                "brewmaster_primal_split"
 	}
+
 	"special_bonus_unique_brewmaster_2"
 	{
 		"AbilityType"                                                          "ABILITY_TYPE_ATTRIBUTES"
@@ -172,6 +196,7 @@
 
 		"TalentRequiredAbility"                                                "brewmaster_primal_split"
 	}
+
 	"special_bonus_unique_brewmaster_4"
 	{
 		"AbilityType"                                                          "ABILITY_TYPE_ATTRIBUTES"
@@ -180,6 +205,7 @@
 
 		"TalentRequiredAbility"                                                "brewmaster_cinder_brew"
 	}
+
 	"special_bonus_unique_brewmaster_5"
 	{
 		"AbilityType"                                                          "ABILITY_TYPE_ATTRIBUTES"
@@ -188,6 +214,7 @@
 
 		"TalentRequiredAbility"                                                "brewmaster_cinder_brew"
 	}
+
 	"special_bonus_unique_brewmaster_brewed_up_duration"
 	{
 		"AbilityType"                                                          "ABILITY_TYPE_ATTRIBUTES"
@@ -196,6 +223,7 @@
 
 		"TalentRequiredAbility"                                                "brewmaster_drunken_brawler"
 	}
+
 	"special_bonus_unique_brewmaster_primal_split_cooldown"
 	{
 		"AbilityType"                                                          "ABILITY_TYPE_ATTRIBUTES"
@@ -204,6 +232,7 @@
 
 		"TalentRequiredAbility"                                                "brewmaster_primal_split"
 	}
+
 	"special_bonus_unique_brewmaster_drunken_brawler_stance_bonus"
 	{
 		"AbilityType"                                                          "ABILITY_TYPE_ATTRIBUTES"

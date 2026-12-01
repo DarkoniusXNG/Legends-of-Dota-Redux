@@ -447,7 +447,6 @@
 #base "abilities\neutrals\necronomicon_warrior_last_will_lod.txt"
 #base "abilities\neutrals\necronomicon_warrior_mana_burn_lod.txt"
 #base "abilities\neutrals\warlock_golem_permanent_immolation_lod.txt"
-#base "abilities\neutrals\neutral_evasion.txt"
 #base "abilities\perks\phoenix_supernova_perk.txt"
 #base "abilities\perks\weaver_time_lapse_perk.txt"
 #base "abilities\retro\invoker_retro_betrayal.txt"
