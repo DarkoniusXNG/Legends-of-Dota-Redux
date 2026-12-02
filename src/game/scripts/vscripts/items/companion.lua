@@ -1,6 +1,6 @@
 LinkLuaModifier("modifier_companion_reincarnation", "items/companion.lua", LUA_MODIFIER_MOTION_NONE)
 
-item_companion_consumable = class({})
+item_companion_consumable = class({}) -- Extra Life
 
 function SecondLife( OnDeathKeys )
 	local unit = OnDeathKeys.unit
@@ -8,7 +8,7 @@ function SecondLife( OnDeathKeys )
 	-- Refresh health and mana
 	unit:SetHealth(unit:GetMaxHealth())
 	unit:SetMana(unit:GetMaxMana())
-	
+
 	-- Refresh abilities
 	for i = 0, unit:GetAbilityCount() - 1 do
 		local ab = unit:GetAbilityByIndex(i)
@@ -81,13 +81,26 @@ function item_companion_consumable:OnSpellStart(keys)
 	end
 
 	caster:EmitSound("Hero_Wisp.Tether.Stun")
-	
+
 	self:SpendCharge(0.1)
 end
 
 function item_companion_consumable:CastFilterResultTarget(target)
-  return UF_SUCCESS
+	-- Check if already consumed
+	if target:HasModifier("modifier_companion_reincarnation") then
+		return UF_FAIL_CUSTOM
+	end
+
+	return UF_SUCCESS
 end
+
+function item_companion_consumable:GetCustomCastErrorTarget(target)
+	if target:HasModifier("modifier_companion_reincarnation") then
+		return "#consumable_items_already_consumed"
+	end
+end
+
+---------------------------------------------------------------------------------------------------
 
 modifier_companion_reincarnation = class({})
 
@@ -107,16 +120,25 @@ end
 function modifier_companion_reincarnation:IsHidden()
 	return false
 end
-function modifier_companion_reincarnation:IsPurgable() return false end
-function modifier_companion_reincarnation:IsDebuff() return false end
+
+function modifier_companion_reincarnation:IsPurgable()
+	return false
+end
+
+function modifier_companion_reincarnation:IsDebuff()
+	return false
+end
 
 function modifier_companion_reincarnation:OnRefresh()
 	self:OnCreated()
 end
 
 function modifier_companion_reincarnation:DeclareFunctions()
-	local decFuncs = {MODIFIER_EVENT_ON_TAKEDAMAGE, MODIFIER_PROPERTY_REINCARNATION, MODIFIER_PROPERTY_MIN_HEALTH}
-	return decFuncs
+	return {
+		MODIFIER_EVENT_ON_TAKEDAMAGE,
+		MODIFIER_PROPERTY_REINCARNATION,
+		MODIFIER_PROPERTY_MIN_HEALTH,
+	}
 end
 
 function modifier_companion_reincarnation:GetMinHealth()
