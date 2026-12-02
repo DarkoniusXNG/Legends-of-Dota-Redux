@@ -56,10 +56,7 @@ function item_heart_consumable:GetCustomCastErrorTarget(target)
 	if caster ~= target then
 		return "#consumable_items_only_self"
 	end
-	--local ab  = self:GetCaster():FindAbilityByName("ability_consumable_item_container")
-	--if not ab then
-		--return "#consumable_items_no_available_slot"
-	--end
+
 	if caster:HasModifier("modifier_item_heart_lod_consumed") then
 		return "#consumable_items_already_consumed"
 	end

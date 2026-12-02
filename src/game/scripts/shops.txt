@@ -19,7 +19,8 @@
 
 		"item"		"item_infused_raindrop"
 		"item"		"item_aghanims_shard"
-		"item"      "item_redux_silver_consume"
+		"item"		"item_redux_silver_consume"
+		"item"		"item_companion_consumable"
 	}
 
 	"attributes" // 14/16

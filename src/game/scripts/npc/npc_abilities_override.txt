@@ -2946,7 +2946,7 @@
 	}
 	"item_bloodstone"
 	{
-		"ReduxPerks"                                                           "aura | blood"
+		"ReduxPerks"                                                           "aura | blood" // not support because it affects enemies
 	}
 	"item_shivas_guard"
 	{

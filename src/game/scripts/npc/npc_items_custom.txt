@@ -57,101 +57,6 @@
     //    "AbilityTextureName"            "item_winter_stocking"
     //    "ItemPurchasable"              "0"
     //}
-    
-    // General
-    //-------------------------------------------------------------------------------------------------------------
-
-    "item_sprint"
-    { 
-    "BaseClass"                     "item_datadriven"
-    "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
-    "Model"                         "models/props_gameplay/red_box.vmdl" 
-    "Effect"                        "particles/generic_gameplay/dropped_item.vpcf"
-    "AbilityTextureName"            "custom/sprint"
-    
-    // Stats        
-    //-------------------------------------------------------------------------------------------------------------
-    "AbilityCooldown"               "20"
-    "AbilityManaCost"               "0"
-    
-    // Item Info
-    //-------------------------------------------------------------------------------------------------------------
-    "ItemCost"                      "100"
-    "ItemShopTags"                  "damage;move_speed;hard_to_tag"
-    "ItemQuality"                   "common"
-    "ItemAliases"                   "phase boots"
-    "ItemDeclarations"              "DECLARE_PURCHASES_TO_SPECTATORS"
-    "ItemBaseLevel"                 "1"
-    "ItemPurchasable"               "0"
-    "ItemSellable"                  "1"
-    "ItemKillable"                  "0"
-    "ItemDroppable"                 "0"
-    
-    "AbilityValues"
-        {
-            "phase_duration" "12.0"
-            "phase_movement_speed" "30"
-            "bonus_movement_speed" "100"
-            "bonus_damage" "20"
-        }
-    
-    "OnSpellStart"
-    {
-        "ApplyModifier"
-        {
-            "Target"            "CASTER"
-            "ModifierName"      "modifier_item_phase_boots_datadriven_active"
-        }
-        
-        "FireSound"
-        {
-            "EffectName"        "DOTA_Item.PhaseBoots.Activate"
-            "Target"            "CASTER"
-        }
-    }
-    
-    "Modifiers"
-    {
-        "modifier_item_phase_boots_datadriven"
-        {
-            "Passive"           "1"
-
-            "IsHidden"          "1"
-            "Attributes"        "MODIFIER_ATTRIBUTE_MULTIPLE"      
-            "Properties"
-            {
-                "MODIFIER_PROPERTY_MOVESPEED_BONUS_UNIQUE"      "%bonus_movement_speed"
-                "MODIFIER_PROPERTY_BASEATTACK_BONUSDAMAGE"      "%bonus_damage"
-            }
-        }
-        "modifier_item_phase_boots_datadriven_active"
-        {
-            "Duration"                  "%phase_duration"
-            "Passive"                   "0"
-            "IsHidden"                  "0"
-            "IsBuff"                    "1"
-            "IsDebuff"                  "0"
-            "IsPurgable"                "1"
-            "EffectName"                "particles/units/heroes/hero_slardar/slardar_sprint.vpcf"
-            "TextureName"      "slardar_sprint"
-            "EffectAttachType"          "follow_origin"
-            
-            "Properties"
-            {
-                "MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"      "%phase_movement_speed"
-            }
-                     
-            "OnAbilityExecuted"
-            {
-                "RemoveModifier"
-                {
-                    "Target"            "CASTER"
-                    "ModifierName"      "modifier_item_phase_boots_datadriven_active"
-                }
-            }
-        }
-    }
-    }
 
 	//////
 	// Global Range Blink Dagger for Developers to help in testing
@@ -182,7 +87,7 @@
 		"ItemDeclarations"                                    "DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_TO_SPECTATORS"
 	}
 
-    "item_health_modifier"
+    "item_health_modifier" // unused
     {
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
         "BaseClass"                     "item_datadriven"
@@ -259,7 +164,7 @@
     }
 
     //=================================================================================================================
-    // Bag of Gold
+    // Bag of Gold TODO: test if it works, probably needs precache
     //=================================================================================================================
     "item_bag_of_gold"
     {
@@ -271,12 +176,11 @@
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
         "Model"                         "models/props_gameplay/gold_bag.vmdl"
         "ModelScale"                    "3"
-        "ItemKillable"                  "0"
-        
+
         // Stats
         //-------------------------------------------------------------------------------------------------------------
         "AbilityCastRange"              "100"
-        
+
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
         "ItemCost"                      "99999"
@@ -288,10 +192,11 @@
         "ItemPermanent"                 "0"
         "ItemInitialCharges"            "1"
         "ItemKillable"                  "0"
+		"ItemCastOnPickup"				"1"
     }
 
     //=================================================================================================================
-    // Health Potion
+    // Health Potion TODO: test if it works, probably needs precache
     //=================================================================================================================
     "item_health_potion"
     {
@@ -300,17 +205,16 @@
         "BaseClass"                     "item_lua"
         "AbilityTextureName"            "item_health_potion"
         "ScriptFile"                    "abilities/dark moon/item_health_potion"
-        
+
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
         "Model"                         "models/props_gameplay/bottle_rejuvenation.vmdl"
-        "ItemKillable"                  "0"
-        
+
         // Stats
         //-------------------------------------------------------------------------------------------------------------
         "AbilityCastRange"              "100"
-        
+
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
         "ItemCost"                      "99999"
@@ -333,7 +237,7 @@
     }
 
     //=================================================================================================================
-    // Mana Potion
+    // Mana Potion TODO: test if it works, probably needs precache
     //=================================================================================================================
     "item_mana_potion"
     {
@@ -342,17 +246,16 @@
         "BaseClass"                     "item_lua"
         "AbilityTextureName"            "item_mana_potion"
         "ScriptFile"                    "abilities/dark moon/item_mana_potion"
-        
+
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
         "Model"                         "models/props_gameplay/bottle_mango001.vmdl"
-        "ItemKillable"                  "0"
-        
+
         // Stats
         //-------------------------------------------------------------------------------------------------------------
         "AbilityCastRange"              "100"
-        
+
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
         "ItemCost"                      "99999"
@@ -375,7 +278,7 @@
     }
 
     //=================================================================================================================
-    // Holdout Tombstone
+    // Holdout Tombstone TODO: test if it works, probably needs precache or rename to item_mutation_tombstone
     //=================================================================================================================
     "item_tombstone"
     {
@@ -385,18 +288,18 @@
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "PingOverrideText"              "DOTA_Chat_Tombstone_Pinged"
+
         "precache"
         {
             "particle_folder" "particles/units/heroes/hero_morphling"
         }
 
-        
         // Stats
         //-------------------------------------------------------------------------------------------------------------
         "AbilityCastRange"              "100"
-        
-        "AbilityChannelTime"            "10"
-        
+
+        "AbilityChannelTime"            "10" // maybe not needed
+
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
         "ItemCost"                      "99999"
@@ -409,8 +312,8 @@
         "ItemInitialCharges"            "1"
         "ItemCastOnPickup"              "1"
         "ItemKillable"                  "0"
-
     }
+
     "item_redux_pocket_tower"
     {
         // General
@@ -550,7 +453,7 @@
 
     "item_tombstone_1"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "1"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -558,7 +461,7 @@
 
     "item_tombstone_2"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "2"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -566,7 +469,7 @@
 
     "item_tombstone_3"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "3"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -574,7 +477,7 @@
 
     "item_tombstone_4"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "4"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -582,7 +485,7 @@
 
     "item_tombstone_5"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "5"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -590,7 +493,7 @@
 
     "item_tombstone_6"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "6"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -598,7 +501,7 @@
 
     "item_tombstone_7"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "7"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -606,7 +509,7 @@
 
     "item_tombstone_8"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "8"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -614,7 +517,7 @@
 
     "item_tombstone_9"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "9"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -622,7 +525,7 @@
 
     "item_tombstone_10"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "10"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -630,7 +533,7 @@
 
     "item_tombstone_11"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "11"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -638,7 +541,7 @@
 
     "item_tombstone_12"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "12"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -646,7 +549,7 @@
 
     "item_tombstone_13"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "13"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -654,7 +557,7 @@
 
     "item_tombstone_14"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "14"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -662,7 +565,7 @@
 
     "item_tombstone_15"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "15"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -670,7 +573,7 @@
 
     "item_tombstone_16"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "16"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -678,7 +581,7 @@
 
     "item_tombstone_17"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "17"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -686,7 +589,7 @@
 
     "item_tombstone_18"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "18"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -694,7 +597,7 @@
 
     "item_tombstone_19"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "19"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -702,7 +605,7 @@
 
     "item_tombstone_20"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "20"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -710,7 +613,7 @@
 
     "item_tombstone_21"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "21"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -718,7 +621,7 @@
 
     "item_tombstone_22"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "22"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -726,7 +629,7 @@
 
     "item_tombstone_23"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "23"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -734,7 +637,7 @@
 
     "item_tombstone_24"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "24"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -742,7 +645,7 @@
 
     "item_tombstone_25"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "25"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -750,7 +653,7 @@
 
     "item_tombstone_26"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "26"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -758,7 +661,7 @@
 
     "item_tombstone_27"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "27"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -766,7 +669,7 @@
 
     "item_tombstone_28"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "28"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -774,7 +677,7 @@
 
     "item_tombstone_29"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "29"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -782,7 +685,7 @@
 
     "item_tombstone_30"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "30"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -790,7 +693,7 @@
 
     "item_tombstone_31"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "31"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -798,7 +701,7 @@
 
     "item_tombstone_32"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "32"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -806,7 +709,7 @@
 
     "item_tombstone_33"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "33"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -814,7 +717,7 @@
 
     "item_tombstone_34"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "34"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -822,7 +725,7 @@
 
     "item_tombstone_35"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "35"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -830,7 +733,7 @@
 
     "item_tombstone_36"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "36"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -838,7 +741,7 @@
 
     "item_tombstone_37"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "37"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -846,7 +749,7 @@
 
     "item_tombstone_38"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "38"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -854,7 +757,7 @@
 
     "item_tombstone_39"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "39"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -862,7 +765,7 @@
 
     "item_tombstone_40"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "40"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -870,7 +773,7 @@
 
     "item_tombstone_41"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "41"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -878,7 +781,7 @@
 
     "item_tombstone_42"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "42"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -886,7 +789,7 @@
 
     "item_tombstone_43"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "43"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -894,7 +797,7 @@
 
     "item_tombstone_44"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "44"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -902,7 +805,7 @@
 
     "item_tombstone_45"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "45"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -910,7 +813,7 @@
 
     "item_tombstone_46"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "46"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -918,7 +821,7 @@
 
     "item_tombstone_47"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "47"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -926,7 +829,7 @@
 
     "item_tombstone_48"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "48"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -934,7 +837,7 @@
 
     "item_tombstone_49"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "49"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -942,7 +845,7 @@
 
     "item_tombstone_50"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "50"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -950,7 +853,7 @@
 
     "item_tombstone_51"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "51"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -958,7 +861,7 @@
 
     "item_tombstone_52"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "52"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -966,7 +869,7 @@
 
     "item_tombstone_53"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "53"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -974,7 +877,7 @@
 
     "item_tombstone_54"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "54"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -982,7 +885,7 @@
 
     "item_tombstone_55"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "55"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -990,7 +893,7 @@
 
     "item_tombstone_56"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "56"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -998,7 +901,7 @@
 
     "item_tombstone_57"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "57"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -1006,7 +909,7 @@
 
     "item_tombstone_58"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "58"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -1014,7 +917,7 @@
 
     "item_tombstone_59"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "59"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
@@ -1022,26 +925,10 @@
 
     "item_tombstone_60"
     {
-        "BaseClass"                     "item_tombstone"               
+        "BaseClass"                     "item_tombstone"
         "AbilityChannelTime"            "60"
         "Model"                         "models/props_gameplay/tombstoneb01.vmdl"
         "ItemPurchasable"               "0"
-    }
-
-    "item_consumable_redux"
-    {
-        "ScriptFile"                    "items/consumable_baseclass.lua"
-        "AbilityTextureName"            "item_consumable"
-        "BaseClass"                     "item_lua"
-        "ItemCost"                      "0"
-
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
-        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
-        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
-        "AbilityGoldCost"               "0"
-        "ItemPurchasable"               "0"
-
-        
     }
 
 	"item_assault_consumable"
@@ -1052,18 +939,21 @@
 		"AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
 		"AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
 		"AbilityTextureName"            "item_assault"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
 
 		"AbilityCastRange"              "1200"
 		"AbilityGoldCost"               "5125"
 
+		"ReduxPerks"                    "aura" // not support because it affects enemies too
+
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"                      "5125"
+		"ItemCost"                      "5125" // same as AbilityGoldCost
 		"ItemPurchasable"               "0"
 		"ItemStackable"                 "0"
 		"ItemPermanent"                 "0"
 
-		// Special  
+		// Special
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
@@ -1088,29 +978,51 @@
 		"AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
 		"AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
 		"AbilityTextureName"            "item_skadi"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
 
 		"AbilityGoldCost"               "5900"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"                      "5300"
+		"ItemCost"                      "5900" // same as AbilityGoldCost
 		"ItemPurchasable"               "0"
 		"ItemStackable"                 "0"
 		"ItemPermanent"                 "0"
 
-		// Special  
+		// Special
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_all_stats"           "35"
+			"bonus_all_stats"           "32"
 			"bonus_health"              "0"
 			"bonus_mana"                "0"
-			"cold_slow_melee"           "-25"
-			"cold_attack_slow_melee"    "-20"
-			"cold_slow_ranged"          "-50"
-			"cold_attack_slow_ranged"   "-20"
+			"cold_slow_melee"
+			{
+				"value"                 "-20"
+				"apply_effectiveness"   "1"
+			}
+			"cold_attack_slow_melee"
+			{
+				"value"                 "-25"
+				"apply_effectiveness"   "1"
+			}
+			"cold_slow_ranged"
+			{
+				"value"                 "-40"
+				"apply_effectiveness"   "1"
+			}
+			"cold_attack_slow_ranged"
+			{
+				"value"                 "-25"
+				"apply_effectiveness"   "1"
+			}
 			"cold_duration"             "3.0"
-			"heal_reduction"            "-40"
+			"heal_reduction"
+			{
+				"value"                 "-50"
+				"apply_effectiveness"   "1"
+			}
 		}
 	}
 
@@ -1131,17 +1043,21 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityGoldCost"               "3500"
 
-		"ItemCost"                      "3500" // important for selling
+		"ItemCost"                      "3500" // same as AbilityGoldCost, important for selling
 		"ItemPurchasable"               "0"
 		"ItemStackable"                 "0"
 		"ItemPermanent"                 "0"
 
-		// Special  
+		// Special
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_damage"                                "55" // vanilla 55
-			"corruption_armor"                            "-6"
+			"bonus_damage"                                "55"
+			"corruption_armor"
+			{
+				"value"                                   "-6"
+				"apply_effectiveness"                     "1"
+			}
 			"corruption_duration"                         "7.0"
 			"bonus_damage_per_kill"                       "2"
 			"bonus_damage_per_assist"                     "1"
@@ -1158,43 +1074,37 @@
 
         // Stats
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityCooldown"               "70.0"
+        "AbilityCooldown"               "70"
         "AbilitySharedCooldown"         "necronomicon"
-        "ItemPurchasable"              "0"
+        "AbilityManaCost"               "150"
 
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityManaCost"               "50"
         "ItemCost"                      "0"
         "ItemShopTags"                  "int;str;hard_to_tag;see_invis"
         "ItemQuality"                   "rare"
         "ItemAliases"                   "necronomicon 1"
         "ItemDeclarations"              "DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-        "MaxUpgradeLevel"               "3"
-        "ItemBaseLevel"                 "1"
+		"ItemPurchasable"               "0"
 
-        "UpgradesItems"                 "item_necronomicon;item_necronomicon_2"
-        "UpgradeRecipe"                 "item_recipe_necronomicon"
-        
-        // Special  
+        // Special
         //-------------------------------------------------------------------------------------------------------------
         "AbilityValues"
         {
-            "bonus_intellect" "15"
-            "bonus_strength" "10"
-            "summon_duration" "50"
-            "warrior_health_tooltip" "700"
-            "warrior_damage_tooltip" "75"
-            "warrior_mana_feedback" "35"
-            "warrior_mana_break_tooltip" "35"
-            "explosion" "550"
-            "warrior_truesight" "1000"
-            "archer_health_tooltip" "700"
-            "archer_damage_tooltip" "60"
-            "archer_mana_burn" "200"
-            "archer_aura_radius_tooltip" "900"
-            "archer_move_speed" "5"
-            "archer_attack_speed" "15"
+			"bonus_strength"					"6"
+			"bonus_intellect"					"15"
+			"summon_duration"					"50"
+			"warrior_health_tooltip"			"800"
+			"warrior_damage_tooltip"			"25"
+			"warrior_mana_feedback"				"30"
+			"warrior_mana_break_tooltip"		"30"
+			"explosion"							"600"
+			"warrior_truesight"					"1000" // look for necronomicon_warrior_sight
+			"archer_health_tooltip"				"800"
+			"archer_damage_tooltip"				"37"
+			"archer_mana_burn"					"125"
+			"archer_aura_radius_tooltip"		"1200"
+			"archer_move_speed"					"5"
         }
     }
 
@@ -1209,88 +1119,82 @@
 		"AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
 		"AbilityTextureName"            "item_heart"
 
-		"AbilityGoldCost"               "5200"
+		"AbilityGoldCost"               "5300"
 
-		"ItemCost"                      "5200" // important for selling
+		"ItemCost"                      "5300" // same as AbilityGoldCost, important for selling
 		"ItemPurchasable"               "0"
 		"ItemStackable"                 "0"
 		"ItemPermanent"                 "0"
 
-		// Special  
+		// Special
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
 			"bonus_strength"        "40"
 			"bonus_health"          "0"
-			"health_regen_pct"      "1.4"
+			"health_regen_pct"      "1"
+			"missing_health_regen"	"1.5" // TODO
 		}
 	}
-    
+
 	"item_greater_crit_consumable"
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "BaseClass"                     "item_lua"
+        "ScriptFile"                    "items/greater_crit.lua"
+		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
         "AbilityTextureName"            "item_greater_crit"
-        "BaseClass"                     "item_lua"
-        "ScriptFile"                    "items/greater_crit.lua"                                                       
+
+		"AbilityGoldCost"               "5200"
 
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "5150"
-        "AbilityGoldCost"               "5150"
-        "ItemPurchasable"              "0"
-        
-        // Special  
-        //-------------------------------------------------------------------------------------------------------------
-        //
+        "ItemCost"                      "5200" // same as AbilityGoldCost
+        "ItemPurchasable"               "0"
+		"ItemStackable"                 "0"
+		"ItemPermanent"                 "0"
 
-        // THESE VALUES ARE PURELY FOR THE TOOLTIPS, REAL VALUES ARE IN ABILITY "ability_consumable_item_container"
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
         "AbilityValues"
         {
-            "greater_crit_bonus_damage" "88"
-            "greater_crit_crit_chance" "30"
-            "greater_crit_crit_multiplier" "225"
+            "bonus_damage"				"88"
+			"crit_chance"				"30"
+			"crit_multiplier"			"225"
         }
     }
+
     "item_octarine_core_consumable"
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "BaseClass"                     "item_lua"
+        "ScriptFile"                    "items/octarine_core.lua"
+		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
         "AbilityTextureName"            "item_octarine_core"
-        "BaseClass"                     "item_lua"
-        "ScriptFile"                    "items/octarine_core.lua"
-        // This is a short-gap measure TODO: Make a better fix
-        "IsTempestDoubleClonable"       "1"
+
+        "AbilityGoldCost"               "5100"
 
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "5275"
-        "AbilityGoldCost"               "5275"
-        "ItemPurchasable"              "0"
+        "ItemCost"                      "5100" // same as AbilityGoldCost
+        "ItemPurchasable"               "0"
+		"ItemStackable"                 "0"
+		"ItemPermanent"                 "0"
 
-        "precache"
-        {
-            "particle"  "particles/items3_fx/octarine_core_lifesteal.vpcf"
-        }
-        
-        // Special  
+        // Special
         //-------------------------------------------------------------------------------------------------------------
-        //
-
-        // THESE VALUES ARE PURELY FOR THE TOOLTIPS, REAL VALUES ARE IN ABILITY "ability_consumable_item_container"
         "AbilityValues"
         {
-            "octarine_core_bonus_health" "425"
-            "octarine_core_bonus_mana" "725"
-            "octarine_core_cast_range_bonus" "225"
-            "octarine_core_bonus_mana_regen" "3"
-            "octarine_core_bonus_cooldown" "25"
+            "bonus_health"				"450"
+			"bonus_mana"				"450"
+			"bonus_cooldown"			"20"
+			"bonus_mana_regen"			"6"
         }
     }
 
@@ -1298,24 +1202,41 @@
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "BaseClass"                     "item_lua"
+        "ScriptFile"                    "items/monkey_king_bar.lua"
+		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
         "AbilityTextureName"            "item_monkey_king_bar"
-        "BaseClass"                     "item_lua"
-        "ScriptFile"                    "items/monkey_king_bar.lua"
+
+		"AbilityGoldCost"               "5000"
 
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "4975"
-        "AbilityGoldCost"               "4975"
-        "ItemPurchasable"              "0"
+        "ItemCost"                      "5000" // same as AbilityGoldCost
+        "ItemPurchasable"               "0"
+		"ItemStackable"                 "0"
+		"ItemPermanent"                 "0"
+
+		// Special
+        //-------------------------------------------------------------------------------------------------------------
         "AbilityValues"
         {
-            "monkey_king_bar_bonus_damage" "40"
-            "monkey_king_bar_bonus_attack_speed" "35"
-            "monkey_king_bar_bonus_chance" "75"
-            "monkey_king_bar_bonus_chance_damage" "70"
+            "bonus_damage"					"55"
+			"bonus_attack_speed"			"50"
+			"bonus_chance"
+			{
+				"value"						"80"
+				"apply_effectiveness"		"1"
+			}
+			"bonus_chance_damage"
+			{
+				"value"						"70"
+			}
+			"bonus_chance_damage_illu"
+			{
+				"value"						"30"
+			}
         }
     }
 
@@ -1323,31 +1244,30 @@
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "BaseClass"                     "item_lua"
+        "ScriptFile"                    "items/butterfly.lua"
+		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
         "AbilityTextureName"            "item_butterfly"
-        "BaseClass"                     "item_lua"
-        "ScriptFile"                    "items/butterfly.lua"
+
+		"AbilityGoldCost"               "5000"
 
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "4975"
-        "AbilityGoldCost"               "4975"
-        "ItemPurchasable"              "0"
-        
-        
-        // Special  
-        //-------------------------------------------------------------------------------------------------------------
-        //
+        "ItemCost"                      "5000" // same as AbilityGoldCost
+        "ItemPurchasable"               "0"
+		"ItemStackable"                 "0"
+		"ItemPermanent"                 "0"
 
-        // THESE VALUES ARE PURELY FOR THE TOOLTIPS, REAL VALUES ARE IN ABILITY "ability_consumable_item_container"
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
         "AbilityValues"
         {
-            "butterfly_bonus_agility" "35"
-            "butterfly_bonus_evasion" "35"
-            "butterfly_bonus_attack_speed" "30"
-            "butterfly_bonus_damage" "25"
+            "bonus_agility"				"30"
+			"bonus_evasion"				"30"
+			"bonus_attack_speed"		"30"
+			"bonus_damage"				"30"
         }
     }
 
@@ -1364,7 +1284,7 @@
 		"AbilityUnitTargetFlags"        "DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES | DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
 		"SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_YES"
 
-		// Stats        
+		// Stats
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityCastRange"              "0"
 		"AbilityCooldown"               "0"
@@ -1377,7 +1297,25 @@
 		"ItemDeclarations"              "DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_TO_SPECTATORS"
 	}
 
-    "item_redux_silver"
+    "item_recipe_redux_silver"
+    {
+        "BaseClass"					"item_datadriven"
+        "Model"						"models/props_gameplay/recipe.mdl"
+        "AbilityTextureName"		"item_recipe"
+
+        "ItemCost"					"0"
+        "ItemShopTags"				""
+
+        "ItemRecipe"				"1"
+        "ItemResult"				"item_redux_silver"
+
+        "ItemRequirements"
+        {
+            "01"            "item_ultimate_orb;item_redux_silver_consume"
+        }
+    }
+
+	"item_redux_silver" // Silver Orb
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
@@ -1388,45 +1326,36 @@
         "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
         "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
         "AbilityTextureName"            "custom/redux_silver"
-        
-        // Stats        
+
+        // Stats
         //-------------------------------------------------------------------------------------------------------------
         "AbilityCastRange"              "800"
         "AbilityCooldown"               "13.0"
         "AbilityManaCost"               "50"
-        
         "AbilitySharedCooldown"         "redux_silver"
-        "MaxUpgradeLevel"               "1"
-        "ItemBaseLevel"                 "1"
-        "ItemDeclarations"              "DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-        
+
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"            "2850"
-        "ItemShopTags"          "utility"
-        "ItemQuality"         "component"
+        "ItemCost"						"3000" // Ultimate Orb (2800) + Consumable Silver (200)
+        "ItemShopTags"					"utility"
+        "ItemQuality"					"common"
         "ItemPurchasable"               "1"
+		"ItemDeclarations"              "DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_TO_SPECTATORS"
 
         "AbilityValues"
         {
-            "bonus_all_stats" "20"
-            "break_duration" "6"
-            "damage_reduction" "20"
+            "bonus_all_stats"			"20"
+            "break_duration"			"5"
+            "damage_reduction"			"20"
         }
-        
+
         "OnSpellStart"
         {
             "RunScript"
             {
-                "ScriptFile"    "abilities/item_redux_silver.lua"
-                "Function"        "ApplyDamageReductionModifier"
-                "Target"    "TARGET"
-            }
-            "ApplyModifier"
-            {
-                "ModifierName"    "modifier_redux_silver_break"
-                "Target"         "TARGET"
-                "Duration"        "%break_duration"
+                "ScriptFile"    	"abilities/item_redux_silver.lua"
+                "Function"        	"ReduxSilverApplyModifier"
+                "Target"			"TARGET"
             }
             "FireSound"
             {
@@ -1434,14 +1363,15 @@
                 "Target"         "TARGET"
             }
         }
-        
+
         "Modifiers"
         {
             "modifier_redux_silver_passive"
             {
                 "Passive"           "1"
                 "IsHidden"          "1"
-                
+				"IsPurgable"        "0"
+
                 "Properties"
                 {
                     "MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"        "%bonus_all_stats"
@@ -1449,44 +1379,10 @@
                     "MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"       "%bonus_all_stats"
                 }
             }
-            "modifier_redux_silver_break"
-            {
-                "Passive"           "0"
-                "IsPurgable"        "1"
-                "IsBuff"            "0"
-                "IsDebuff"            "1"
-                "IsStunDebuff"        "0"
-                "TextureName" "custom/redux_silver"
-
-                "EffectName"        "particles/items3_fx/silver_edge_slow.vpcf"
-                "EffectAttachType"  "follow_origin"
-                
-                "States"
-                {
-                    "MODIFIER_STATE_PASSIVES_DISABLED"        "MODIFIER_STATE_VALUE_ENABLED"
-                }
-            }
         }
     }
 
-    "item_recipe_redux_silver"
-    {
-        "BaseClass"           "item_datadriven"
-        "Model" "models/props_gameplay/recipe.mdl"
-        "AbilityTextureName"      "item_recipe"
-
-        "ItemCost"            "0"
-        "ItemShopTags"          ""
-
-        "ItemRecipe"          "1"
-        "ItemResult"          "item_redux_silver"
-        "ItemRequirements"
-        {
-            "01"            "item_ultimate_orb;item_redux_silver_consume"
-        }
-    }
-
-    "item_redux_silver_consume"
+    "item_redux_silver_consume" // Silver Consumable
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
@@ -1497,81 +1393,48 @@
         "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
         "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
         "AbilityTextureName"            "custom/item_redux_silver_consume"
-        
-        // Stats        
+
+        // Stats
         //-------------------------------------------------------------------------------------------------------------
         "AbilityCastRange"              "800"
         "AbilityCooldown"               "13.0"
         "AbilityManaCost"               "50"
-        
         "AbilitySharedCooldown"         "redux_silver"
-        "MaxUpgradeLevel"               "1"
-        "ItemBaseLevel"                 "1"
-        "ItemDeclarations"              "DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-        
+
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"            "200"
+        "ItemCost"						"200"
         "ItemShopTags"                  "consumable"
         "ItemQuality"                   "consumable"
         "ItemStackable"                 "0"
         "ItemPermanent"                 "0"
         "ItemInitialCharges"            "1"
-        "ItemQuality"         "component"
         "ItemPurchasable"               "1"
-        
+		"ItemDeclarations"              "DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_TO_SPECTATORS"
+
         "AbilityValues"
         {
-            "break_duration" "4"
-            "damage_reduction" "20"
+            "break_duration"			"4"
         }
-        
+
         "OnSpellStart"
         {
-            "ApplyModifier"
-            {
-                "ModifierName"    "modifier_redux_silver_break"
-                "Target"         "TARGET"
-                "Duration"        "%break_duration"
-            }
             "FireSound"
             {
                 "EffectName"    "DOTA_Item.SilverEdge.Target"
                 "Target"         "TARGET"
             }
-            "RunScript"
+			"RunScript"
             {
-                "ScriptFile"    "abilities/item_redux_silver.lua"
-                "Function"        "ApplyDamageReductionModifierConsume"
-                "Target"    "TARGET"
-            }
-        }
-        
-        "Modifiers"
-        {
-            "modifier_redux_silver_break"
-            {
-                "Passive"           "0"
-                "IsPurgable"        "1"
-                "IsBuff"            "0"
-                "IsDebuff"            "1"
-                "IsStunDebuff"        "0"
-                "TextureName" "custom/redux_silver"
-
-                "EffectName"        "particles/items3_fx/silver_edge_slow.vpcf"
-                "EffectAttachType"  "follow_origin"
-                
-                "States"
-                {
-                    "MODIFIER_STATE_PASSIVES_DISABLED"        "MODIFIER_STATE_VALUE_ENABLED"
-                }
+                "ScriptFile"    	"abilities/item_redux_silver.lua"
+                "Function"        	"ReduxSilverConsumeAndApply"
+                "Target"			"TARGET"
             }
         }
     }
 
-    
     //=================================================================================================================
-    // Treasure Chest
+    // Treasure Chest - used only in overthrow
     //=================================================================================================================
     "item_treasure_chest"
     {
@@ -1584,11 +1447,11 @@
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
         "Model"                         "models/props_gameplay/treasure_chest001.vmdl"
         "ItemKillable"                  "0"
-        
+
         // Stats
         //-------------------------------------------------------------------------------------------------------------
         "AbilityCastRange"              "100"
-        
+
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
         "ItemCost"                      "99999"
@@ -1603,146 +1466,57 @@
         "ItemCastOnPickup"              "1"
     }
 
-    "item_new_ability_bonus"
-    {
-        // General
-        //-------------------------------------------------------------------------------------------------------------
-        "BaseClass"                     "item_lua"
-        "AbilityTextureName"            "custom/item_new_ability_bonus"
-        "ScriptFile"                    "items/gold_bonus"
-        "AbilitySharedCooldown"         "bonus"
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
-        "Model"                         "models/props_gameplay/treasure_chest001.vmdl"
-        "ItemKillable"                  "0"
-        "IsTempestDoubleClonable"       "0"
-
-        // Item Info
-        //-------------------------------------------------------------------------------------------------------------
-        "ItemPurchasable"               "0"
-        "ItemShopTags"                  "consumable"
-        "ItemQuality"                   "consumable"
-        "ItemStackable"                 "0"
-        "ItemPermanent"                 "0"
-        "ItemInitialCharges"            "1"
-        "ItemSellable"                  "0"
-    }
-
-    "item_new_global_ability_bonus"
-    {
-        // General
-        //-------------------------------------------------------------------------------------------------------------
-        "BaseClass"                     "item_lua"
-        "AbilityTextureName"            "custom/item_new_global_ability_bonus"
-        "ScriptFile"                    "items/gold_bonus"
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
-        "Model"                         "models/props_gameplay/treasure_chest001.vmdl"
-        "ItemKillable"                  "0"
-        "AbilitySharedCooldown"         "bonus"
-        "IsTempestDoubleClonable"       "0"
-
-        // Item Info
-        //-------------------------------------------------------------------------------------------------------------
-        "ItemPurchasable"               "0"
-        "ItemShopTags"                  "consumable"
-        "ItemQuality"                   "consumable"
-        "ItemStackable"                 "0"
-        "ItemPermanent"                 "0"
-        "ItemInitialCharges"            "1"
-        "ItemSellable"                  "0"
-    }
-
-    "item_balanced_build_bonus"
-    {
-        // General
-        //-------------------------------------------------------------------------------------------------------------
-        "BaseClass"                     "item_lua"
-        "AbilityTextureName"            "custom/item_balanced_build_bonus"
-        "ScriptFile"                    "items/gold_bonus"
-        "AbilitySharedCooldown"         "bonus"
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
-        "Model"                         "models/props_gameplay/treasure_chest001.vmdl"
-        "ItemKillable"                  "0"
-        "IsTempestDoubleClonable"       "0"
-
-        // Item Info
-        //-------------------------------------------------------------------------------------------------------------
-        "ItemPurchasable"               "0"
-        "ItemShopTags"                  "consumable"
-        "ItemQuality"                   "consumable"
-        "ItemStackable"                 "0"
-        "ItemPermanent"                 "0"
-        "ItemInitialCharges"            "1"
-        "ItemSellable"                  "0"
-    }
-
-    "item_vladmir_consumable"
-    {
-        "ScriptFile"                    "items/vladimir.lua"
-        "BaseClass"                     "item_lua"
-        "AbilityTextureName"            "item_vladmir"
-        "AbilityCastRange"              "900"
-        "ItemCost"                      "2375"
-
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
-        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
-        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
-        "AbilityGoldCost"               "2375"
-        "ItemPurchasable"              "0"
-
-        "AbilityValues"
-        {
-            "vladimir_mana_regen_aura" "2.0"
-            "vladimir_lifesteal_aura" "15"
-            "vladimir_damage_aura" "18"
-            "vladimir_aura_radius" "1200"
-        }
-    }
-
     "item_aeon_disk_consumable"
     {
-        "ScriptFile"                    "items/aeon_disk.lua"
         "BaseClass"                     "item_lua"
-        "AbilityTextureName"            "item_aeon_disk"
-        "SpellDispellableType"          "SPELL_DISPELLABLE_NO"
-        "AbilityCooldown"               "105"
-        "ItemCost"                      "3000"
-
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"ScriptFile"                    "items/aeon_disk.lua"
+		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
-        "AbilityGoldCost"               "3000"
-        "ItemPurchasable"              "0"
+        "AbilityTextureName"            "item_aeon_disk"
+        "SpellDispellableType"			"SPELL_DISPELLABLE_YES"
 
+		"AbilityGoldCost"               "3000"
+
+		// Item Info
+        //-------------------------------------------------------------------------------------------------------------
+        "ItemCost"                      "3000" // same as AbilityGoldCost
+        "ItemPurchasable"               "0"
+		"ItemStackable"                 "0"
+		"ItemPermanent"                 "0"
+
+		// Special
+        //-------------------------------------------------------------------------------------------------------------
         "AbilityValues"
         {
-            "aeon_disk_bonus_health" "250"
-            "aeon_disk_bonus_mana" "300"
-            "aeon_disk_health_threshold_pct" "70"
-            "aeon_disk_status_resistance" "75"
-            "aeon_disk_buff_duration" "2.5"
+			"bonus_health"				"250"
+			"bonus_mana"				"300"
+			"health_threshold_pct"		"70"
+			"status_resistance"			"75"
+			"buff_duration"				"2.5"
+			"max_level"					"4"
+			"cooldown_duration"			"105.0 125.0 145.0 165.0"
+			"initial_cooldown"			"6"
         }
     }
 
-    "item_companion_consumable"
+    "item_companion_consumable" // Extra Life
     {
-        "ScriptFile"                    "items/companion.lua"
-        "AbilityTextureName"            "custom/item_companion_consumable"
         "BaseClass"                     "item_lua"
-        "ItemCost"                      "9500"
-
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"ScriptFile"                    "items/companion.lua"
+		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
-        "ItemPurchasable"               "1"
+        "AbilityTextureName"            "custom/item_companion_consumable"
 
-        "AbilityCastRange"              "600"
-        "ItemCost"                      "5000"
+		"AbilityCastRange"              "600"
+
+        "ItemCost"                      "9500"
         "ItemShopTags"                  "consumable"
         "ItemQuality"                   "consumable"
-        "ItemStackable"                 "1"
+        "ItemStackable"                 "0"
         "ItemPermanent"                 "0"
         "ItemInitialCharges"            "1"
-        "ItemQuality"                   "component"
         "ItemPurchasable"               "1"
 
         "precache"

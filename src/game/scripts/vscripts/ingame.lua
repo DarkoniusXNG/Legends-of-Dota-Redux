@@ -660,7 +660,11 @@ end
 
 -- Called every 0.1 second to check and convert consumable items into actual consumable items
 function Ingame:CheckConsumableItems()
-    local itemTable = LoadKeyValues('scripts/kv/consumable_items.kv')
+    -- Load the table only once to not reduce performance
+	if not self.ConsumableItemsTable then
+        self.ConsumableItemsTable = LoadKeyValues('scripts/kv/consumable_items.kv')
+    end
+
     local max_slot = DOTA_ITEM_SLOT_6
 
     for i = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
@@ -676,7 +680,7 @@ function Ingame:CheckConsumableItems()
                     local hItem = hero:GetItemInSlot(i)
                     if hItem then
                         local name = hItem:GetAbilityName()
-                        if itemTable[name] then
+                        if self.ConsumableItemsTable[name] then
                             hero:RemoveItem(hItem)
                             hero:AddItemByName(name .. "_consumable")
                             local item = hero:FindItemInInventory(name .. "_consumable")
