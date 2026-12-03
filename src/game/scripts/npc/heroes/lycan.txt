@@ -42,8 +42,8 @@
 	{
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 
-		"ReduxFlags"                    "mobility | crit | attack_modifier | support | upgradeable | doNotRandom"
-		"ReduxPerks"                    "mobility | attack_modifier | support | rage"
+		"ReduxFlags"                    "crit | attack_modifier | support | upgradeable | doNotRandom"
+		"ReduxPerks"                    "attack_modifier | support | rage"
 
 		"MaxLevel"						"4"
 

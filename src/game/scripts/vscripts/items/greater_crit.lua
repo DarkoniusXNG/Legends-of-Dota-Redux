@@ -97,6 +97,7 @@ function modifier_item_greater_crit_lod_passive:DeclareFunctions()
 	return {
 		MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
 		MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE,
+		MODIFIER_EVENT_ON_ATTACK_LANDED,
 	}
 end
 
@@ -113,10 +114,51 @@ if IsServer() then -- RollPseudoRandomPercentage is server only
 			if attacked_unit:IsBaseNPC() then
 				if not attacked_unit:IsOther() and not attacked_unit:IsBuilding() and attacked_unit:GetTeamNumber() ~= parent:GetTeamNumber() then
 					if RollPseudoRandomPercentage(self.crit_chance, DOTA_PSEUDO_RANDOM_ITEM_GREATERCRIT, parent) then
+						self.crit_proc_lod = true
 						return self.crit_dmg
 					end
 				end
 			end
+		end
+	end
+
+	function modifier_item_greater_crit_lod_passive:OnAttackLanded(event)
+		local parent = self:GetParent()
+		local ability = self:GetAbility()
+		local target = event.target
+
+		if parent ~= event.attacker then
+			return
+		end
+
+		-- To prevent crashes:
+		if not target or target:IsNull() then
+			return
+		end
+
+		-- Check for existence of GetUnitName method to determine if target is a unit or an item (or rune)
+		-- items don't have that method -> nil; if the target is an item, don't continue
+		if target.GetUnitName == nil then
+			return
+		end
+
+		-- Doesn't work when attacking allies
+		if target:GetTeamNumber() == parent:GetTeamNumber() then
+			return
+		end
+
+		-- Doesn't work when attacking wards or buildings
+		if target:IsOther() or target:IsBuilding() then
+			return
+		end
+
+		if not ability or ability:IsNull() then
+			return
+		end
+
+		if self.crit_proc_lod then
+			target:EmitSound("DOTA_Item.Daedelus.Crit")
+			self.crit_proc_lod = false
 		end
 	end
 end
@@ -157,6 +199,7 @@ function modifier_item_greater_crit_lod_consumed:DeclareFunctions()
 	return {
 		MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
 		MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE,
+		MODIFIER_EVENT_ON_ATTACK_LANDED,
 	}
 end
 
@@ -172,10 +215,51 @@ if IsServer() then
 			if attacked_unit:IsBaseNPC() then
 				if not attacked_unit:IsOther() and not attacked_unit:IsBuilding() and attacked_unit:GetTeamNumber() ~= parent:GetTeamNumber() then
 					if RollPseudoRandomPercentage(self.crit_chance, DOTA_PSEUDO_RANDOM_ITEM_GREATERCRIT, parent) then
+						self.crit_proc_lod = true
 						return self.crit_dmg
 					end
 				end
 			end
+		end
+	end
+
+	function modifier_item_greater_crit_lod_consumed:OnAttackLanded(event)
+		local parent = self:GetParent()
+
+		if parent:HasModifier("modifier_item_greater_crit_lod_passive") then
+			return
+		end
+
+		local target = event.target
+
+		if parent ~= event.attacker then
+			return
+		end
+
+		-- To prevent crashes:
+		if not target or target:IsNull() then
+			return
+		end
+
+		-- Check for existence of GetUnitName method to determine if target is a unit or an item (or rune)
+		-- items don't have that method -> nil; if the target is an item, don't continue
+		if target.GetUnitName == nil then
+			return
+		end
+
+		-- Doesn't work when attacking allies
+		if target:GetTeamNumber() == parent:GetTeamNumber() then
+			return
+		end
+
+		-- Doesn't work when attacking wards or buildings
+		if target:IsOther() or target:IsBuilding() then
+			return
+		end
+
+		if self.crit_proc_lod then
+			target:EmitSound("DOTA_Item.Daedelus.Crit")
+			self.crit_proc_lod = false
 		end
 	end
 end

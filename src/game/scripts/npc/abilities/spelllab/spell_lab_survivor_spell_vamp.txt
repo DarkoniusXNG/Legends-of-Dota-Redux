@@ -11,7 +11,8 @@
         {
             "bonus" "6.0 8.0 10.0 12.0"
         }
-        "ReduxFlags"                                                           "tank"
+
+        "ReduxFlags"                                                           "lifesteal"
         "ReduxCost"                                                            "120"
     }
 }

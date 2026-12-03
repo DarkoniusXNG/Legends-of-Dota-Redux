@@ -31,7 +31,7 @@
 	//=================================================================================================================
 	"meepo_divided_we_stand"
 	{
-		"ReduxFlags"		"doNotRandom | semi_passive | tank"
+		"ReduxFlags"		"doNotRandom | semi_passive"
 		"ReduxCost"			"500"
 		"ReduxBans"			"arc_warden_tempest_double | spell_lab_symbiotic"
 	}

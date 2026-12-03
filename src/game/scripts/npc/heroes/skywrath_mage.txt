@@ -61,7 +61,7 @@
 
 		"MaxLevel"                                                             "4"
 
-		"ReduxFlags"                                                           "tank | doNotRandom"
+		"ReduxFlags"                                                           "doNotRandom | lifesteal"
 
 		"AbilityValues"
 		{

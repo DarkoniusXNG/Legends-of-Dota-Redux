@@ -113,7 +113,7 @@ function modifier_item_heart_lod_passive:OnRefresh()
 		self.str = ability:GetSpecialValueFor("bonus_strength")
 		self.hp = ability:GetSpecialValueFor("bonus_health")
 		self.regen = ability:GetSpecialValueFor("health_regen_pct")
-		self.missing_hp_to_regen = self:GetSpecialValueFor("missing_health_regen")
+		self.missing_hp_to_regen = ability:GetSpecialValueFor("missing_health_regen")
 	end
 
 	if IsServer() then
@@ -160,7 +160,7 @@ function modifier_item_heart_lod_passive:GetModifierConstantHealthRegen()
 	if self:GetStackCount() ~= 2 then
 		return 0
 	end
-	
+
 	local parent = self:GetParent()
 	if IsServer() then
 		return self.missing_hp_to_regen * parent:GetHealthDeficit() * 0.01

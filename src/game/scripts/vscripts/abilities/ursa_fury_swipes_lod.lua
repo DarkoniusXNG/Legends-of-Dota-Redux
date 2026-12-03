@@ -39,10 +39,13 @@ function fury_swipes_check_stacks( keys )
 	local ability = keys.ability
 	local modifierName = "modifier_fury_swipes_target_lod"
 	local modifierNameB = "modifier_fury_swipes_bonus_damage"
-	
+
+	if not target:IsBaseNPC() then
+		return
+	end
+
 	target.stacks = target:GetModifierStackCount( modifierName, ability )
 	ability:ApplyDataDrivenModifier( caster, caster, modifierNameB, {} )
-
 end
 
 function fury_swipes_attack( keys )
@@ -53,6 +56,9 @@ function fury_swipes_attack( keys )
 	local modifierName = "modifier_fury_swipes_target_lod"
 	local damageType = ability:GetAbilityDamageType()
 
+	if not target:IsBaseNPC() then
+		return
+	end
 	if target:IsBuilding() then return end
 	if not caster:IsRealHero() then return end
 	

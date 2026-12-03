@@ -15,7 +15,7 @@
 
 	"centaur_return"
 	{
-		"ReduxFlags"                                                           "tank | physical"
+		"ReduxFlags"                                                           "physical | tank"
 		"ReduxPerks"                                                           "physical"
 		"ReduxCost"                                                            "40"
 	}

@@ -275,6 +275,16 @@
 		"item"		"item_ultimate_orb"
 	}
 
+	"sideshop1"
+	{
+
+	}
+
+	"sideshop2"
+	{
+		
+	}
+
 	"pregame"
 	{
 		"item"		"item_clarity"

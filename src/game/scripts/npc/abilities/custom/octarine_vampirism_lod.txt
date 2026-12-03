@@ -16,7 +16,7 @@
                 "affected_by_aoe_increase"	"1"
             }
         }
-        "ReduxFlags"                                                           "support | tank"
+        "ReduxFlags"                                                           "lifesteal | support"
         "ReduxPerks"                                                           "support | aura"
     }
 }

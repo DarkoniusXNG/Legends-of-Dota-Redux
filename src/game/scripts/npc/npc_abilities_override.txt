@@ -133,6 +133,30 @@
 	{
 		"ReduxFlags"                                                           "mobility"
 		"ReduxPerks"                                                           "mobility | neutral"
+
+		"MaxLevel"                                                             "4"
+
+		"AbilityCooldown"				"25 24 23 22"
+
+		"AbilityValues"
+		{
+			"movement_turn_rate"		"75"
+			"leap_distance"				"400"
+			"leap_speed"				"800.0"
+			"leap_acceleration"			"1250.0"
+			"radius"
+			{
+				"value"						"275"
+				"affected_by_aoe_increase"	"1"
+			}
+			"flop_damage"				"250 275 300 325"
+			"slow_duration"				"1.5"
+			"slow"						"-100"
+			"max_bounces"				"2"
+			"player_cast_point"			"0.3"
+			"neutral_chance_to_cast"			"60"
+			"neutral_cast_attempt_cooldown"		"8"
+		}
 	}
 	"mud_golem_hurl_big_boulder"
 	{
@@ -390,7 +414,7 @@
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
 		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
 
-		"ReduxFlags"                                                           "physical"
+		"ReduxFlags"                                                           "physical | tank"
 		"ReduxPerks"                                                           "nature | physical | transformation"
 
 		"MaxLevel"						"3"
@@ -833,7 +857,7 @@
 
 	"tornado_tempest"
 	{
-		"ReduxFlags"                                                           "tank | doNotRandom"
+		"ReduxFlags"                                                           "doNotRandom"
 		"ReduxPerks"                                                           "neutral | aura | nature" // not support because it affects enemies
 		"ReduxCost"                                                            "500" // makes you invulnerable
 
@@ -2223,7 +2247,7 @@
 			"hp_regen"							"150 175 200 225"
 		}
 
-		"ReduxFlags"                                                           "tank | stun | doNotRandom"
+		"ReduxFlags"                                                           "stun | doNotRandom"
 		"ReduxPerks"                                                           "earth"
 		"ReduxCost"                                                            "120"
 	}
@@ -2638,7 +2662,7 @@
 
 	"treant_overgrowth"
 	{
-		"ReduxFlags"                                                           "stun | tank | upgradeable | disarm_break"
+		"ReduxFlags"                                                           "stun | tank | upgradeable | disarm_break" // tank because of scepter
 		"ReduxPerks"                                                           "nature"
 		"ReduxCost"                                                            "30"
 	}
