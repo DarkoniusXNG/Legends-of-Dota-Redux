@@ -23,7 +23,6 @@
 	"muerta_pierce_the_veil"
 	{
 		"ReduxPerks"                                                           "transformation | undead"
-		"ReduxBans"                                                            "leshrac_greater_lightning_storm"
 	}
 
 	//=================================================================================================================
