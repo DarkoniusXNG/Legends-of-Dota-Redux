@@ -3,12 +3,9 @@ modifier_charges = class({})
 if IsServer() then
     function modifier_charges:Update()
         if self:GetDuration() == -1 then
-			local octarine = 1
-			if self:GetParent():HasModifier("modifier_item_octarine_core") or self:GetParent():HasModifier("modifier_item_octarine_core_consumable") then
-				octarine = 0.75
-			end
-            self:SetDuration(self.kv.replenish_time*octarine, true)
-            self:StartIntervalThink(self.kv.replenish_time*octarine)
+			local cdr = self:GetParent():GetCooldownReduction()
+            self:SetDuration(self.kv.replenish_time*cdr, true)
+            self:StartIntervalThink(self.kv.replenish_time*cdr)
         end
 		
 		if self:GetStackCount() == self.kv.max_count then
@@ -58,13 +55,10 @@ if IsServer() then
 
     function modifier_charges:OnIntervalThink()
         local stacks = self:GetStackCount()
-		local octarine = 1
-		if self:GetParent():HasModifier("modifier_item_octarine_core") or self:GetParent():HasModifier("modifier_item_octarine_core_consumable") then
-			octarine = 0.75
-		end
+		local cdr = self:GetParent():GetCooldownReduction()
 
         if stacks < self.kv.max_count then
-            self:SetDuration(self.kv.replenish_time*octarine, true)
+            self:SetDuration(self.kv.replenish_time*cdr, true)
             self:IncrementStackCount()
 
             if stacks == self.kv.max_count - 1 then

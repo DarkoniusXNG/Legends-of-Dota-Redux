@@ -6,7 +6,7 @@
         "ScriptFile"                                                           "abilities/jingtong.lua"
         "AbilityValues"
         {
-            "reduce" "15 20 25 30"
+            "reduce" "10 15 20 25" // stacks with Octarine Core
         }
         "ReduxCost"                                                            "20"
         "ReduxFlags"														    "cooldown"
