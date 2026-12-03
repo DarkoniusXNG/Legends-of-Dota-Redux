@@ -170,6 +170,7 @@
 		}
 	}
 
+	// talents
 	"special_bonus_unique_antimage"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -178,7 +179,6 @@
 
 		"TalentRequiredAbility"			"antimage_blink"
 	}
-
 
 	"special_bonus_unique_antimage_2"
 	{

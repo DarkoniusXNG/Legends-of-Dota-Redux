@@ -74,6 +74,7 @@
 #base "heroes\phantom_assassin.txt"
 #base "heroes\primal_beast.txt"
 #base "heroes\pudge.txt"
+#base "heroes\pugna.txt"
 #base "heroes\razor.txt"
 #base "heroes\riki.txt"
 #base "heroes\ringmaster.txt"
@@ -107,13 +108,6 @@
 
 "DOTAAbilities"
 {
-	"pugna_oblivion_savant"
-	{
-		"ReduxFlags"                                                           "cooldown"
-		"ReduxPerks"                                                           "undead"
-		"ReduxCost"                                                            "20"
-	}
-
 	"odobenus_blight"
 	{
 		"ReduxFlags"                                                           "attack_modifier"
@@ -2264,13 +2258,6 @@
 		"ReduxFlags"                                                           "instant_attacks | stun | upgradeable"
 	}
 
-	"pugna_life_drain"
-	{
-		"ReduxFlags"                                                           "support"
-		"ReduxPerks"                                                           "support | drain | self_damage | channeled | undead"
-		"ReduxBans"                                                            "batrider_sticky_napalm"
-	}
-
 	"queenofpain_sonic_wave"
 	{
 		"ReduxPerks"                                                           "skillshot | enemymoving"
@@ -2360,13 +2347,6 @@
 		"ReduxPerks"                                                           "light | lightning"
 	}
 
-	"pugna_nether_ward"
-	{
-		"ReduxFlags"                                                           "mana | summon"
-		"ReduxPerks"                                                           "lightning | summon_non_ult"
-		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand" // lag, add tinker_rearm if multiple wards are allowed again
-	}
-
 	"treant_living_armor"
 	{
 		"ReduxFlags"                                                           "support | tank"
@@ -2401,13 +2381,6 @@
 				"value" "6 7 8 9"
 			}
 		}
-	}
-
-	"pugna_decrepify"
-	{
-		"ReduxFlags"                                                           "support | disarm_break"
-		"ReduxPerks"                                                           "support | undead"
-		"ReduxCost"                                                            "10"
 	}
 
 	"phoenix_sun_ray"
@@ -2850,11 +2823,6 @@
 	{
 		"ReduxFlags"														   "upgradeable"
 		"ReduxPerks"                                                           "blades"
-	}
-
-	"pugna_nether_blast"
-	{
-		"ReduxPerks"                                                           "skillshot"
 	}
 
 	"necronomicon_warrior_sight"
@@ -3620,64 +3588,6 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "puck_dream_coil"
-	}
-
-	// Pugna
-	"special_bonus_unique_pugna_1"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "pugna_life_drain"
-	}
-	"special_bonus_unique_pugna_2"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "pugna_nether_blast"
-	}
-	"special_bonus_unique_pugna_3"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "pugna_nether_ward"
-	}
-	"special_bonus_unique_pugna_4"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "pugna_nether_blast"
-	}
-	"special_bonus_unique_pugna_5"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "pugna_decrepify"
-	}
-	"special_bonus_unique_pugna_6"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "pugna_nether_ward"
-	}
-	"special_bonus_unique_pugna_decrepify_ally_movespeed"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
-
-		"TalentRequiredAbility"                                                   "pugna_decrepify"
 	}
 
 	// QoP

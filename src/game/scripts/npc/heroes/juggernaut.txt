@@ -73,22 +73,25 @@
 		"ReduxPerks"                                                           "blades | mobility"
 	}
 
-	"special_bonus_unique_juggernaut"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// talents
+	// "special_bonus_unique_juggernaut"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "juggernaut_blade_fury"
-	}
-	"special_bonus_unique_juggernaut_2"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+		// "TalentRequiredAbility"                                                   "juggernaut_blade_fury"
+	// }
 
-		"TalentRequiredAbility"                                                   "juggernaut_healing_ward"
-	}
+	// "special_bonus_unique_juggernaut_2"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                   "juggernaut_healing_ward"
+	// }
+
 	"special_bonus_unique_juggernaut_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -97,6 +100,7 @@
 
 		"TalentRequiredAbility"                                                   "juggernaut_bladeform"
 	}
+
 	"special_bonus_unique_juggernaut_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -105,6 +109,7 @@
 
 		"TalentRequiredAbility"                                                   "juggernaut_blade_dance"
 	}
+
 	"special_bonus_unique_juggernaut_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -113,6 +118,7 @@
 
 		"TalentRequiredAbility"                                                   "juggernaut_healing_ward"
 	}
+
 	"special_bonus_unique_juggernaut_blade_dance_lifesteal"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -121,6 +127,7 @@
 
 		"TalentRequiredAbility"                                                   "juggernaut_blade_dance"
 	}
+
 	"special_bonus_unique_juggernaut_omnislash_duration"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -129,6 +136,7 @@
 
 		"TalentRequiredAbility"                                                   "juggernaut_omni_slash"
 	}
+
 	"special_bonus_unique_juggernaut_blade_fury_movespeed"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -137,14 +145,16 @@
 
 		"TalentRequiredAbility"                                                   "juggernaut_blade_fury"
 	}
-	"special_bonus_unique_juggernaut_healing_ward_heal"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "juggernaut_healing_ward"
-	}
+	// "special_bonus_unique_juggernaut_healing_ward_heal"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                   "juggernaut_healing_ward"
+	// }
+
 	"special_bonus_unique_juggernaut_omnislash_cooldown"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -152,5 +162,14 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "juggernaut_omni_slash"
+	}
+
+	"special_bonus_unique_juggernaut_blade_fury_cooldown"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "juggernaut_blade_fury"
 	}
 }

@@ -69,6 +69,7 @@
 		"ReduxPerks"                                                           "undead"
 	}
 
+	// talents
 	"special_bonus_unique_death_prophet"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -77,22 +78,32 @@
 
 		"TalentRequiredAbility"                                                "death_prophet_exorcism"
 	}
+
 	"special_bonus_unique_death_prophet_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                "death_prophet_carrion_swarm"
+		"TalentRequiredAbility"                                                "death_prophet_witchcraft"
 	}
 
-	"special_bonus_unique_death_prophet_3"
+	// "special_bonus_unique_death_prophet_3"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                "death_prophet_spirit_siphon"
+	// }
+
+	"special_bonus_unique_death_prophet_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                "death_prophet_spirit_siphon"
+		"TalentRequiredAbility"                                                "death_prophet_exorcism"
 	}
 
 	"special_bonus_unique_death_prophet_5"
@@ -113,12 +124,21 @@
 		"TalentRequiredAbility"                                                "death_prophet_silence"
 	}
 
-	"special_bonus_unique_death_prophet_exorcism_duration_on_kill"
+	// "special_bonus_unique_death_prophet_exorcism_duration_on_kill"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                "death_prophet_exorcism"
+	// }
+
+	"special_bonus_unique_death_prophet_crypt_swarm_damage"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                "death_prophet_exorcism"
+		"TalentRequiredAbility"                                                "death_prophet_carrion_swarm"
 	}
 }

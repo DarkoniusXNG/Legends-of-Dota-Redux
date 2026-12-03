@@ -72,6 +72,7 @@
 		"ReduxCost"			"40" // works with all magic spell dmg instances + scales per hero lvl
 	}
 
+	// talents
 	"special_bonus_unique_ancient_apparition_1"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"

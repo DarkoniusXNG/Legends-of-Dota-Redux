@@ -167,6 +167,7 @@
 
 		"TalentRequiredAbility"                                                   "clinkz_strafe"
 	}
+
 	"special_bonus_unique_clinkz_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -175,6 +176,7 @@
 
 		"TalentRequiredAbility"                                                   "clinkz_searing_arrows"
 	}
+
 	"special_bonus_unique_clinkz_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -183,6 +185,7 @@
 
 		"TalentRequiredAbility"                                                   "clinkz_strafe"
 	}
+
 	"special_bonus_unique_clinkz_7"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -191,6 +194,7 @@
 
 		"TalentRequiredAbility"                                                   "clinkz_strafe"
 	}
+
 	"special_bonus_unique_clinkz_8"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -199,6 +203,7 @@
 
 		"TalentRequiredAbility"                                                   "clinkz_death_pact"
 	}
+
 	// "special_bonus_unique_clinkz_9"
 	// {
 		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -207,6 +212,7 @@
 
 		// "TalentRequiredAbility"                                                   "clinkz_death_pact"
 	// }
+
 	"special_bonus_unique_clinkz_10"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -215,6 +221,7 @@
 
 		"TalentRequiredAbility"                                                   "clinkz_wind_walk"
 	}
+
 	"special_bonus_unique_clinkz_skeletons"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"

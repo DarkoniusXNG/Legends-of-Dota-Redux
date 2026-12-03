@@ -131,6 +131,7 @@
 
 		// "TalentRequiredAbility"                                                   "nyx_assassin_jolt"
 	// }
+
 	"special_bonus_unique_nyx_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -139,6 +140,7 @@
 
 		"TalentRequiredAbility"                                                   "nyx_assassin_impale"
 	}
+
 	"special_bonus_unique_nyx_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -147,6 +149,7 @@
 
 		"TalentRequiredAbility"                                                   "nyx_assassin_impale"
 	}
+
 	"special_bonus_unique_nyx_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -155,6 +158,7 @@
 
 		"TalentRequiredAbility"                                                   "nyx_assassin_spiked_carapace"
 	}
+
 	"special_bonus_unique_nyx_6"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -163,6 +167,7 @@
 
 		"TalentRequiredAbility"                                                   "nyx_assassin_spiked_carapace"
 	}
+
 	"special_bonus_unique_nyx_vendetta_damage"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -171,6 +176,7 @@
 
 		"TalentRequiredAbility"                                                   "nyx_assassin_vendetta"
 	}
+
 	"special_bonus_unique_nyx_jolt_cooldown"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -179,6 +185,7 @@
 
 		"TalentRequiredAbility"                                                   "nyx_assassin_jolt"
 	}
+
 	"special_bonus_unique_nyx_assassin_scarab_metabolism"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"

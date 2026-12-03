@@ -133,6 +133,7 @@
 
 		"TalentRequiredAbility"                                                   "furion_force_of_nature"
 	}
+
 	"special_bonus_unique_furion_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -141,6 +142,7 @@
 
 		"TalentRequiredAbility"                                                   "furion_force_of_nature"
 	}
+
 	"special_bonus_unique_furion_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -149,6 +151,7 @@
 
 		"TalentRequiredAbility"                                                   "furion_teleportation"
 	}
+
 	// "special_bonus_unique_furion_4"
 	// {
 		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -157,6 +160,7 @@
 
 		// "TalentRequiredAbility"                                                   "furion_sprout"
 	// }
+
 	"special_bonus_unique_furion_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -165,6 +169,7 @@
 
 		"TalentRequiredAbility"                                                   "furion_wrath_of_nature"
 	}
+
 	"special_bonus_unique_furion_6"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -173,6 +178,7 @@
 
 		"TalentRequiredAbility"                                                   "furion_force_of_nature"
 	}
+
 	"special_bonus_unique_furion_7"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
