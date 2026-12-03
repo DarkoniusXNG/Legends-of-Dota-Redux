@@ -69,7 +69,7 @@ if IsServer() then
     self.health = parent:GetMaxHealth()
     self.networth = 0
     if parent:IsHero() then
-      self.networth = parent:GetNetworth()
+      self.networth = parent:GetNetworthCustom()
     end
 
     local radius = self.radius + (self.radius_per_lvl * level)

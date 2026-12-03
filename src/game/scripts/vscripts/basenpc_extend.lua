@@ -535,9 +535,54 @@ if CDOTA_BaseNPC then
 		end
 		return false
 	end
-	
+
 	function CDOTA_BaseNPC:IsRoshanCustom()
 		return self:GetUnitName() == "npc_imba_roshan" or self:GetUnitName() == "npc_dota_roshan" or self:GetUnitLabel() == "npc_diretide_roshan"
+	end
+
+	function CDOTA_BaseNPC:GetNetworthCustom()
+		if not self:IsHero() then
+			return 0
+		end
+
+		local playerID = self:GetPlayerOwnerID()
+		local networth = 0
+
+		-- Gold on the hero itself
+		networth = PlayerResource:GetGold(playerID)
+
+		-- Iterate over item slots adding up its gold cost
+		-- Normal slots and backpack slots
+		for i = DOTA_ITEM_SLOT_1, DOTA_ITEM_SLOT_9 do
+			local item = self:GetItemInSlot(i)
+			if item then
+				local purchaser = item:GetPurchaser()
+				-- Don't do it for items that don't belong to the hero
+				-- items without purchaser are counted as hero's items
+				if not purchaser or purchaser == self then
+					networth = networth + item:GetCost()
+				end
+			end
+		end
+		-- Stash slots
+		for i = DOTA_STASH_SLOT_1, DOTA_STASH_SLOT_6 do
+			local item = self:GetItemInSlot(i)
+			if item then
+				local purchaser = item:GetPurchaser()
+				-- Don't do it for items that don't belong to the hero
+				-- items without purchaser are counted as hero's items
+				if not purchaser or purchaser == self then
+					networth = networth + item:GetCost()
+				end
+			end
+		end
+
+		-- TODO: Items on the ground
+		-- TODO: Items on Spirit Bear
+		-- TODO: neutral items
+		-- TODO: consumed items
+
+		return math.max(networth, PlayerResource:GetNetWorth(playerID))
 	end
 end
 
@@ -680,7 +725,7 @@ if C_DOTA_BaseNPC then
 		end
 		return false
 	end
-	
+
 	function C_DOTA_BaseNPC:IsRoshanCustom()
 		return self:GetUnitName() == "npc_imba_roshan" or self:GetUnitName() == "npc_dota_roshan" or self:GetUnitLabel() == "npc_diretide_roshan"
 	end
