@@ -20,11 +20,13 @@ function item_heart_consumable:OnSpellStart()
 	local str = self:GetSpecialValueFor("bonus_strength")
 	local hp = self:GetSpecialValueFor("bonus_health")
 	local regen = self:GetSpecialValueFor("health_regen_pct")
+	local missing_hp_to_regen = self:GetSpecialValueFor("missing_health_regen")
 
 	local table_to_send = {
 		str = str,
 		hp = hp,
 		regen = regen,
+		missing_hp_to_regen = missing_hp_to_regen,
 	}
 
 	if caster == target and not caster:HasModifier("modifier_item_heart_lod_consumed") then
@@ -111,6 +113,7 @@ function modifier_item_heart_lod_passive:OnRefresh()
 		self.str = ability:GetSpecialValueFor("bonus_strength")
 		self.hp = ability:GetSpecialValueFor("bonus_health")
 		self.regen = ability:GetSpecialValueFor("health_regen_pct")
+		self.missing_hp_to_regen = self:GetSpecialValueFor("missing_health_regen")
 	end
 
 	if IsServer() then
@@ -131,6 +134,7 @@ function modifier_item_heart_lod_passive:DeclareFunctions()
 		MODIFIER_PROPERTY_STATS_STRENGTH_BONUS,
 		MODIFIER_PROPERTY_HEALTH_BONUS,
 		MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE,
+		MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT,
 	}
 end
 
@@ -144,12 +148,24 @@ end
 
 function modifier_item_heart_lod_passive:GetModifierHealthRegenPercentage()
 	-- Prevent regen stacking when having multiple Hearts
-	if self:GetStackCount() == 2 then
-		return self.regen
-	else
+	if self:GetStackCount() ~= 2 then
 		return 0
 	end
+
+	return self.regen
 end
+
+function modifier_item_heart_lod_passive:GetModifierConstantHealthRegen()
+	-- Prevent regen stacking when having multiple Hearts
+	if self:GetStackCount() ~= 2 then
+		return 0
+	end
+	
+	local parent = self:GetParent()
+	return self.missing_hp_to_regen * parent:GetHealthDeficit() * 0.01
+end
+
+-- GetHealthDeficit -- Returns integer amount of health missing from max.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -180,6 +196,7 @@ function modifier_item_heart_lod_consumed:OnCreated(event)
 		self:SetStackCount(0 - event.str)
 		self.hp = event.hp
 		self.regen = event.regen
+		self.missing_hp_to_regen = event.missing_hp_to_regen
 		-- Regen needs a transmitter
 		self:SetHasCustomTransmitterData(true)
 	end
@@ -188,6 +205,7 @@ end
 function modifier_item_heart_lod_consumed:OnRefresh(event)
 	if IsServer() then
 		self.regen = self.regen or event.regen
+		self.missing_hp_to_regen = self.missing_hp_to_regen or event.missing_hp_to_regen
 		-- Needs transmitters
 		self:SendBuffRefreshToClients()
 	end
@@ -197,12 +215,14 @@ end
 function modifier_item_heart_lod_consumed:AddCustomTransmitterData()
     return {
         regen = self.regen,
+		missing_hp_to_regen = self.missing_hp_to_regen,
     }
 end
 
 -- client-only function that is called with the table returned by AddCustomTransmitterData()
 function modifier_item_heart_lod_consumed:HandleCustomTransmitterData(data)
     self.regen = data.regen
+	self.missing_hp_to_regen = data.missing_hp_to_regen
 end
 
 function modifier_item_heart_lod_consumed:DeclareFunctions()
@@ -210,6 +230,7 @@ function modifier_item_heart_lod_consumed:DeclareFunctions()
 		MODIFIER_PROPERTY_STATS_STRENGTH_BONUS,
 		MODIFIER_PROPERTY_HEALTH_BONUS,
 		MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE,
+		MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT,
 	}
 end
 
@@ -222,9 +243,19 @@ function modifier_item_heart_lod_consumed:GetModifierHealthBonus()
 end
 
 function modifier_item_heart_lod_consumed:GetModifierHealthRegenPercentage()
-	-- Prevent Consumed Heart regen stacking when Hearts in the inventory
+	-- Prevent Consumed Heart regen stacking with Hearts in the inventory
 	if self:GetParent():HasModifier("modifier_item_heart_lod_passive") then
 		return 0
 	end
 	return self.regen
+end
+
+function modifier_item_heart_lod_consumed:GetModifierConstantHealthRegen()
+	local parent = self:GetParent()
+	-- Prevent Consumed Heart regen stacking with Hearts in the inventory
+	if parent:HasModifier("modifier_item_heart_lod_passive") then
+		return 0
+	end
+
+	return self.missing_hp_to_regen * parent:GetHealthDeficit() * 0.01
 end

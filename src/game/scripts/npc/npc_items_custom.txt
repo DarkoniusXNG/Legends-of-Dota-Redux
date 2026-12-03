@@ -1133,7 +1133,7 @@
 			"bonus_strength"        "40"
 			"bonus_health"          "0"
 			"health_regen_pct"      "1"
-			"missing_health_regen"	"1.5" // TODO
+			"missing_health_regen"	"1.5"
 		}
 	}
 
