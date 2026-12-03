@@ -161,10 +161,10 @@ if IsServer() then
 			return
 		end
 
-		-- Desolator doesnt work on illusions
-		if parent:IsIllusion() then
-			return
-		end
+		-- Desolator doesnt work on illusions -> changed in 7.42
+		--if parent:IsIllusion() then
+			--return
+		--end
 
 		-- To prevent crashes:
 		if not target or target:IsNull() then
@@ -419,9 +419,10 @@ if IsServer() then
 			return
 		end
 
-		if parent:IsIllusion() then
-			return
-		end
+		-- 7.42
+		--if parent:IsIllusion() then
+			--return
+		--end
 
 		-- To prevent crashes:
 		if not target or target:IsNull() then

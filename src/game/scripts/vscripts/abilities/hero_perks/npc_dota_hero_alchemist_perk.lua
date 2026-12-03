@@ -84,7 +84,7 @@ if IsServer() then
 			local cost = 0
 			if items[name] then
 				cost = GetItemCost(name)
-				if cost < 10 and items[name] ~= true and type(items[name]) == "number" then
+				if (cost < 10 or items[name] ~= true) and type(items[name]) == "number" then
 					cost = items[name]
 				end
 			elseif string.find(name, "consumable") then

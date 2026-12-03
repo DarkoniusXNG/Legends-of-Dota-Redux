@@ -1,130 +1,181 @@
-item_greater_crit_consumable = class({})
+LinkLuaModifier("modifier_item_greater_crit_lod_passive", "items/greater_crit.lua", LUA_MODIFIER_MOTION_NONE) -- hidden
+LinkLuaModifier("modifier_item_greater_crit_lod_consumed", "items/greater_crit.lua", LUA_MODIFIER_MOTION_NONE) -- visible
+
+item_greater_crit_consumable = item_greater_crit_consumable or class({})
 
 function item_greater_crit_consumable:GetIntrinsicModifierName()
-  return "modifier_item_greater_crit_consumable"
+  return "modifier_item_greater_crit_lod_passive"
 end
 
 function item_greater_crit_consumable:OnSpellStart()
-  self:ConsumeItem(self:GetCaster())
+	local caster = self:GetCaster()
+	local target = self:GetCursorTarget()
+
+	-- Prevent Tempest Double abuse
+	if caster:IsTempestDouble() or target:IsTempestDouble() then
+		return
+	end
+
+	-- Stats for consumed item
+	local dmg = self:GetSpecialValueFor("bonus_damage")
+	local crit_chance = self:GetSpecialValueFor("crit_chance")
+	local crit_dmg = self:GetSpecialValueFor("crit_multiplier")
+
+	local table_to_send = {
+		dmg = dmg,
+		crit_chance = crit_chance,
+		crit_dmg = crit_dmg,
+	}
+
+	if caster == target and not caster:HasModifier("modifier_item_greater_crit_lod_consumed") then
+		caster:AddNewModifier(caster, self, "modifier_item_greater_crit_lod_consumed", table_to_send)
+		caster:EmitSound("DOTA_Item.IronTalon.Activate")
+		self:SpendCharge(0.1) -- Removes the item without errors or crashes, and the modifier loses the ability reference
+	end
 end
 
 function item_greater_crit_consumable:CastFilterResultTarget(target)
-  -- Check if its the caster thats targetted
-  if self:GetCaster() ~= target then
-    return UF_FAIL_CUSTOM
-  end
-  
-  return UF_SUCCESS
+	local caster = self:GetCaster()
+
+	-- Check if its the caster thats targetted
+	if caster ~= target then
+		return UF_FAIL_CUSTOM
+	end
+
+	-- Check if already consumed
+	if caster:HasModifier("modifier_item_greater_crit_lod_consumed") then
+		return UF_FAIL_CUSTOM
+	end
+
+	return UF_SUCCESS
 end
 
 function item_greater_crit_consumable:GetCustomCastErrorTarget(target)
-  if self:GetCaster() ~= target then
-    return "#consumable_items_only_self"
-  end
-  
-  local name = self:GetIntrinsicModifierName()
-  if ab[name] then
-    return "#consumable_items_already_consumed"
-  end
+	local caster = self:GetCaster()
+
+	if caster ~= target then
+		return "#consumable_items_only_self"
+	end
+
+	if caster:HasModifier("modifier_item_greater_crit_lod_consumed") then
+		return "#consumable_items_already_consumed"
+	end
 end
 
+---------------------------------------------------------------------------------------------------
 
-function item_greater_crit_consumable:ConsumeItem(hCaster)
-  
-  local name = self:GetIntrinsicModifierName()
-  
+modifier_item_greater_crit_lod_passive = modifier_item_greater_crit_lod_passive or class({})
+
+function modifier_item_greater_crit_lod_passive:IsHidden()
+	return true
 end
 
-LinkLuaModifier("modifier_item_greater_crit_consumable","items/greater_crit.lua",LUA_MODIFIER_MOTION_NONE)
-modifier_item_greater_crit_consumable = class({})
-
-function modifier_item_greater_crit_consumable:GetTexture()
-  return "item_greater_crit"
-end
-function modifier_item_greater_crit_consumable:RemoveOnDeath()
-  return false
-end
-function modifier_item_greater_crit_consumable:IsPurgable()
-  return false
-end
-function modifier_item_greater_crit_consumable:IsPermanent()
-  return true
-end
-function modifier_item_greater_crit_consumable:GetAttributes()
-  return MODIFIER_ATTRIBUTE_MULTIPLE
-end
-function modifier_item_greater_crit_consumable:IsHidden()
-  return self:GetAbility().IsItem
+function modifier_item_greater_crit_lod_passive:IsDebuff()
+	return false
 end
 
-function modifier_item_greater_crit_consumable:DeclareFunctions()
-  local funcs = {
-    MODIFIER_EVENT_ON_ATTACK_START,
-    MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
-  }
-  return funcs
+function modifier_item_greater_crit_lod_passive:IsPurgable()
+	return false
 end
 
-function modifier_item_greater_crit_consumable:GetModifierPreAttack_BonusDamage()
-  if not self:GetAbility() then
-    self:Destroy()
-    return
-  end
-  return self:GetAbility():GetSpecialValueFor("greater_crit_bonus_damage")
+function modifier_item_greater_crit_lod_passive:GetAttributes()
+	return MODIFIER_ATTRIBUTE_MULTIPLE
 end
 
-function modifier_item_greater_crit_consumable:OnAttackStart(keys)
-  if IsServer() and self:GetParent() == keys.attacker then
-    if not self:GetAbility() then
-      self:Destroy()
-      return
-    end
-    self:GetParent():RemoveModifierByName("modifier_item_greater_crit_consumable_crit")
-    local random = RandomInt(0,100)
-    if random <= self:GetAbility():GetSpecialValueFor("greater_crit_crit_chance") then
-      self:GetParent():AddNewModifier(self:GetParent(),self:GetAbility(),"modifier_item_greater_crit_consumable_crit",{duration = 1})
-    end
-  end
+function modifier_item_greater_crit_lod_passive:OnCreated()
+	local ability = self:GetAbility()
+	if ability and not ability:IsNull() then
+		self.dmg = ability:GetSpecialValueFor("bonus_damage")
+		self.crit_chance = ability:GetSpecialValueFor("crit_chance")
+		self.crit_dmg = ability:GetSpecialValueFor("crit_multiplier")
+	end
 end
 
-LinkLuaModifier("modifier_item_greater_crit_consumable_crit","items/greater_crit.lua",LUA_MODIFIER_MOTION_NONE)
-modifier_item_greater_crit_consumable_crit = class({})
+modifier_item_greater_crit_lod_passive.OnRefresh = modifier_item_greater_crit_lod_passive.OnCreated
 
-function modifier_item_greater_crit_consumable_crit:DeclareFunctions()
-  local funcs = {
-    MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE,
-    MODIFIER_EVENT_ON_ATTACK_LANDED,
-  }
-  return funcs
+function modifier_item_greater_crit_lod_passive:DeclareFunctions()
+	return {
+		MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
+		MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE,
+	}
 end
 
-function modifier_item_greater_crit_consumable_crit:IsHidden()
-  return true
+function modifier_item_greater_crit_lod_passive:GetModifierPreAttack_BonusDamage()
+	return self.dmg
 end
 
-function modifier_item_greater_crit_consumable_crit:GetTexture()
-  return "item_greater_crit"
+-- "Does not work against wards, buildings, and allied units."
+if IsServer() then -- RollPseudoRandomPercentage is server only
+	function modifier_item_greater_crit_lod_passive:GetModifierPreAttack_CriticalStrike(keys)
+		local parent = self:GetParent()
+		local attacked_unit = keys.target
+		if attacked_unit and not attacked_unit:IsNull() then
+			if attacked_unit:IsBaseNPC() then
+				if not attacked_unit:IsOther() and not attacked_unit:IsBuilding() and attacked_unit:GetTeamNumber() ~= parent:GetTeamNumber() then
+					if RollPseudoRandomPercentage(self.crit_chance, DOTA_PSEUDO_RANDOM_ITEM_GREATERCRIT, parent) then
+						return self.crit_dmg
+					end
+				end
+			end
+		end
+	end
 end
 
-function modifier_item_greater_crit_consumable_crit:GetModifierPreAttack_CriticalStrike()
-  if not self:GetAbility() or not self:GetAbility():GetSpecialValueFor("greater_crit_crit_multiplier") then
-    self:Destroy()
-    return 0
-  end
-  return self:GetAbility():GetSpecialValueFor("greater_crit_crit_multiplier")
+---------------------------------------------------------------------------------------------------
+
+modifier_item_greater_crit_lod_consumed = modifier_item_greater_crit_lod_consumed or class({})
+
+function modifier_item_greater_crit_lod_consumed:IsHidden()
+	return false
 end
 
-function modifier_item_greater_crit_consumable_crit:OnAttackLanded(keys)
-  if IsServer() and keys.attacker == self:GetParent() then
-    -- particle
-    local particle = ParticleManager:CreateParticle("string_1",PATTACH_ABSORIGIN, keys.target)
-    ParticleManager:SetParticleControlEnt(particle,0,keys.target,PATTACH_ABSORIGIN_FOLLOW,"follow_origin",keys.target:GetAbsOrigin(),true)
-    ParticleManager:DestroyParticle(particle,false)
-    ParticleManager:ReleaseParticleIndex(particle)
-  end
+function modifier_item_greater_crit_lod_consumed:IsPurgable()
+	return false
 end
 
+function modifier_item_greater_crit_lod_consumed:IsDebuff()
+	return false
+end
 
+function modifier_item_greater_crit_lod_consumed:RemoveOnDeath()
+	return false
+end
 
+function modifier_item_greater_crit_lod_consumed:GetTexture()
+	return "item_greater_crit"
+end
 
+function modifier_item_greater_crit_lod_consumed:OnCreated(event)
+	if IsServer() then
+		self:SetStackCount(0 - event.dmg)
+		self.crit_chance = event.crit_chance
+		self.crit_dmg = event.crit_dmg
+	end
+end
 
+function modifier_item_greater_crit_lod_consumed:DeclareFunctions()
+	return {
+		MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
+		MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE,
+	}
+end
+
+function modifier_item_greater_crit_lod_consumed:GetModifierPreAttack_BonusDamage()
+	return math.abs(self:GetStackCount())
+end
+
+if IsServer() then
+	function modifier_item_greater_crit_lod_consumed:GetModifierPreAttack_CriticalStrike(keys)
+		local parent = self:GetParent()
+		local attacked_unit = keys.target
+		if attacked_unit and not attacked_unit:IsNull() then
+			if attacked_unit:IsBaseNPC() then
+				if not attacked_unit:IsOther() and not attacked_unit:IsBuilding() and attacked_unit:GetTeamNumber() ~= parent:GetTeamNumber() then
+					if RollPseudoRandomPercentage(self.crit_chance, DOTA_PSEUDO_RANDOM_ITEM_GREATERCRIT, parent) then
+						return self.crit_dmg
+					end
+				end
+			end
+		end
+	end
+end

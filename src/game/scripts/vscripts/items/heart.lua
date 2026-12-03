@@ -162,10 +162,12 @@ function modifier_item_heart_lod_passive:GetModifierConstantHealthRegen()
 	end
 	
 	local parent = self:GetParent()
-	return self.missing_hp_to_regen * parent:GetHealthDeficit() * 0.01
+	if IsServer() then
+		return self.missing_hp_to_regen * parent:GetHealthDeficit() * 0.01
+	else
+		return self.missing_hp_to_regen * (parent:GetMaxHealth() - parent:GetHealth()) * 0.01
+	end
 end
-
--- GetHealthDeficit -- Returns integer amount of health missing from max.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -256,6 +258,9 @@ function modifier_item_heart_lod_consumed:GetModifierConstantHealthRegen()
 	if parent:HasModifier("modifier_item_heart_lod_passive") then
 		return 0
 	end
-
-	return self.missing_hp_to_regen * parent:GetHealthDeficit() * 0.01
+	if IsServer() then
+		return self.missing_hp_to_regen * parent:GetHealthDeficit() * 0.01
+	else
+		return self.missing_hp_to_regen * (parent:GetMaxHealth() - parent:GetHealth()) * 0.01
+	end
 end
