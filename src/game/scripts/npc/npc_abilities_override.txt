@@ -5038,12 +5038,7 @@
 		"ItemPurchasable"               "1"
 		"ItemSellable"                  "1"
 	}
-	"item_enchanters_bauble"
-	{
-		"ItemCost"                      "2000"
-		"ItemPurchasable"               "1"
-		"ItemSellable"                  "1"
-	}
+
 	"item_ceremonial_robe"
 	{
 		"ItemCost"                      "1500"
