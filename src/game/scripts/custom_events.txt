@@ -566,16 +566,6 @@
         "s9"            "string"
     }
 
-    // Stat collection
-    "stat_collection_part"
-    {
-        "data"          "string"
-    }
-
-    "stat_collection_send"
-    {
-    }
-
     // Options module stuff
     "gds_options"
     {
