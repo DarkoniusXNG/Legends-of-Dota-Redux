@@ -1,0 +1,132 @@
+// Abilities for Weaver
+"DOTAAbilities"
+{
+	"weaver_the_swarm"
+	{
+		"ReduxFlags"                                                           "physical"
+		"ReduxPerks"                                                           "skillshot | physical"
+	}
+
+	"weaver_shukuchi"
+	{
+		"ReduxFlags"                                                           "mobility | invis"
+		"ReduxPerks"                                                           "mobility | invis"
+		"ReduxCost"                                                            "90"
+	}
+
+	"weaver_geminate_attack"
+	{
+		"ReduxFlags"                                                           "attack_modifier | physical"
+		"ReduxPerks"                                                           "attack_modifier | physical | autocast_basic"
+		"ReduxCost"                                                            "10" // good value low winrate
+	}
+
+	"weaver_time_lapse"
+	{
+		"ReduxFlags"                                                           "upgradeable | mobility"
+		"ReduxPerks"                                                           "mobility"
+	}
+
+	//=================================================================================================================
+	// Weaver: Threads of Fate (current Innate)
+	//=================================================================================================================
+	// "weaver_threads_of_fate"
+	// {
+
+	// }
+
+	//=================================================================================================================
+	// Weaver: Time Lapse Ally (current scepter)
+	//=================================================================================================================
+	"weaver_time_lapse_ally"
+	{
+		"ReduxFlags"                                                           "upgradeable | support"
+		"ReduxPerks"                                                           "support"
+	}
+
+	//=================================================================================================================
+	// Weaver: Rewoven (old Innate)
+	//=================================================================================================================
+	"weaver_rewoven"
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"                                                   "custom/npc_dota_hero_weaver_perk"
+
+		"MaxLevel"                                                             "4"
+
+		"Innate"                                                               "0"
+
+		"ReduxFlags"                                                           "doNotRandom"
+
+		"AbilityValues"
+		{
+			"experience_gain"                                                  "6 16 26 36"
+		}
+	}
+
+	// talents
+	"special_bonus_unique_weaver_1"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "weaver_shukuchi"
+	}
+	"special_bonus_unique_weaver_2"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "weaver_geminate_attack"
+	}
+	"special_bonus_unique_weaver_3"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "weaver_the_swarm"
+	}
+	"special_bonus_unique_weaver_4"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "weaver_the_swarm"
+	}
+	"special_bonus_unique_weaver_5"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "weaver_geminate_attack"
+	}
+	"special_bonus_unique_weaver_6"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "weaver_shukuchi"
+	}
+	"special_bonus_unique_weaver_shukuchi_movespeed"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "weaver_shukuchi"
+	}
+	"special_bonus_unique_weaver_threads_of_fate_damage"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "weaver_threads_of_fate"
+	}
+}

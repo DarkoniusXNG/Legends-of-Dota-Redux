@@ -30,7 +30,9 @@
 		"ReduxPerks"                                                           "explosive | scientific"
 
 		"MaxLevel"						"4"
+
 		"AbilityCooldown"				"50 45 40 35"
+
 		"AbilityValues"
 		{
 			"buff_duration"					"18"
@@ -60,8 +62,9 @@
 		"ReduxPerks"	"mobility"
 
 		"MaxLevel"                      "4"
+
 		"AbilityCooldown"               "16 14 12 10"
-		"AbilityManaCost"               "75"
+
 		"AbilityValues"
 		{
 			"bonus_speed"
@@ -70,7 +73,7 @@
 			}
 			"turn_rate"
 			{
-				"value" "75 100 125 150"
+				"value" "75 80 85 90"
 			}
 			"height"
 			{
@@ -83,8 +86,13 @@
 		}
 	}
 
+	"rattletrap_jetpack_toggle"
+	{
+		"ReduxFlags"                                                           "doNotRandom"
+	}
+
 	//=================================================================================================================
-	// Armor Power (Innate)
+	// Armor Power (current Innate)
 	//=================================================================================================================
 	"rattletrap_armor_power"
 	{
@@ -93,6 +101,7 @@
 		"ReduxCost"                                                            "30"
 	}
 
+	// talents
 	"special_bonus_unique_clockwerk"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -138,23 +147,23 @@
 		"TalentRequiredAbility"                                                   "rattletrap_hookshot"
 	}
 
-	"special_bonus_unique_clockwerk_6"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_clockwerk_6"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "rattletrap_power_cogs"
-	}
+		// "TalentRequiredAbility"                                                   "rattletrap_power_cogs"
+	// }
 
-	"special_bonus_unique_clockwerk_7"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_clockwerk_7"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "rattletrap_rocket_flare"
-	}
+		// "TalentRequiredAbility"                                                   "rattletrap_rocket_flare"
+	// }
 
 	"special_bonus_unique_clockwerk_hookshot_damage"
 	{
@@ -165,14 +174,14 @@
 		"TalentRequiredAbility"                                                   "rattletrap_hookshot"
 	}
 
-	"special_bonus_unique_clockwerk_flare_damage"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_clockwerk_flare_damage"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "rattletrap_rocket_flare"
-	}
+		// "TalentRequiredAbility"                                                   "rattletrap_rocket_flare"
+	// }
 
 	"special_bonus_unique_clockwerk_rocket_flare_charges"
 	{
@@ -181,5 +190,14 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "rattletrap_rocket_flare"
+	}
+
+	"special_bonus_unique_clockwerk_battery_assault_duration"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "rattletrap_battery_assault"
 	}
 }

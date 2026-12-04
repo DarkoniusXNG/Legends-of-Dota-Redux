@@ -121,6 +121,7 @@
 
 		"TalentRequiredAbility"                                                   "venomancer_plague_ward"
 	}
+
 	"special_bonus_unique_venomancer_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -129,6 +130,7 @@
 
 		"TalentRequiredAbility"                                                   "venomancer_poison_sting"
 	}
+
 	"special_bonus_unique_venomancer_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -137,14 +139,16 @@
 
 		"TalentRequiredAbility"                                                   "venomancer_venomous_gale"
 	}
-	"special_bonus_unique_venomancer_4"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "venomancer_snakebite"
-	}
+	// "special_bonus_unique_venomancer_4"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                   "venomancer_snakebite"
+	// }
+
 	"special_bonus_unique_venomancer_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -153,6 +157,7 @@
 
 		"TalentRequiredAbility"                                                   "venomancer_snakebite"
 	}
+
 	"special_bonus_unique_venomancer_8"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -161,6 +166,7 @@
 
 		"TalentRequiredAbility"                                                   "venomancer_plague_ward"
 	}
+
 	"special_bonus_unique_venomancer_poisonsting_regen_reduction"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -169,7 +175,17 @@
 
 		"TalentRequiredAbility"                                                   "venomancer_poison_sting"
 	}
+
 	"special_bonus_unique_venomancer_plague_spread"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "venomancer_noxious_plague"
+	}
+
+	"special_bonus_unique_venomancer_plague_damage"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"

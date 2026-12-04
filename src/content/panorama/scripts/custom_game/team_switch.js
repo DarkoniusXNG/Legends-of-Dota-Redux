@@ -1,14 +1,14 @@
-//function TeamSwitchButton() {
+function TeamSwitchButton() {
 //    if ($.GetContextPanel().BHasClass('NeedsBlanace')) {
 //        GameEvents.SendCustomGameEventToServer('lodOnCheats', {
 //            command: 'switchteam'
 //        });
 //    }
-//}
+}
 
-//function TeamSwitchOnHover() {
+function TeamSwitchOnHover() {
 //    $.DispatchEvent('DOTAShowTextTooltip',  $('#TeamSwitch_Button'), $.GetContextPanel().BHasClass('NeedsBlanace') ? '#teamSwitch_ready' : '#teamSwitch_no_imbalance');
-//}
+}
 
 //CustomNetTables.SubscribeNetTableListener('phase_ingame', function(table, key, value) {
 //    if (key == 'balance_data') {

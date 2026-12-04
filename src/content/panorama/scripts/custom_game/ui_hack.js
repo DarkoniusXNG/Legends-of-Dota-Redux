@@ -1,13 +1,12 @@
 "use strict";
 
 (function(){
+    // similar to GetDotaHud() without checking if id is Hud
     var parent = $.GetContextPanel().GetParent();
     while(parent.GetParent() != null)
         parent = parent.GetParent();
 
-    //var hudElements = parent.FindChildTraverse('HUDElements').Children();
-
-    // Main function
+    // Main function - defines GameUI.CustomUIConfig().$
     GameUI.CustomUIConfig().$ = function( selector ) {
         // Selector type
         function getSelectorType(selector) {

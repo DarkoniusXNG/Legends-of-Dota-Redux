@@ -104,7 +104,6 @@ var basicOptions = {
                     },
                     {
                         about: 'lodMutatorTurboCourier',
-                        //patreon: false,
                         values: {
                             enabled: {
                                 'lodOptionTurboCourier': 1
@@ -282,7 +281,6 @@ var basicOptions = {
                     },
                     {
                        name: 'lodOptionResurrectAllies',
-                       //patreon: true,
                        //extraInfo: 'lodOptionAboutResurrectAllies',
                        about: 'lodMutatorResurrectAllies'
                     },
@@ -551,7 +549,6 @@ var basicOptions = {
                     },
                     {
                         name: 'lodOptionCooldownReduction',
-                        //patreon: true,
                         extraInfo: 'lodOptionAboutCooldownReduction',
                         about: 'lodMutatorCooldownReduction'
                     },
@@ -572,7 +569,6 @@ var basicOptions = {
                     },
                     {
                         name: 'lodOptionGoldDropOnDeath',
-                        //patreon: false,
                         //extraInfo: 'lodOptionAboutGoldDropOnDeath',
                         about: 'lodMutatorGoldDropOnDeath'
                     },
@@ -613,13 +609,11 @@ var basicOptions = {
                     //},
                     {
                         name: 'lodOptionPeriodicSpellCast',
-                        //patreon: true,
                         extraInfo: 'lodOptionAboutPeriodicSpellCast',
                         about: 'lodMutatorPeriodicSpellCast'
                     },
                     {
                         name: 'lodOptionConvertableTowers',
-                        //patreon: true,
                         //extraInfo: 'lodOptionAboutConvertableTowers',
                         about: 'lodMutatorConvertableTowers'
                     },
@@ -630,19 +624,16 @@ var basicOptions = {
                     },*/
                     {
                         name: 'lodOptionKillStreakPower',
-                        //patreon: true,
                         extraInfo: 'lodOptionAboutKillStreakPower',
                         about: 'lodMutatorKillStreakPower'
                     }, 
                     {
                         name: 'lodOptionExplodeOnDeath',
-                        //patreon: true,
                         //extraInfo: 'lodOptionAboutExplodeOnDeath',
                         about: 'lodMutatorExplodeOnDeath'
                     },
                     {
                         name: 'lodOptionNoHealthbars',
-                        //patreon: true,
                         //extraInfo: 'lodOptionAboutNoHealthbars',
                         about: 'lodMutatorNoHealthbars'
                     },
@@ -654,13 +645,11 @@ var basicOptions = {
                     // },
                     {
                          name: 'lodOptionRandomLaneCreeps',
-                         //patreon: true,
                          extraInfo: 'lodOptionAboutRandomLaneCreeps',
                          about: 'lodMutatorRandomLaneCreeps'
                     },            
                     {
                         about: 'lodMutatorRandomOnDeath',
-                        //patreon: true,
                         extraInfo: 'lodOptionAboutRandomOnDeath',
                         values: {
                             enabled: {

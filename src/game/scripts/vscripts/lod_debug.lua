@@ -40,7 +40,6 @@ function Debug:init()
         if cmdPlayer then
             local playerID = cmdPlayer:GetPlayerID()
             if playerID ~= nil and playerID ~= -1 then
-                -- CreateHTTPRequestScriptVM("GET", "http://127.0.0.1:3333/health"):Send(function(response) PrintTable(response) end)
                 StatsClient:SendAbilityUsageData()
             end
         end

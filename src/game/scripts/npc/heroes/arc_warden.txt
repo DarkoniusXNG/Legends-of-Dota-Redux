@@ -1,7 +1,7 @@
 "DOTAAbilities"
 {
 	//=================================================================================================================
-	// Arc Warden: Scepter
+	// Arc Warden: Rune Forge
 	//=================================================================================================================
 	"arc_warden_scepter"
 	{
@@ -81,9 +81,7 @@
 		"ReduxFlags"                                       "doNotRandom"
 	}
 
-	//=================================================================================================================
-	// Ability: Special Bonus
-	//=================================================================================================================
+	// talents
 	"special_bonus_unique_arc_warden"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -93,9 +91,6 @@
 		"TalentRequiredAbility"                                                   "arc_warden_spark_wraith"
 	}
 
-	//=================================================================================================================
-	// Ability: Special Bonus
-	//=================================================================================================================
 	"special_bonus_unique_arc_warden_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -105,9 +100,6 @@
 		"TalentRequiredAbility"                                                   "arc_warden_magnetic_field"
 	}
 
-	//=================================================================================================================
-	// Ability: Special Bonus
-	//=================================================================================================================
 	"special_bonus_unique_arc_warden_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -117,9 +109,6 @@
 		"TalentRequiredAbility"                                                   "arc_warden_flux"
 	}
 
-	//=================================================================================================================
-	// Ability: Special Bonus
-	//=================================================================================================================
 	"special_bonus_unique_arc_warden_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -129,9 +118,6 @@
 		"TalentRequiredAbility"                                                   "arc_warden_flux"
 	}
 
-	//=================================================================================================================
-	// Ability: Special Bonus
-	//=================================================================================================================
 	"special_bonus_unique_arc_warden_7"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -141,21 +127,15 @@
 		"TalentRequiredAbility"                                                   "arc_warden_spark_wraith"
 	}
 
-	//=================================================================================================================
-	// Ability: Special Bonus
-	//=================================================================================================================
-	"special_bonus_unique_arc_warden_8"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_arc_warden_8"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "arc_warden_runic_infusion"
-	}
+		// "TalentRequiredAbility"                                                   "arc_warden_runic_infusion"
+	// }
 
-	//=================================================================================================================
-	// Ability: Special Bonus
-	//=================================================================================================================
 	"special_bonus_unique_arc_warden_9"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"

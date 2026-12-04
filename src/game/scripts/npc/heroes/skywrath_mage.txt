@@ -61,7 +61,7 @@
 
 		"MaxLevel"                                                             "4"
 
-		"ReduxFlags"                                                           "tank | doNotRandom"
+		"ReduxFlags"                                                           "doNotRandom | lifesteal"
 
 		"AbilityValues"
 		{
@@ -72,6 +72,7 @@
 		}
 	}
 
+	// talents
 	"special_bonus_unique_skywrath"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -80,6 +81,7 @@
 
 		"TalentRequiredAbility"                                                   "skywrath_mage_ancient_seal"
 	}
+
 	"special_bonus_unique_skywrath_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -88,6 +90,7 @@
 
 		"TalentRequiredAbility"                                                   "skywrath_mage_arcane_bolt"
 	}
+
 	"special_bonus_unique_skywrath_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -96,6 +99,7 @@
 
 		"TalentRequiredAbility"                                                   "skywrath_mage_ancient_seal"
 	}
+
 	"special_bonus_unique_skywrath_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -104,6 +108,7 @@
 
 		"TalentRequiredAbility"                                                   "skywrath_mage_concussive_shot"
 	}
+
 	"special_bonus_unique_skywrath_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -112,6 +117,7 @@
 
 		"TalentRequiredAbility"                                                   "skywrath_mage_mystic_flare"
 	}
+
 	"special_bonus_unique_skywrath_6"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -120,6 +126,7 @@
 
 		"TalentRequiredAbility"                                                   "skywrath_mage_arcane_bolt"
 	}
+
 	"special_bonus_unique_skywrath_concussive_shot_slow"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -127,5 +134,23 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "skywrath_mage_concussive_shot"
+	}
+
+	// "special_bonus_unique_skywrath_arcane_bolt_count"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                   "skywrath_mage_arcane_bolt"
+	// }
+
+	"special_bonus_unique_skywrath_scion_shield_barrier"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "skywrath_mage_shield_of_the_scion"
 	}
 }

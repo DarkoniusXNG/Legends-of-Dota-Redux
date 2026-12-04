@@ -143,7 +143,7 @@ function modifier_item_desolator_lod_passive:GetModifierPreAttack_BonusDamage()
 			end
 		end
 	end
-	
+
 	return self.bonus_damage + self:GetStackCount()
 end
 
@@ -161,10 +161,10 @@ if IsServer() then
 			return
 		end
 
-		-- Desolator doesnt work on illusions
-		if parent:IsIllusion() then
-			return
-		end
+		-- Desolator doesnt work on illusions -> changed in 7.42
+		--if parent:IsIllusion() then
+			--return
+		--end
 
 		-- To prevent crashes:
 		if not target or target:IsNull() then
@@ -186,7 +186,7 @@ if IsServer() then
 		if target:IsOther() then
 			return
 		end
-		
+
 		if not ability or ability:IsNull() then
 			return
 		end
@@ -216,6 +216,10 @@ function modifier_item_desolator_lod_debuff:IsPurgable()
 end
 
 function modifier_item_desolator_lod_debuff:OnCreated(event)
+	local parent = self:GetParent()
+	if IsServer() then
+		parent:EmitSound("Item_Desolator.Target")
+	end
 	local ability = self:GetAbility()
 	if ability and not ability:IsNull() then
 		self.armor_reduction = ability:GetSpecialValueFor("corruption_armor")
@@ -419,9 +423,10 @@ if IsServer() then
 			return
 		end
 
-		if parent:IsIllusion() then
-			return
-		end
+		-- 7.42
+		--if parent:IsIllusion() then
+			--return
+		--end
 
 		-- To prevent crashes:
 		if not target or target:IsNull() then

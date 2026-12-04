@@ -26,32 +26,45 @@
 		"ReduxPerks"                                                           "attack_modifier | mobility | rage | transformation"
 	}
 
+	//=================================================================================================================
+	// Lycan: Pack Hunter (current Innate)
+	//=================================================================================================================
+	"lycan_pack_hunter"
+	{
+		"ReduxFlags"                                                           "attack_modifier"
+		"ReduxPerks"                                                           "attack_modifier"
+	}
+
+	//=================================================================================================================
+	// Lycan: Wolf Bite (current scepter)
+	//=================================================================================================================
 	"lycan_wolf_bite"
 	{
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
-		"ReduxFlags"                    "mobility | crit | attack_modifier | support | upgradeable | doNotRandom"
-		"ReduxPerks"                    "mobility | attack_modifier | support | rage"
+
+		"ReduxFlags"                    "crit | attack_modifier | support | upgradeable | doNotRandom"
+		"ReduxPerks"                    "attack_modifier | support | rage"
+
 		"MaxLevel"						"4"
-		"AbilityCooldown"				"110 100 90 80"
+
 		"AbilityValues"
 		{
-			"lifesteal_percent"		"40 50 60 70"
-			"creep_penalty"			"0.4"
-			"lifesteal_range"
-			{
-				"value"		"1200"
-				"affected_by_aoe_increase"	"1"
-			}
 			"attack_range"		"150"
+			"AbilityCooldown"
+			{
+				"value"							"115 105 95 85" // this should equal Shapeshift's cooldown
+				"special_bonus_unique_lycan_8"	"-15"
+			}
 		}
 	}
 
-	"lycan_summon_wolves_critical_strike"
+	"lycan_summon_wolves_critical_strike" // Cripple
 	{
 		"ReduxFlags"                                                           "attack_modifier" // not a crit despite the name
 		"ReduxPerks"                                                           "attack_modifier"
 
 		"MaxLevel"                                                             "4"
+
 		"AbilityValues"
 		{
 			"maim_chance"				"20 30 40 50"
@@ -130,7 +143,7 @@
 
 		"AbilityValues"
 		{
-			"duration"				"8"
+			"duration"				"6"
 			"evasion"				"100"
 			"min_movespeed"			"550"
 			"bonus_attack_speed"	"20 30 40 50"
@@ -138,13 +151,27 @@
 	}
 
 	//=================================================================================================================
-	// Apex Predator (Innate)
+	// Lycan: Apex Predator (old Innate)
 	//=================================================================================================================
 	"lycan_apex_predator"
 	{
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"                                                   "custom/npc_dota_hero_lycan_perk"
+
+		"MaxLevel"                                                             "1" // scales per lvl
+		"Innate"                                                               "0"
+
+		"AbilityValues"
+		{
+			"damage_amp"
+			{
+				"value"					"18"
+				"hero_levelup"			"2"
+			}
+		}
 	}
 
+	// talents
 	"special_bonus_unique_lycan_1"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -153,6 +180,7 @@
 
 		"TalentRequiredAbility"                                                   "lycan_shapeshift"
 	}
+
 	"special_bonus_unique_lycan_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -161,6 +189,7 @@
 
 		"TalentRequiredAbility"                                                   "lycan_summon_wolves"
 	}
+
 	"special_bonus_unique_lycan_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -173,14 +202,16 @@
 			"2"	"lycan_summon_wolves_critical_strike"
 		}
 	}
+
 	"special_bonus_unique_lycan_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "lycan_feral_impulse"
+		"TalentRequiredAbility"                                                   "lycan_pack_hunter"
 	}
+
 	"special_bonus_unique_lycan_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -198,18 +229,20 @@
 
 		"TalentRequiredAbility"                                                   "lycan_summon_wolves"
 	}
+
 	"special_bonus_unique_lycan_8"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
-                                                  
+
 		"TalentRequiredAbility"
 		{
 			"1"	"lycan_shapeshift"
 			"2"	"lycan_wolf_bite"
 		}
 	}
+
 	"special_bonus_unique_lycan_howl_armor"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"

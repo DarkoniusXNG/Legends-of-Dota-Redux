@@ -119,6 +119,7 @@
 		}
 	}
 
+	// talents
 	"special_bonus_unique_dark_seer"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -127,6 +128,7 @@
 
 		"TalentRequiredAbility"                                                   "dark_seer_ion_shell"
 	}
+
 	"special_bonus_unique_dark_seer_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -135,6 +137,7 @@
 
 		"TalentRequiredAbility"                                                   "dark_seer_vacuum"
 	}
+
 	"special_bonus_unique_dark_seer_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -143,14 +146,16 @@
 
 		"TalentRequiredAbility"                                                   "dark_seer_surge"
 	}
-	"special_bonus_unique_dark_seer_5"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "dark_seer_ion_shell"
-	}
+	// "special_bonus_unique_dark_seer_5"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                   "dark_seer_ion_shell"
+	// }
+
 	"special_bonus_unique_dark_seer_6"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -159,6 +164,7 @@
 
 		"TalentRequiredAbility"                                                   "dark_seer_surge"
 	}
+
 	"special_bonus_unique_dark_seer_7"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -167,6 +173,7 @@
 
 		"TalentRequiredAbility"                                                   "dark_seer_wall_of_replica"
 	}
+
 	"special_bonus_unique_dark_seer_13"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -175,6 +182,7 @@
 
 		"TalentRequiredAbility"                                                   "dark_seer_wall_of_replica"
 	}
+
 	"special_bonus_unique_dark_seer_14"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"

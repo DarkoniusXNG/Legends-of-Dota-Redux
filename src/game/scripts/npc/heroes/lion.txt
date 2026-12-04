@@ -37,6 +37,7 @@
 		"ReduxPerks"                                                           "demon"
 	}
 
+	// talents
 	"special_bonus_unique_lion_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -45,6 +46,7 @@
 
 		"TalentRequiredAbility"                                                   "lion_impale"
 	}
+
 	"special_bonus_unique_lion_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -53,6 +55,7 @@
 
 		"TalentRequiredAbility"                                                   "lion_voodoo"
 	}
+
 	"special_bonus_unique_lion_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -61,6 +64,7 @@
 
 		"TalentRequiredAbility"                                                   "lion_voodoo"
 	}
+
 	"special_bonus_unique_lion_6"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -69,6 +73,7 @@
 
 		"TalentRequiredAbility"                                                   "lion_mana_drain"
 	}
+
 	"special_bonus_unique_lion_8"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -77,6 +82,7 @@
 
 		"TalentRequiredAbility"                                                   "lion_finger_of_death"
 	}
+
 	"special_bonus_unique_lion_10"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -85,12 +91,13 @@
 
 		"TalentRequiredAbility"                                                   "lion_impale"
 	}
+
 	"special_bonus_unique_lion_11"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "lion_to_hell_and_back"
+		"TalentRequiredAbility"                                                   "lion_mana_drain"
 	}
 }

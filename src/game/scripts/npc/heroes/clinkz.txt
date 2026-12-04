@@ -1,0 +1,233 @@
+// Abilities for Clinkz
+"DOTAAbilities"
+{
+	"clinkz_strafe"
+	{
+		"ReduxPerks"                                                           "fire | ranger"
+	}
+
+	"clinkz_searing_arrows"
+	{
+		"ReduxFlags"                                                           "attack_modifier | physical"
+		"ReduxPerks"                                                           "attack_modifier | fire | autocast_basic | physical | ranger"
+	}
+
+	"clinkz_death_pact"
+	{
+		"ReduxPerks"                                                           "undead"
+	}
+
+	"clinkz_wind_walk"
+	{
+		"ReduxFlags"                                                           "mobility | invis"
+		"ReduxPerks"                                                           "mobility | invis | undead"
+		"ReduxCost"                                                            "40"
+	}
+
+	//=================================================================================================================
+	// Clinkz: Infernal Shred (current innate)
+	//=================================================================================================================
+	"clinkz_infernal_shred"
+	{
+		"ReduxFlags"                                                           "attack_modifier | physical"
+		"ReduxPerks"                                                           "attack_modifier | fire | physical"
+	}
+
+	//=================================================================================================================
+	// Clinkz: Burning Barrage (current shard)
+	//=================================================================================================================
+	"clinkz_burning_barrage"
+	{
+		"ReduxFlags"					"aoe_attack | instant_attacks"
+		"ReduxPerks"					"channeled | fire | skillshot"
+
+		"MaxLevel"						"4"
+
+		"AbilityCooldown"				"17 16 15 14"
+
+		"AbilityValues"
+		{
+			"wave_count"			"6"
+			"range"					"850"
+			"damage_pct"			"75 80 85 90"
+			"projectile_width"
+			{
+				"value"		"200"
+				"affected_by_aoe_increase"	"1"
+			}
+			"archers_use_barrage"		"0"
+		}
+	}
+
+	//=================================================================================================================
+	// Clinkz: Burning Army (current scepter)
+	//=================================================================================================================
+	"clinkz_burning_army"
+	{
+		"ReduxFlags"                                                           "upgradeable | doNotRandom | summon | wtfAutoBan"
+		"ReduxPerks"                                                           "fire | summon_non_ult | undead"
+		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // lag
+
+		"MaxLevel"						"4"
+
+		"AbilityCooldown"				"70 65 60 55"
+
+		"AbilityValues"
+		{
+			"range"			"900"
+			"count"			"6"
+			"spawn_interval"	"0.4 0.3 0.2 0.1"
+		}
+	}
+
+	//=================================================================================================================
+	// Clinkz: Bone and Arrow (old Innate)
+	//=================================================================================================================
+	"clinkz_bone_and_arrow"
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"                                                   "custom/npc_dota_hero_clinkz_perk"
+
+		"MaxLevel"                                                             "4"
+
+		"Innate"                                                               "0"
+
+		"ReduxFlags"                                                           "doNotRandom"
+		"ReduxPerks"                                                           "undead"
+
+		"AbilityValues"
+		{
+			"skeleton_duration"
+			{
+				"value"						"15 20 25 30"
+			}
+
+			"skeleton_health"
+			{
+				"value"					"8"
+			}
+
+			"skeleton_health_tooltip"
+			{
+				"value"					"2"
+
+			}
+			"skeleton_building_damage_reduction"			"75 60 45 30"
+			"attack_rate"			"1.6 1.4 1.2 1.0"
+			"damage_percent"
+			{
+				"value"					"20 30 40 50"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// Clinkz: Tar Bomb (old basic ability that was instead of Searing Arrows)
+	//=================================================================================================================
+	"clinkz_tar_bomb"
+	{
+		"ReduxFlags"                    "physical"
+		"ReduxPerks"                    "fire | attack_modifier | autocast_basic | physical"
+
+		"AbilityCooldown"				"6 5 4 3" // buffed
+
+		"AbilityValues"
+		{
+			"radius"
+			{
+				"value"		"325"
+				"affected_by_aoe_increase"	"1"
+			}
+			"projectile_speed"					"2000"
+			"damage_bonus"
+			{
+				"value"					"20 35 50 65" // like Searing Arrows
+			}
+			"ground_duration"				"5"
+			"slow_movement_speed"			"-15 -20 -25 -30" // rescaled
+			"slow_duration"					"2.5"
+			"has_multishot"
+			{
+				"special_bonus_unique_clinkz_3"		"1"
+			}
+			"impact_damage"
+			{
+				"value"				"50 75 100 125"
+				"DamageTypeTooltip"				"DAMAGE_TYPE_MAGICAL"
+			}
+		}
+	}
+
+	// talents
+	"special_bonus_unique_clinkz_1"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "clinkz_strafe"
+	}
+
+	"special_bonus_unique_clinkz_3"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "clinkz_searing_arrows"
+	}
+
+	"special_bonus_unique_clinkz_4"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "clinkz_strafe"
+	}
+
+	"special_bonus_unique_clinkz_7"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "clinkz_strafe"
+	}
+
+	"special_bonus_unique_clinkz_8"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "clinkz_death_pact"
+	}
+
+	// "special_bonus_unique_clinkz_9"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                   "clinkz_death_pact"
+	// }
+
+	"special_bonus_unique_clinkz_10"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "clinkz_wind_walk"
+	}
+
+	"special_bonus_unique_clinkz_skeletons"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "clinkz_wind_walk"
+	}
+}

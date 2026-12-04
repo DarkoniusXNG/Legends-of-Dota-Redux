@@ -1,4 +1,4 @@
-require('lib/CosmeticLib')
+--require('lib/CosmeticLib')
 function CancelAttack (keys) -- Make sure the caster doesnt attack enemies, but still can attack allies to heal them
 	local caster = keys.caster
 	local target = keys.target

@@ -1,0 +1,100 @@
+// Abilities for Pugna
+"DOTAAbilities"
+{
+	"pugna_nether_blast"
+	{
+		"ReduxPerks"                                                           "skillshot"
+	}
+
+	"pugna_decrepify"
+	{
+		"ReduxFlags"                                                           "support | disarm_break"
+		"ReduxPerks"                                                           "support | undead"
+		"ReduxCost"                                                            "10"
+	}
+
+	"pugna_nether_ward"
+	{
+		"ReduxFlags"                                                           "mana | summon"
+		"ReduxPerks"                                                           "lightning | summon_non_ult"
+		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand" // lag, add tinker_rearm if multiple wards are allowed again
+	}
+
+	"pugna_life_drain"
+	{
+		"ReduxFlags"                                                           "support"
+		"ReduxPerks"                                                           "support | drain | self_damage | channeled | undead"
+		"ReduxBans"                                                            "batrider_sticky_napalm"
+	}
+
+	"pugna_oblivion_savant" // current Innate
+	{
+		"ReduxFlags"                                                           "cooldown"
+		"ReduxPerks"                                                           "undead"
+		"ReduxCost"                                                            "20"
+	}
+
+	// talents
+	"special_bonus_unique_pugna_1"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "pugna_life_drain"
+	}
+
+	"special_bonus_unique_pugna_2"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "pugna_nether_blast"
+	}
+
+	"special_bonus_unique_pugna_3"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "pugna_nether_ward"
+	}
+
+	"special_bonus_unique_pugna_4"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "pugna_nether_blast"
+	}
+
+	"special_bonus_unique_pugna_5"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "pugna_decrepify"
+	}
+
+	"special_bonus_unique_pugna_6"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "pugna_life_drain"
+	}
+
+	"special_bonus_unique_pugna_decrepify_ally_movespeed"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "pugna_decrepify"
+	}
+}

@@ -2200,7 +2200,7 @@ function UpgradeTower( tower )
         elseif abilities[i] and abilities[i]:GetLevel() == 3 and #abilities == i then
 
             -- Else, add a new ability from this game's ability tree
-			local abilityList = LoadKeyValues('scripts/kv/abilities.kv')
+			local abilityList = GameRules.KVs.abilitylist
             local oldAbList = abilityList.skills.custom.imba_towers_weak
             local oldAbList2 = abilityList.skills.custom.imba_towers_medium
             local oldAbList3 = abilityList.skills.custom.imba_towers_strong

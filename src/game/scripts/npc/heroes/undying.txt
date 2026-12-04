@@ -1,0 +1,147 @@
+"DOTAAbilities"
+{
+   	"undying_decay"
+	{
+		"ReduxFlags"                                                           "upgradeable"
+		"ReduxPerks"                                                           "drain | skillshot | undead"
+		"ReduxCost"                                                            "20"
+	}
+
+	"undying_soul_rip"
+	{
+		"ReduxFlags"                                                           "support"
+		"ReduxPerks"                                                           "support | drain | undead"
+	}
+
+	"undying_tombstone"
+	{
+		"ReduxFlags"                                                           "summon | wtfAutoBan"
+		"ReduxPerks"                                                           "summon_non_ult | undead"
+		"ReduxCost"                                                            "10"
+		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // trolling and lag
+	}
+
+	"undying_flesh_golem"
+	{
+		"ReduxPerks"                                                           "transformation | undead"
+	}
+
+	//=================================================================================================================
+	// Undying: Ceaseless Dirge (current Innate)
+	//=================================================================================================================
+	"undying_ceaseless_dirge"
+	{
+		"ReduxPerks"                                                           "undead"
+	}
+
+	//=================================================================================================================
+	// Undying: Tombstone Zombie Deathlust
+	//=================================================================================================================
+	"undying_tombstone_zombie_deathstrike"
+	{
+		"ReduxFlags"                                                           "attack_modifier | doNotRandom"
+		"ReduxPerks"                                                           "attack_modifier | undead"
+
+		"MaxLevel"                                                             "4"
+	}
+
+	//=================================================================================================================
+	// Undying: Zombie Bite (current shard)
+	//=================================================================================================================
+	"undying_bite"
+	{
+		"ReduxFlags"                                                           "instant_attacks | physical | silence"
+		"ReduxPerks"                                                           "physical | silence | undead"
+
+		"MaxLevel"                                                             "4"
+
+		"AbilityCooldown"                                                      "18 17 16 15"
+
+		"AbilityValues"
+		{
+			"bonus_attack_range"		"250"
+			"miss_distance"				"150"
+			"lunge_distance"			"250"
+			"lunge_duration"			"0.2"
+			"damage"					"90 160 230 300"
+			"zombie_duration"			"2 2.5 3 3.5"
+			"zombie_damage_reduction"	"40"
+			"zombie_slow"				"20 25 30 35"
+			"creep_zombie_duration"		"20"
+			"zombie_health"				"3"
+			"zombie_bonus_damage"
+			{
+				"special_bonus_unique_undying" "+20"
+			}
+		}
+	}
+
+	// talents
+	"special_bonus_unique_undying"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "undying_tombstone"
+	}
+
+	"special_bonus_unique_undying_2"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "undying_decay"
+	}
+
+	"special_bonus_unique_undying_3" // still exists, Tombstone On Death
+	{
+		"TalentRequiredAbility"                                                   "undying_tombstone"
+	}
+
+	"special_bonus_unique_undying_4"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "undying_flesh_golem"
+	}
+
+	"special_bonus_unique_undying_5"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "undying_tombstone"
+	}
+
+	"special_bonus_unique_undying_6"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "undying_soul_rip"
+	}
+
+	"special_bonus_unique_undying_7"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "undying_tombstone"
+	}
+
+	"special_bonus_unique_undying_8"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "undying_decay"
+	}
+}

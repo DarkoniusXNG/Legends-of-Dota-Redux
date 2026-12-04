@@ -22,7 +22,6 @@ require('stats_client')
 -- Custom Shop
 require('lib/playertables')
 require('lib/notifications')
--- require('panorama_shop')
 
 -- Misc functions for Angel Arena Black Star abilities/items
 require('lib/util_aabs')
@@ -39,8 +38,8 @@ require('ingame')
 function Precache(context)
     -- COMMENT THE BELOW OUT IF YOU DO NOT WANT TO COMPILE ASSETS
     if IsInToolsMode() then
-        local abilities = LoadKeyValues('scripts/npc/npc_abilities_custom.txt')
-        for ability,content in pairs(abilities) do
+        local abilities = util.absCustom
+        for ability, content in pairs(abilities) do
             if type(content) == "table" then
                 for block,val in pairs(content) do
                   if block == "precache" then
@@ -114,7 +113,7 @@ end
 -- Create the game mode when we activate
 function Activate()
     -- Print LoD version header
-    local versionNumber = "7.41.3"
+    local versionNumber = "7.42.1"
     print('\n\nDota 2 Redux is activating! (v'..versionNumber..')')
 
    -- Load specific modules

@@ -24,10 +24,8 @@
     	"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand"
 	}
 
-	"techies_mutually_assured_destruction" // current Innate
+	"techies_mutually_assured_destruction" // current Innate, shard upgrade is bugged sometimes (maybe only bugged for Techies?)
 	{
-		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE" // maybe it breaks with Aghanim Shard
-
 		"ReduxFlags"                                                           "mana | upgradeablewithshard"
 		"ReduxPerks"                                                           "scientific | trap | explosive"
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand"
@@ -91,10 +89,12 @@
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand"
 	}
 
-	"techies_focused_detonate" // old sub-ability for Remote Mines
+	"techies_focused_detonate" // sub-ability for M.A.D., bugged, sometimes does not appear even with a shard (maybe only bugged for Techies?)
 	{
 		"ReduxFlags"                                                           "doNotRandom"
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand"
+		
+		"Innate"                                                               "1"
 	}
 
 	"techies_stasis_trap"
@@ -161,21 +161,21 @@
 
 		"TalentRequiredAbility"                                                   "techies_sticky_bomb"
 	}
-	"special_bonus_unique_techies_3"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_techies_3"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "techies_land_mines"
-	}
+		// "TalentRequiredAbility"                                                   "techies_reactive_tazer"
+	// }
 	"special_bonus_unique_techies_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "techies_land_mines"
+		"TalentRequiredAbility"                                                   "techies_sticky_bomb"
 	}
 	"special_bonus_unique_techies_5"
 	{
@@ -184,5 +184,21 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "techies_suicide"
+	}
+	"special_bonus_unique_techies_6"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "techies_land_mines"
+	}
+	"special_bonus_unique_techies_tazer_duration"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "techies_reactive_tazer"
 	}
 }

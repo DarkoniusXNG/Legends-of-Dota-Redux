@@ -275,12 +275,8 @@ function isPatron(mutator_name) {
 	return false;
 }
 
-/*function openPatreon() {
-	$.DispatchEvent("ExternalBrowserGoToURL", "https://www.patreon.com/darklordabc");
-}*/
-
 function openDiscord() {
-	$.DispatchEvent("ExternalBrowserGoToURL", "https://discord.gg/ZFSjzWV");
+	$.DispatchEvent("ExternalBrowserGoToURL", "https://discord.gg/4C2vPYkY59");
 }
 
 // Focuses on nothing

@@ -9,7 +9,7 @@
 
 	"chen_zealot" // current Innate
 	{
-		"ReduxFlags"                                                           "summon | doNotRandom"
+		"ReduxFlags"                                                           "doNotRandom | semi_passive | summon"
 		"ReduxPerks"                                                           "summon_non_ult"
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand" // lag
 	}
@@ -69,6 +69,7 @@
 		"ReduxBans"                                                            "invoker_retro_betrayal"
 	}
 
+	// talents
 	"special_bonus_unique_chen_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -77,22 +78,25 @@
 
 		"TalentRequiredAbility"                                                   "chen_hand_of_god"
 	}
+
 	"special_bonus_unique_chen_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "chen_holy_persuasion"
+		"TalentRequiredAbility"                                                   "chen_zealot"
 	}
+
 	"special_bonus_unique_chen_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "chen_holy_persuasion"
+		"TalentRequiredAbility"                                                   "chen_zealot"
 	}
+
 	"special_bonus_unique_chen_8"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -101,6 +105,7 @@
 
 		"TalentRequiredAbility"                                                   "chen_penitence"
 	}
+
 	"special_bonus_unique_chen_11"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -109,6 +114,7 @@
 
 		"TalentRequiredAbility"                                                   "chen_penitence"
 	}
+
 	"special_bonus_unique_chen_12"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -117,6 +123,7 @@
 
 		"TalentRequiredAbility"                                                   "chen_hand_of_god"
 	}
+
 	"special_bonus_unique_chen_divine_favor_healing"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"

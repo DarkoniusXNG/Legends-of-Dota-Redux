@@ -27,6 +27,17 @@
 		"ReduxPerks"                                                           "transformation | undead"
 	}
 
+	"dazzle_nothl_projection_end"
+	{
+		"ReduxFlags"                                                           "doNotRandom"
+	}
+
+	"dazzle_through_the_realm"
+	{
+		"ReduxFlags"                                                           "doNotRandom | mobility"
+		"ReduxPerks"                                                           "mobility"
+	}
+
 	"dazzle_bad_juju"
 	{
 		"ReduxFlags"                                                           "cooldown"
@@ -64,7 +75,7 @@
 			}
 			"vision"
 			{
-				"value" "900"
+				"value" "800"
 			}
 			"armor_per_second"
 			{
@@ -72,7 +83,7 @@
 			}
 			"duration"
 			{
-				"value" "30"
+				"value" "24"
 			}
 		}
 	}
@@ -149,6 +160,7 @@
 		}
 	}
 
+	// talents
 	"special_bonus_unique_dazzle_1"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -157,6 +169,7 @@
 
 		"TalentRequiredAbility"                                                   "dazzle_poison_touch"
 	}
+
 	"special_bonus_unique_dazzle_2"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -165,6 +178,7 @@
 
 		"TalentRequiredAbility"                                                   "dazzle_shadow_wave"
 	}
+
 	"special_bonus_unique_dazzle_3"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -173,22 +187,25 @@
 
 		"TalentRequiredAbility"                                                   "dazzle_poison_touch"
 	}
-	"special_bonus_unique_dazzle_4"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "dazzle_innate_weave"
-	}
-	"special_bonus_unique_dazzle_poison_touch_attack_range_bonus"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_dazzle_4"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "dazzle_poison_touch"
-	}
+		// "TalentRequiredAbility"                                                   "dazzle_innate_weave"
+	// }
+
+	// "special_bonus_unique_dazzle_poison_touch_attack_range_bonus"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                   "dazzle_poison_touch"
+	// }
+
 	"special_bonus_unique_dazzle_shallow_grave_cooldown"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -197,12 +214,49 @@
 
 		"TalentRequiredAbility"                                                   "dazzle_shallow_grave"
 	}
-	"special_bonus_unique_dazzle_nothl_projection_duration"
+
+	// "special_bonus_unique_dazzle_nothl_projection_duration"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                   "dazzle_nothl_projection"
+	// }
+
+	"special_bonus_unique_dazzle_shallow_grave_duration"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "dazzle_shallow_grave"
+	}
+
+	"special_bonus_unique_dazzle_nothl_projection_cooldown"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "dazzle_nothl_projection"
+	}
+
+	"special_bonus_unique_dazzle_poison_touch_undispellable"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "dazzle_poison_touch"
+	}
+
+	"special_bonus_unique_dazzle_shadow_wave_cast_range"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "dazzle_shadow_wave"
 	}
 }

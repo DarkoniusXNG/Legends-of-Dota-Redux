@@ -16,21 +16,6 @@ if IsServer() then
   end
 end
 
-item_new_ability_bonus = class(gold_bonus)
-function item_new_ability_bonus:GetGold()
-	return 0
-end
-
-item_new_global_ability_bonus = class(gold_bonus)
-function item_new_global_ability_bonus:GetGold()
-  return 0
-end
-
-item_balanced_build_bonus = class(gold_bonus)
-function item_balanced_build_bonus:GetGold()
-  return 0
-end
-
 gold_bonus_modifier = {}
 
 if IsServer() then

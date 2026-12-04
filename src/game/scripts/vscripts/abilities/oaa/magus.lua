@@ -53,6 +53,7 @@ function modifier_magus_oaa:OnCreated()
     brewmaster_primal_split = 1,                         -- invulnerability
     centaur_mount = 1,                                   -- self grief
     chaos_knight_phantasm = 1,                           -- invulnerability and lag
+	chaos_knight_armageddons_flank_end = 1,              -- self grief
     chen_holy_persuasion = 1,                            -- instant kill, dominating every creep or hero on attack
     --chen_summon_convert = 1,                             -- self grief
     clinkz_death_pact = 1,                               -- instant kill
@@ -60,6 +61,7 @@ function modifier_magus_oaa:OnCreated()
     crystal_maiden_freezing_field_stop = 1,              -- self grief
     dark_willow_shadow_realm = 1,                        -- untargettable ranged hero, powerful
     dazzle_nothl_projection_end = 1,                     -- self grief
+    dazzle_through_the_realm = 1,                        -- self grief
     dazzle_shallow_grave = 1,                            -- invulnerability
     doom_bringer_devour = 1,                             -- instant kill, DOTA_UNIT_TARGET_TEAM_CUSTOM
     --doom_bringer_devour_lod = 1,                         -- instant kill (not able to target heroes in code)
@@ -97,6 +99,8 @@ function modifier_magus_oaa:OnCreated()
     lina_coconut_redux = 1,                              -- DOTA_UNIT_TARGET_TREE
     lina_grapefruit = 1,                                 -- DOTA_UNIT_TARGET_TREE
     lina_grapefruit_redux = 1,                           -- DOTA_UNIT_TARGET_TREE
+    meepo_divided_we_stand = 1,                          -- self grief
+    meepo_fling_release = 1,                             -- self grief
     meepo_megameepo_fling = 1,                           -- self grief
     meepo_petrify = 1,                                   -- invulnerability
     monkey_king_primal_spring = 1,                       -- breaks ability

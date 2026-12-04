@@ -68,7 +68,7 @@
 	}
 
 	//=================================================================================================================
-	// Naga Siren: Slippereen (Innate)
+	// Naga Siren: Eelskin (current Innate)
 	//=================================================================================================================
 	"naga_siren_eelskin"
 	{
@@ -131,7 +131,7 @@
 				"value"						"1600 1800 2000 2200" // AbilityCastRange + 200
 				"affected_by_aoe_increase"	"1"
 			}
-			"pull_strength"			
+			"pull_strength"
 			{
 				"value"												"200 250 300 350"
 				"special_bonus_unique_naga_siren_reel_in_speed"		"+125"
@@ -146,6 +146,21 @@
 
 		"ReduxFlags"					"doNotRandom | upgradeable"
 		"ReduxPerks"                	"enemymoving | water | channeled"
+	}
+	
+	//=================================================================================================================
+	// Naga Siren: Slithereen Cutlass (unknown)
+	//=================================================================================================================
+	"naga_siren_slithereen_cutlass"
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"                                                   "custom/npc_dota_hero_naga_siren_perk"
+
+		"MaxLevel"                                                             "1"
+		"Innate"                                                               "0"
+
+		"ReduxFlags"                                                           "doNotRandom"
+		"ReduxPerks"                                                           "water"
 	}
 
 	// Talents
@@ -167,14 +182,14 @@
 		"TalentRequiredAbility"                                                   "naga_siren_rip_tide"
 	}
 
-	"special_bonus_unique_naga_siren_3"
-	{
-		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"BaseClass"						"special_bonus_base"
+	// "special_bonus_unique_naga_siren_3"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "naga_siren_mirror_image"
-	}
+		// "TalentRequiredAbility"                                                   "naga_siren_mirror_image"
+	// }
 
 	"special_bonus_unique_naga_siren_4"
 	{
@@ -210,5 +225,14 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "naga_siren_reel_in"
+	}
+
+	"special_bonus_unique_naga_siren_eelskin_evasion"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "naga_siren_eelskin"
 	}
 }

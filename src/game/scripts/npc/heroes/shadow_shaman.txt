@@ -84,7 +84,7 @@
 
 		"ReduxFlags"                                                           "upgradeable | wtfAutoBan"
 		"ReduxPerks"                                                           "hex | illusion | transformation"
-		"ReduxFlags"                                                           "tinker_rearm" // invulnerability
+		"ReduxBans"                                                            "tinker_rearm" // invulnerability
 
 		"MaxLevel"						"4"
 

@@ -380,7 +380,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
                 local item = hero:GetItemInSlot(i)
 
                 -- Sprint is a item only for Slardar, do not replace
-                if item and item:GetName() ~= "item_sprint" then
+                if item then
                     items[i] = {
                         name = item:GetName(),
                         charges = item:GetCurrentCharges(),

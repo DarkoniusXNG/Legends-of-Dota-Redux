@@ -301,26 +301,28 @@ function Ingame:FilterExecuteOrder(filterTable)
 		end
 		local item_kvs = GetAbilityKeyValuesByName(shop_item_name)
 		local isNeutral = false
+        local isNeutralEnchantment = false
         if item_kvs then
-			local hasKey1 = item_kvs.ItemIsNeutralActiveDrop
+            local hasKey1 = item_kvs.ItemIsNeutralActiveDrop
 			local hasKey2 = item_kvs.ItemIsNeutralPassiveDrop
-			if hasKey1 then
-				isNeutral = tonumber(hasKey1) == 1
-			elseif hasKey2 then
-				isNeutral = tonumber(hasKey2) == 1
-			end
+            if hasKey2 then
+			    isNeutralEnchantment = tonumber(hasKey2) == 1
+            end
+            if hasKey1 then
+                isNeutral = tonumber(hasKey1) == 1 or isNeutralEnchantment
+            end
 		end
 
-		if isNeutral and OptionManager:GetOption('neutralItems') == 0 then
-			CustomGameEventManager:Send_ServerToPlayer(PlayerResource:GetPlayer(issuer), "display_custom_error", { message = "#you_cannot_buy_neutral_item" })
-			return false
+		if isNeutral then
+            if OptionManager:GetOption('neutralItems') == 0 then
+			    CustomGameEventManager:Send_ServerToPlayer(PlayerResource:GetPlayer(issuer), "display_custom_error", { message = "#lod_hud_error_cant_purchase_neutral_items" })
+			    return false
+            elseif isNeutralEnchantment then
+                CustomGameEventManager:Send_ServerToPlayer(PlayerResource:GetPlayer(issuer), "display_custom_error", { message = "#lod_hud_error_cant_purchase_neutral_enchantments" })
+                return false
+            end
 		end
     end
-
-    -- if units[1] and order_type == DOTA_UNIT_ORDER_SELL_ITEM and ability and not units[1]:IsIllusion() and not units[1]:IsTempestDouble() then
-    --     PanoramaShop:SellItem(units[1], ability)
-    --     return false
-    -- end
 
     if unit then
         if unit:IsRealHero() then
@@ -486,7 +488,7 @@ function Ingame:onStart()
             Convars:SetBool("dota_all_vision", false)
         end, 'disable_all_vision_fix', 5.2)
     end
-	
+
     -- secondary fix for randomly not getting skill points for levels 18-24
     -- the other method is inconsistant
     Timers:CreateTimer(function()
@@ -658,7 +660,11 @@ end
 
 -- Called every 0.1 second to check and convert consumable items into actual consumable items
 function Ingame:CheckConsumableItems()
-    local itemTable = LoadKeyValues('scripts/kv/consumable_items.kv')
+    -- Load the table only once to not reduce performance
+	if not self.ConsumableItemsTable then
+        self.ConsumableItemsTable = LoadKeyValues('scripts/kv/consumable_items.kv')
+    end
+
     local max_slot = DOTA_ITEM_SLOT_6
 
     for i = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
@@ -674,7 +680,7 @@ function Ingame:CheckConsumableItems()
                     local hItem = hero:GetItemInSlot(i)
                     if hItem then
                         local name = hItem:GetAbilityName()
-                        if itemTable[name] then
+                        if self.ConsumableItemsTable[name] then
                             hero:RemoveItem(hItem)
                             hero:AddItemByName(name .. "_consumable")
                             local item = hero:FindItemInInventory(name .. "_consumable")

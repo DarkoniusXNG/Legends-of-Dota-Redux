@@ -219,13 +219,10 @@ function SortPanelChildren(panel, sortFunc, compareFunc) {
 }
 function GetDotaHud() {
 	var p = $.GetContextPanel()
-	while (true) {
-		var parent = p.GetParent()
-		if (parent == null)
-			return p
-		else
-			p = parent
+	while(p.GetParent() != null) {
+        p = p.GetParent();
 	}
+	return p;
 }
 
 (function() {

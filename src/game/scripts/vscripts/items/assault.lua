@@ -138,7 +138,7 @@ function modifier_item_assault_lod_passive:GetModifierAttackSpeedBonus_Constant(
 end
 
 -- function modifier_item_assault_consumable:OnIntervalThink()
-  -- if not self:GetAbility() then 
+  -- if not self:GetAbility() then
     -- self:Destroy()
     -- return
   -- end
@@ -358,7 +358,7 @@ function modifier_item_assault_lod_aura_handler:DeclareFunctions()
 		MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS,
 		MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
 	}
-end 
+end
 
 function modifier_item_assault_lod_aura_handler:GetModifierPhysicalArmorBonus()
 	local caster = self:GetCaster()

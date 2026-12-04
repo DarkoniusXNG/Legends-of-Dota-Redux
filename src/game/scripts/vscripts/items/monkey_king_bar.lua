@@ -13,20 +13,7 @@ function item_monkey_king_bar_consumable:CastFilterResultTarget(target)
   if self:GetCaster() ~= target then
     return UF_FAIL_CUSTOM
   end
-  -- Check if the ability exists/can be given
-  if IsServer() then
-    local name = self:GetIntrinsicModifierName()
-    if not self:GetCaster():HasAbility("ability_consumable_item_container") then
-      local ab = self:GetCaster():AddAbility("ability_consumable_item_container")
-      ab:SetLevel(1)
-      ab:SetHidden(true)
-    end
-    local ab = self:GetCaster():FindAbilityByName("ability_consumable_item_container")
-    if not ab or ab[name] then
-      return UF_FAIL_CUSTOM
-    end
-    return UF_SUCCESS
-  end
+
   return UF_SUCCESS
 end
 
@@ -34,10 +21,7 @@ function item_monkey_king_bar_consumable:GetCustomCastErrorTarget(target)
   if self:GetCaster() ~= target then
     return "#consumable_items_only_self"
   end
-  local ab  = self:GetCaster():FindAbilityByName("ability_consumable_item_container")
-  if not ab then
-    return "#consumable_items_no_available_slot"
-  end
+
   local name = self:GetIntrinsicModifierName()
   if ab[name] then
     return "#consumable_items_already_consumed"
@@ -48,18 +32,7 @@ end
 function item_monkey_king_bar_consumable:ConsumeItem(hCaster)
   
   local name = self:GetIntrinsicModifierName()
-  if not self:GetCaster():HasAbility("ability_consumable_item_container") then
-    local ab = self:GetCaster():AddAbility("ability_consumable_item_container")
-    ab:SetLevel(1)
-    ab:SetHidden(true)
-  end
-  local ab = self:GetCaster():FindAbilityByName("ability_consumable_item_container")
-  if ab and not ab[name] then
-    hCaster:RemoveItem(self)
-    hCaster:RemoveModifierByName(name)
-    local modifier = hCaster:AddNewModifier(hCaster,ab,name,{})
-    ab[name] = true
-  end
+  
 end
 
 LinkLuaModifier("modifier_item_monkey_king_bar_consumable","items/monkey_king_bar.lua",LUA_MODIFIER_MOTION_NONE)

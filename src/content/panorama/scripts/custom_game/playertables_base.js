@@ -20,13 +20,12 @@ PlayerTables.GetAllTableValues = function(tableName) {
 		return JSON.parse(JSON.stringify(table));
 
 	return null;
+};
+
 PlayerTables.GetTableValue = function(tableName, keyName) {
 	var table = PT.tables[tableName];
 	if (!table)
 		return null;
-
-};
-
 
 	var val = table[keyName];
 
@@ -120,12 +119,8 @@ function SendPID() {
 		return;
 	}
 
-	GameEvents.SendCustomGameEventToServer("PlayerTables_Connected", {
-		pid: pid
-	});
+	GameEvents.SendCustomGameEventToServer("PlayerTables_Connected", {pid: pid});
 }
-
-
 
 function TableFullUpdate(msg) {
 	//$.Msg('TableFullUpdate -- ', msg);

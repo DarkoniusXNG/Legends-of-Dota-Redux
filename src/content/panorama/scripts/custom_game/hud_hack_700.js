@@ -1,8 +1,9 @@
 "use strict";
 $.$ = GameUI.CustomUIConfig().$;
 
+// GetDotaHud()
 var hud = $.GetContextPanel().GetParent();
-while(hud.id != "Hud")
+while(hud && hud.id !== 'Hud')
     hud = hud.GetParent();
 
 var styles = {
@@ -72,7 +73,7 @@ function hackHotkeys() {
     $.Schedule(0.5, hackHotkeys);
     var defaultLetters = ['Q', 'W', 'E', 'D', 'F', 'R'];
     for (var i = 0; i <= 5; i++) {
-        var ability = hud.FindChildTraverse("Ability"+i)
+        var ability = hud.FindChildTraverse("Ability"+i) // FindDotaHudElement
         if (ability && ability.FindChildTraverse("HotkeyText") && ability.FindChildTraverse("HotkeyText").text == 'R' && i != 5) {
             ability.FindChildTraverse("HotkeyText").text = defaultLetters[i];
         }
@@ -84,5 +85,5 @@ function hackHotkeys() {
     for(var selector of Object.keys(styles))
         $.$(selector).css(styles[selector]);
 
-    hackHotkeys();
+    // hackHotkeys();
 })();

@@ -42,32 +42,41 @@ if IsServer() then
 			return
 		end
 		local items = {
-			item_tpscroll = true,
-			item_faerie_fire = true,
-			item_flask = true,
-			item_clarity = true,
-			item_enchanted_mango = true,
-			item_tango = false, -- item cost is pretty high for the number of charges
-			item_tango_single = true,
+			--item_aghanims_shard = true, -- handled with OnModifierAdded
+			--item_aghanims_shard_roshan = true, -- handled with OnModifierAdded
 			item_bottle = false, -- can be used infinitely in fountain
-			item_tome_of_knowledge = true,
-			item_famango = 150,
-			item_great_famango = 450, -- 3 x item_famango
-			item_greater_famango = 900, -- 2 x item_great_famango
-			item_royale_with_cheese = 3700, -- 3 x item_greater_famango + 1 x item_cheese
 			item_cheese = true,
-			item_refresher_shard = true,
-			item_royal_jelly = false, -- item cost is pretty high and infinite charges
+			item_clarity = true,
+			item_companion_consumable = true, -- Extra Life
+			item_dust = true,
 			item_elixer = 100,
-			item_greater_faerie_fire = 100,
-			item_tome_of_aghanim = 300,
+			item_enchanted_mango = true,
+			item_faerie_fire = true,
+			item_famango = 150,
+			item_flask = true,
+			item_foragers_health = 100,
+			item_foragers_mana = 100,
+			item_foragers_stats = 100,
 			item_fusion_rune = 600,
+			item_great_famango = 450, -- 3 x item_famango
+			item_greater_faerie_fire = 100,
+			item_greater_famango = 900, -- 2 x item_great_famango
+			item_horn_of_battle = 1400,
+			item_horn_of_battle_greater = 1400,
+			item_moon_shard = true,
+			item_refresher_shard = true,
+			item_roshans_banner = 1000,
+			item_royal_jelly = false, -- item cost is pretty high and infinite charges
+			item_royale_with_cheese = 3700, -- 3 x item_greater_famango + 1 x item_cheese
+			item_smoke_of_deceit = true,
+			item_tango = 30, -- real item cost (90) is pretty high for the number of charges (3)
+			item_tango_single = true,
+			item_tome_of_aghanim = 300,
+			item_tome_of_knowledge = true,
+			item_tpscroll = true,
 			item_ultimate_scepter = true,
 			--item_ultimate_scepter_2 = true, -- doesn't work
 			item_ultimate_scepter_roshan = true,
-			item_moon_shard = true,
-			--item_aghanims_shard = true, -- handled with OnModifierAdded
-			--item_aghanims_shard_roshan = true, -- handled with OnModifierAdded
 		}
 
 		if ability:IsItem() then
@@ -75,7 +84,7 @@ if IsServer() then
 			local cost = 0
 			if items[name] then
 				cost = GetItemCost(name)
-				if cost < 10 and items[name] ~= true and type(items[name]) == "number" then
+				if (cost < 10 or items[name] ~= true) and type(items[name]) == "number" then
 					cost = items[name]
 				end
 			elseif string.find(name, "consumable") then

@@ -306,7 +306,6 @@ local item_builds = {
 		"item_blink",
 		"item_yasha_and_kaya",
 		"item_ultimate_scepter",
-		"item_revenants_brooch",
 		"item_platemail",
 	},
 	npc_dota_hero_skeleton_king = { -- rightclick carry
@@ -437,7 +436,7 @@ local upgrade_map = {
 	item_blink = "item_overwhelming_blink",
 	item_cyclone = "item_wind_waker",
 	item_demon_edge = "item_monkey_king_bar",
-	item_dragon_lance = "item_hurricane_pike",
+	--item_dragon_lance = "item_hurricane_pike", -- it can upgrade into multiple things
 	item_eagle = "item_butterfly",
 	item_echo_sabre = "item_harpoon",
 	item_ghost = "item_ethereal_blade",
@@ -451,8 +450,8 @@ local upgrade_map = {
 	item_mystic_staff = "item_sheepstick",
 	item_orchid = "item_bloodthorn",
 	item_pavise = "item_solar_crest",
-	--item_phase_boots = "item_travel_boots_2",
-	item_phylactery = "item_angels_demise",
+	--item_phase_boots = "item_berserkers_sabatons",
+	item_phylactery = "item_caduceus",
 	item_platemail = "item_shivas_guard",
 	--item_power_treads = "item_travel_boots_2",
 	item_reaver = "item_heart",
@@ -524,7 +523,6 @@ local items_to_sell = {
 	--item_mithril_hammer = 1,
 	--item_ogre_axe = 1,
 	--item_quelling_blade = 1,
-	--item_recipe_angels_demise = 1,
 	--item_recipe_arcane_boots = 1,
 	--item_recipe_armlet = 1,
 	--item_recipe_guardian_greaves = 1, -- uncomment if vanilla bots
@@ -566,7 +564,6 @@ local junk_to_sell = {
 	--item_mithril_hammer = 1,
 	--item_ogre_axe = 1,
 	item_quelling_blade = 1,
-	--item_recipe_angels_demise = 1,
 	--item_recipe_arcane_boots = 1,
 	--item_recipe_armlet = 1,
 	--item_ring_of_basilius = 1,
@@ -574,10 +571,7 @@ local junk_to_sell = {
 	--item_staff_of_wizardry = 1,
 	--item_tiara_of_selemene = 1,
 	item_dagon_5 = 1, -- good in the early game only
-	--item_meteor_hammer = 1,
-	--item_eternal_shroud = 1,
 	--item_silver_edge = 1,
-	item_helm_of_the_overlord = 1, -- good in the early game only
 	item_falcon_blade = 1, -- good in the early game only
 	item_radiance = 1, -- good in the early game only
 }
@@ -586,18 +580,20 @@ local duplicates = {
 	item_abyssal_blade = 1,
 	item_aeon_disk = 1,
 	item_aether_lens = 1,
-	item_angels_demise = 1,
 	item_arcane_blink = 1,
 	item_arcane_boots = 1,
 	item_armlet = 1,
 	item_assault = 1,
 	item_basher = 1,
+	item_berserkers_sabatons = 1,
 	item_black_king_bar = 1,
 	item_blade_mail = 1,
 	item_blink = 1,
+	item_bloodslinger = 1,
 	item_bloodstone = 1,
 	item_bloodthorn = 1,
 	item_boots_of_bearing = 1,
+	item_caduceus = 1,
 	item_consecrated_wraps = 1,
 	item_crellas_crozier = 1,
 	item_crimson_guard = 1,
@@ -609,7 +605,6 @@ local duplicates = {
 	item_disperser = 1,
 	item_dragon_lance = 1,
 	item_echo_sabre = 1,
-	--item_eternal_shroud = 1,
 	item_ethereal_blade = 1,
 	item_force_staff = 1,
 	item_ghost = 1,
@@ -645,7 +640,8 @@ local duplicates = {
 	item_power_treads = 1,
 	item_radiance = 1,
 	item_refresher = 1,
-	item_revenants_brooch = 1,
+	--item_revenants_brooch = 1,
+	item_ristuls_devotion = 1,
 	item_rod_of_atos = 1,
 	item_sange = 1,
 	item_sange_and_yasha = 1,
@@ -654,9 +650,11 @@ local duplicates = {
 	item_shivas_guard = 1,
 	item_silver_edge = 1, -- comment this if added to forbidden lists
 	item_skadi = 1,
+	item_skypiercer = 1,
 	item_solar_crest = 1,
 	item_sphere = 1,
 	item_spirit_vessel = 1,
+	item_starforge = 1, -- comment this if added to forbidden lists
 	item_swift_blink = 1,
 	item_tranquil_boots = 1,
 	item_travel_boots = 1,
@@ -673,7 +671,7 @@ local duplicates = {
 }
 
 local forbidden_melee = {
-	item_dragon_lance = 1,
+	--item_dragon_lance = 1,
 	item_hurricane_pike = 1,
 	item_hydras_breath = 1,
 	item_manta = 1, -- lags
@@ -710,12 +708,13 @@ local forbidden_rightclick_carry = {
 	item_aeon_disk = 1,
 	item_aether_lens = 1,
 	item_blade_mail = 1,
+	item_bloodslinger = 1,
 	item_bloodstone = 1,
+	item_caduceus = 1,
 	item_consecrated_wraps = 1,
 	item_crellas_crozier = 1,
 	item_crimson_guard = 1,
 	item_cyclone = 1,
-	--item_eternal_shroud = 1,
 	item_ethereal_blade = 1,
 	item_ghost = 1,
 	item_glimmer_cape = 1,
@@ -758,6 +757,7 @@ local forbidden_support = {
 	item_armlet = 1,
 	item_assault = 1,
 	item_basher = 1,
+	item_berserkers_sabatons = 1,
 	item_butterfly = 1,
 	item_crimson_guard = 1,
 	item_desolator = 1,
@@ -766,10 +766,10 @@ local forbidden_support = {
 	item_disperser = 1,
 	item_dragon_lance = 1,
 	item_echo_sabre = 1,
-	--item_eternal_shroud = 1,
 	item_greater_crit = 1,
 	item_harpoon = 1,
 	item_heart = 1,
+	item_hurricane_pike = 1,
 	item_hydras_breath = 1,
 	item_invis_sword = 1,
 	item_lesser_crit = 1,
@@ -781,7 +781,8 @@ local forbidden_support = {
 	item_phase_boots = 1,
 	item_power_treads = 1,
 	item_radiance = 1,
-	item_revenants_brooch = 1,
+	item_recipe_hurricane_pike = 1,
+	--item_revenants_brooch = 1,
 	item_sange_and_yasha = 1,
 	item_satanic = 1,
 	item_skadi = 1,
@@ -810,6 +811,7 @@ local supports = {
 local forbidden_casters = {
 	item_armlet = 1,
 	--item_assault = 1,
+	item_berserkers_sabatons = 1,
 	item_butterfly = 1,
 	item_desolator = 1,
 	item_devastator = 1,
@@ -1114,33 +1116,57 @@ end
 function modifier_bot_lod_redux:DeclareFunctions()
   return {
     MODIFIER_EVENT_ON_RESPAWN,
+	--MODIFIER_EVENT_ON_ORDER,
   }
 end
 
 if IsServer() then
-  function modifier_bot_lod_redux:OnRespawn(event)
-    local parent = self:GetParent()
-    local unit = event.unit
-    if unit ~= parent then
-      return
-    end
-    -- Grant gold and xp to bots when they respawn (or on death)
-    local gold = 0
-    local xp = 0
-    if self.difficulty == 5 then
-      if parent:HasModifier("modifier_unfairbot") then
-        gold = math.floor(600 * self.goldModifier / 100)
-        xp = math.floor(600 * self.expModifier / 100)
-      else
-        gold = math.floor(RandomInt(150, 600) * self.goldModifier / 100)
-        xp = math.floor(RandomInt(150, 600) * self.expModifier / 100)
-      end
-    elseif self.difficulty <= 4 then
-      gold = math.floor(self.difficulty * 150 * self.goldModifier / 100)
-      xp = math.floor(self.difficulty * 150 * self.expModifier / 100)
-    end
-    parent:ModifyGold(gold, true, DOTA_ModifyGold_Unspecified)
-    parent:AddExperience(xp, DOTA_ModifyXP_Unspecified, false, false)
-    self:OnIntervalThink()
-  end
+	function modifier_bot_lod_redux:OnRespawn(event)
+		local parent = self:GetParent()
+		local unit = event.unit
+		if unit ~= parent then
+			return
+		end
+		-- Grant gold and xp to bots when they respawn (or on death)
+		local gold = 0
+		local xp = 0
+		if self.difficulty == 5 then
+			if parent:HasModifier("modifier_unfairbot") then
+				gold = math.floor(600 * self.goldModifier / 100)
+				xp = math.floor(600 * self.expModifier / 100)
+			else
+				gold = math.floor(RandomInt(150, 600) * self.goldModifier / 100)
+				xp = math.floor(RandomInt(150, 600) * self.expModifier / 100)
+			end
+		elseif self.difficulty <= 4 then
+			gold = math.floor(self.difficulty * 150 * self.goldModifier / 100)
+			xp = math.floor(self.difficulty * 150 * self.expModifier / 100)
+		end
+		parent:ModifyGold(gold, true, DOTA_ModifyGold_Unspecified)
+		parent:AddExperience(xp, DOTA_ModifyXP_Unspecified, false, false)
+		self:OnIntervalThink()
+	end
+	
+	function modifier_bot_lod_redux:OnOrder(event) -- does not work
+		local parent = self:GetParent()
+		local unit = event.unit
+		if unit ~= parent then
+			return
+		end
+		if event.order_type == DOTA_UNIT_ORDER_ATTACK_TARGET then
+			local target = event.target
+			if target then
+				if target.GetUnitName then
+					if target:GetUnitName() == "npc_dota_watch_tower" or target:GetUnitName() == "npc_dota_lantern" then
+						ExecuteOrderFromTable({
+							UnitIndex = parent:GetEntityIndex(),
+							OrderType = DOTA_UNIT_ORDER_INTERACT_WITH_TARGET,
+							TargetIndex = target:GetEntityIndex(),
+							Queue = false,
+						})
+					end
+				end
+			end
+		end
+	end
 end
