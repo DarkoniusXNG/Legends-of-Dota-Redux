@@ -889,6 +889,155 @@ function GetValueChangedByBuffAmplification(value, victim, caster, ability)
 	end
 end
 
+-- Lifesteal for physical attacks, doesn't work for non-physical dmg
+function NormalLifestealCustom(event, ability, lifesteal_percent, creep_penalty, works_on_reflected_dmg)
+	local attacker = event.attacker
+	local dmg_type = event.damage_type
+	local dmg_flags = event.damage_flags
+	local victim = event.unit
+	local damage = event.damage
+
+	-- Ignore magical and pure dmg
+	if dmg_type ~= DAMAGE_TYPE_PHYSICAL then
+		return
+	end
+
+	-- Ignore damage that has the no-reflect flag
+	if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_REFLECTION) > 0 then
+		if not works_on_reflected_dmg then
+			return
+		end
+	end
+
+	-- Ignore damage with HP removal flag
+	if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_HPLOSS) > 0 then
+		return
+	end
+
+	if event.inflictor then
+		--print("NormalLifestealCustom: inflictor is "..event.inflictor:GetAbilityName().." for attacker "..attacker:GetUnitName())
+		local forbidden_inflictors = {
+			gyrocopter_flak_cannon = true,
+			luna_moon_glaive = true,
+		}
+		if forbidden_inflictors[event.inflictor:GetAbilityName()] then
+			return
+		end
+	end
+
+	-- Change lifesteal locally only
+	local lifesteal = lifesteal_percent
+
+	-- Reduce lifesteal percent when calculating lifesteal against illusions because they receive more dmg
+	if victim:IsIllusion() and not victim:IsStrongIllusionCustom() then
+		lifesteal = lifesteal / 2
+	end
+
+	-- Reduce lifesteal against creeps by creep_penalty
+	if creep_penalty and victim:IsCreep() and not victim:IsRoshanCustom() and not victim:IsCreepHero() then
+		lifesteal = lifesteal * (100 - creep_penalty) * 0.01
+	end
+
+	local health_restore = damage * lifesteal * 0.01
+
+	if health_restore > 0 then
+		-- Apply lifesteal
+		attacker:HealWithParams(health_restore, ability, true, true, attacker, false)
+
+		-- Lifesteal particle
+		local particle = ParticleManager:CreateParticle("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
+		ParticleManager:ReleaseParticleIndex(particle)
+
+		return true
+	else
+		print("NormalLifestealCustom called with 0% lifesteal or 100%+ creep penalty.")
+		return false
+	end
+end
+
+-- Spell lifesteal and lifesteal for magical attacks, doesn't work for pure dmg unless specified
+function SpellLifestealCustom(event, ability, spell_lifesteal_percent, creep_penalty, works_for_all_dmg_types, works_on_reflected_dmg)
+	local attacker = event.attacker
+	local dmg_type = event.damage_type
+	local dmg_flags = event.damage_flags
+	local victim = event.unit
+	local damage = event.damage
+
+	-- Ignore damage with HP removal flag
+	if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_HPLOSS) > 0 then
+		return
+	end
+
+	local succubus = attacker:FindAbilityByName("queenofpain_succubus")
+	local isSuccubus = succubus and succubus:GetLevel() > 0
+	local spellLifestealReflected = works_on_reflected_dmg
+	if isSuccubus then
+		spellLifestealReflected = succubus:GetSpecialValueFor("lifesteal_reflected") == 1
+	end
+
+	-- Ignore pure damage
+	if not works_for_all_dmg_types then
+		if dmg_type == DAMAGE_TYPE_PURE then
+			if not isSuccubus then
+				return
+			end
+		end
+	end
+
+	-- Ignore damage that has the no-reflect flag
+	if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_REFLECTION) > 0 then
+		-- Bondage spell lifesteal for reflected dmg only works if dmg is magical or pure
+		if dmg_type ~= DAMAGE_TYPE_MAGICAL and dmg_type ~= DAMAGE_TYPE_PURE then
+			return
+		end
+		if not spellLifestealReflected then
+			return
+		end
+	end
+
+	-- Ignore damage that has the no-spell-lifesteal flag
+	if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_NO_SPELL_LIFESTEAL) > 0 then
+		-- Bondage spell lifesteal for reflected dmg only works if dmg is magical or pure
+		if dmg_type ~= DAMAGE_TYPE_MAGICAL and dmg_type ~= DAMAGE_TYPE_PURE then
+			return
+		end
+		if not spellLifestealReflected then
+			return
+		end
+	end
+
+	-- Ignore damage with no-spell-amplification flag
+	-- if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION) > 0 then
+		-- return
+	-- end
+
+	-- Change spell lifesteal locally only
+	local spell_lifesteal = spell_lifesteal_percent
+
+	-- Reduce spell lifesteal against creeps and illusions by creep_penalty
+	if victim and not victim:IsNull() then -- safeguard for errors
+		if creep_penalty and ((victim:IsIllusion() and not victim:IsStrongIllusionCustom()) or (victim:IsCreep() and not victim:IsRoshanCustom() and not victim:IsCreepHero())) then
+			spell_lifesteal = spell_lifesteal * (100 - creep_penalty) * 0.01
+		end
+	end
+
+	local health_restore = damage * spell_lifesteal * 0.01
+
+	if health_restore > 0 then
+		-- Apply spell lifesteal
+		attacker:HealWithParams(health_restore, ability, false, true, attacker, true)
+
+		-- Spell lifesteal particle
+		local particle = ParticleManager:CreateParticle("particles/items3_fx/octarine_core_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
+		ParticleManager:SetParticleControl(particle, 0, attacker:GetAbsOrigin())
+		ParticleManager:ReleaseParticleIndex(particle)
+
+		return true
+	else
+		print("SpellLifestealCustom called with 0% spell lifesteal or 100%+ creep penalty.")
+		return false
+	end
+end
 
 (function()
     util.abilityKVs = LoadKeyValues('scripts/npc/npc_abilities.txt')

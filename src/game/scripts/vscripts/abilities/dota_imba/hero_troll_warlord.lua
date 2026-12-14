@@ -1108,7 +1108,6 @@ function modifier_imba_battle_trance_720:DeclareFunctions()
 		MODIFIER_PROPERTY_MIN_HEALTH,
 		MODIFIER_PROPERTY_TOOLTIP, -- for the lifesteal
 		MODIFIER_PROPERTY_BASE_ATTACK_TIME_CONSTANT,
-		-- elfansoer: fix lifesteal not working due to missing custom library
 		MODIFIER_EVENT_ON_TAKEDAMAGE,
 		MODIFIER_EVENT_ON_ABILITY_FULLY_CAST,
 		MODIFIER_PROPERTY_DISABLE_AUTOATTACK,
@@ -1125,10 +1124,6 @@ if IsServer() then
 
 		-- Check if attacker exists
 		if not attacker or attacker:IsNull() then
-			return
-		end
-
-		if parent:IsIllusion() then
 			return
 		end
 
@@ -1157,7 +1152,12 @@ if IsServer() then
 			return
 		end
 
-		-- Don't affect buildings, wards and invulnerable units.
+		-- Buildings and wards can't lifesteal
+		if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+			return
+		end
+
+		-- Lifesteal should not work against buildings, wards and invulnerable units.
 		if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
 			return
 		end
@@ -1167,8 +1167,8 @@ if IsServer() then
 			return
 		end
 
-		-- Normal lifesteal should not work for spells and magic damage attacks
-		if event.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK or event.damage_type ~= DAMAGE_TYPE_PHYSICAL or event.inflictor then
+		-- Normal lifesteal should not work for spells (and magical attacks)
+		if event.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then
 			return
 		end
 
@@ -1176,34 +1176,20 @@ if IsServer() then
 			self.lifesteal_penalty_against_creeps = 40
 		end
 
-		-- Calculate the lifesteal (heal) amount
-		local lifesteal_amount = 0
-		if damaged_unit:IsRealHero() or damaged_unit:IsStrongIllusionCustom() then
-			lifesteal_amount = damage * self.lifesteal / 100
-		else
-			-- Illusions are treated as creeps too
-			lifesteal_amount = damage * (self.lifesteal / 100) * (1 - self.lifesteal_penalty_against_creeps / 100)
-		end
-
-		if lifesteal_amount > 0 then
-			-- Normal Lifesteal
-			attacker:HealWithParams(lifesteal_amount, ability, true, true, attacker, false)
-			local particle2 = ParticleManager:CreateParticle("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
-			ParticleManager:ReleaseParticleIndex(particle2)
-		end
+		NormalLifestealCustom(event, ability, self.lifesteal, self.lifesteal_penalty_against_creeps, false)
 	end
-	
+
 	function modifier_imba_battle_trance_720:OnAbilityFullyCast(event)
 		local parent = self:GetParent()
 		local ability = self:GetAbility()
 		local cast_ability = event.ability
 		--local target = event.target
 		local caster = event.unit
-		
+
 		if not cast_ability or cast_ability:IsNull() or not caster or caster:IsNull() then
 			return
 		end
-		
+
 		-- Check if caster of the ability has this modifier
 		if caster ~= parent then
 			return

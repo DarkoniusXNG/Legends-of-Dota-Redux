@@ -244,13 +244,13 @@ function imba_pudge_meat_hook:OnOwnerDied()
 
 	-- Allow again to launch meat hook
 	self.launched = false
-	
+
 	-- Get rid of lingering modifiers for Rubick
 	if self:IsStolen() then
 		if self:GetCaster():HasModifier("modifier_imba_hook_sharp_stack") then
 			self:GetCaster():RemoveModifierByName("modifier_imba_hook_sharp_stack")
 		end
-		
+
 		if self:GetCaster():HasModifier("modifier_imba_hook_light_stack") then
 			self:GetCaster():RemoveModifierByName("modifier_imba_hook_light_stack")
 		end
@@ -322,7 +322,7 @@ function imba_pudge_meat_hook:OnSpellStart()
 	hook_dmg
 	hook_width
 	]]
-	
+
 	if not self:GetCaster().hook_pfx then
 		-- Elfansoer: fix hook particles not appearing
 		self:GetCaster().hook_pfx = "particles/units/heroes/hero_pudge/pudge_meathook.vpcf"
@@ -337,7 +337,7 @@ function imba_pudge_meat_hook:OnSpellStart()
 	ParticleManager:SetParticleControl(hook_particle, 3, vKillswitch)
 	ParticleManager:SetParticleControl(hook_particle, 4, Vector( 1, 0, 0 ) )
 	ParticleManager:SetParticleControl(hook_particle, 5, Vector( 0, 0, 0 ) )
-	
+
 	if self:GetCaster().hook_pfx == "particles/units/heroes/hero_pudge/pudge_meathook.vpcf" then
 		ParticleManager:SetParticleControlEnt(hook_particle, 7, self:GetCaster(), PATTACH_CUSTOMORIGIN, nil, self:GetCaster():GetOrigin(), true)
 	end
@@ -970,10 +970,10 @@ end
 function modifier_imba_pudge_flesh_heap_handler:OnDeath(params)
 	local caster = self:GetCaster()
 	local target = params.unit
-		
+
 	-- Checks to make sure death is an enemy hero
 	if target:IsRealHero() and caster:GetTeamNumber() ~= target:GetTeamNumber() then
-			
+
 		local flesh_heap_range = self:GetAbility():GetSpecialValueFor("range")
 		if flesh_heap_range == 0 then
 			flesh_heap_range = 2000
@@ -998,7 +998,7 @@ function modifier_imba_flesh_heap_stacks:RemoveOnDeath() return false end
 
 function modifier_imba_flesh_heap_stacks:OnCreated()
 	if IsServer() then
-		local ability = self:GetCaster():FindAbilityByName("imba_pudge_flesh_heap") 
+		local ability = self:GetCaster():FindAbilityByName("imba_pudge_flesh_heap")
 		if not self:GetCaster():HasModifier("modifier_imba_pudge_flesh_heap_handler") then
 			self:GetCaster():AddNewModifier(self:GetCaster(), ability, "modifier_imba_pudge_flesh_heap_handler", {})
 		end
@@ -1168,7 +1168,7 @@ function modifier_imba_dismember:OnCreated()
 	if IsServer() then
 		-- Add the pull towards modifier
 		self:GetParent():AddNewModifier(self:GetCaster(), self:GetAbility(), "modifier_imba_pudge_dismember_pull", {})
-	
+
 		self:GetParent():StartGesture(ACT_DOTA_DISABLED)
 	end
 end
@@ -1206,7 +1206,7 @@ function modifier_imba_dismember:OnDestroy()
 	if IsServer() then
 		parent:FadeGesture(ACT_DOTA_DISABLED)
 		caster:FadeGesture(ACT_DOTA_CHANNEL_ABILITY_4)
-		
+
 		-- Status Resistance compromise to make Pudge automatically attack the Dismember target on interrupt
 		if caster:IsChanneling() then
 			self:GetAbility():EndChannel(false)
@@ -1251,10 +1251,8 @@ if IsServer() then
 		local ability = self:GetAbility()
 		local attacker = event.attacker
 		local damaged_unit = event.unit
-		local dmg_flags = event.damage_flags
 		local damage = event.damage
 		local inflictor = event.inflictor
-		local dmg_type = event.damage_type
 
 		-- Check if attacker exists
 		if not attacker or attacker:IsNull() then
@@ -1281,8 +1279,8 @@ if IsServer() then
 			return
 		end
 
-		-- Buildings, wards and illusions can't lifesteal
-		if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() or attacker:IsIllusion() then
+		-- Buildings and wards can't spell lifesteal
+		if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
 			return
 		end
 
@@ -1291,58 +1289,7 @@ if IsServer() then
 			return
 		end
 
-		-- If there is no inflictor, damage is not dealt by a spell or item
-		if not inflictor or inflictor:IsNull() then
-			return
-		end
-
-		local succubus = attacker:FindAbilityByName("queenofpain_succubus")
-		local isSuccubus = succubus and succubus:GetLevel() > 0
-		local spellLifestealReflected = false
-		if isSuccubus then
-			spellLifestealReflected = succubus:GetSpecialValueFor("lifesteal_reflected") == 1
-		end
-
-		-- Ignore pure damage
-		if dmg_type == DAMAGE_TYPE_PURE then
-			if not isSuccubus then
-				return
-			end
-		end
-
-		-- Ignore damage that has the no-reflect flag
-		if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_REFLECTION) > 0 then
-			-- Bondage spell lifesteal for reflected dmg only works if dmg is magical or pure
-			if dmg_type ~= DAMAGE_TYPE_MAGICAL and dmg_type ~= DAMAGE_TYPE_PURE then
-				return
-			end
-			if not spellLifestealReflected then
-				return
-			end
-		end
-
-		-- Ignore damage that has the no-spell-lifesteal flag
-		if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_NO_SPELL_LIFESTEAL) > 0 then
-			-- Bondage spell lifesteal for reflected dmg only works if dmg is magical or pure
-			if dmg_type ~= DAMAGE_TYPE_MAGICAL and dmg_type ~= DAMAGE_TYPE_PURE then
-				return
-			end
-			if not spellLifestealReflected then
-				return
-			end
-		end
-
-		-- Ignore damage with HP removal flag
-		if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_HPLOSS) > 0 then
-			return
-		end
-
-		-- Ignore damage with no-spell-amplification flag
-		--if bit.band(dmg_flags, DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION) > 0 then
-			--return
-		--end
-
-		-- Don't heal while dead
+		-- Spell lifesteal should not work while dead
 		if not attacker:IsAlive() then
 			return
 		end
@@ -1352,27 +1299,26 @@ if IsServer() then
 			return
 		end
 
+		local spell_lifesteal_bool = false
+		if dmg_category == DOTA_DAMAGE_CATEGORY_ATTACK then
+			if event.damage_type ~= DAMAGE_TYPE_PHYSICAL and inflictor and not inflictor:IsNull() then
+				-- Magical attacks with inflictor; TODO: Magical attacks without inflictor
+				spell_lifesteal_bool = true
+			end
+		elseif dmg_category == DOTA_DAMAGE_CATEGORY_SPELL then
+			-- Spell damage
+			spell_lifesteal_bool = true
+		end
+
+		if not spell_lifesteal_bool then
+			return
+		end
+
 		if not self.spell_lifesteal_penalty_against_creeps then
 			self.spell_lifesteal_penalty_against_creeps = 80
 		end
 
-		-- Calculate the lifesteal (heal) amount
-		local spell_lifesteal_amount = 0
-		if damaged_unit:IsRealHero() or damaged_unit:IsStrongIllusionCustom() then
-			spell_lifesteal_amount = damage * self.spell_lifesteal / 100
-		else
-			-- Illusions are treated as creeps too
-			spell_lifesteal_amount = damage * (self.spell_lifesteal / 100) * (1 - self.spell_lifesteal_penalty_against_creeps / 100)
-		end
-
-		-- Particle and spell lifesteal
-		if spell_lifesteal_amount > 0 then
-			-- Spell Lifesteal
-			attacker:HealWithParams(spell_lifesteal_amount, ability, false, true, attacker, true)
-			local particle1 = ParticleManager:CreateParticle("particles/items3_fx/octarine_core_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
-			ParticleManager:SetParticleControl(particle1, 0, attacker:GetAbsOrigin())
-			ParticleManager:ReleaseParticleIndex(particle1)
-		end
+		SpellLifestealCustom(event, ability, self.spell_lifesteal, self.spell_lifesteal_penalty_against_creeps, false, false)
 	end
 end
 
@@ -1418,16 +1364,16 @@ modifier_imba_pudge_dismember_pull = class({})
 
 function modifier_imba_pudge_dismember_pull:OnCreated(params)
 	if not IsServer() then return end
-	
+
 	self.ability				= self:GetAbility()
 	self.caster					= self:GetCaster()
 	self.parent					= self:GetParent()
-	
+
 	-- AbilitySpecials
 	self.pull_units_per_second		= self.ability:GetSpecialValueFor("pull_units_per_second")
 	self.pull_distance_limit		= self.ability:GetSpecialValueFor("pull_distance_limit")
 
-	if self:ApplyHorizontalMotionController() == false then 
+	if self:ApplyHorizontalMotionController() == false then
 		self:Destroy()
 		return
 	end
@@ -1437,7 +1383,7 @@ function modifier_imba_pudge_dismember_pull:UpdateHorizontalMotion( me, dt )
 	if not IsServer() then return end
 
 	local distance = self.caster:GetOrigin() - me:GetOrigin()
-	
+
 	-- Check to see if the victim is farther than the minimum distance or not and is actually being Dismembered
 	if distance:Length2D() > self.pull_distance_limit and self.parent:HasModifier("modifier_imba_dismember") then
 		-- Pull victim towards Pudge
@@ -1450,7 +1396,7 @@ end
 
 function modifier_imba_pudge_dismember_pull:OnDestroy()
 	if not IsServer() then return end
-	
+
 	self.parent:RemoveHorizontalMotionController( self )
 end
 
@@ -1460,17 +1406,17 @@ function UpdateHookStacks(caster)
 	-- Jank exception for Morphling
 	if not caster:FindAbilityByName("imba_pudge_meat_hook") then
 		local pudge = Entities:FindAllByName("npc_dota_hero_pudge")
-		for _, main_hero in pairs(pudge) do			
+		for _, main_hero in pairs(pudge) do
 			local borrowed_stacks = main_hero:FindAbilityByName("imba_pudge_meat_hook"):GetSpecialValueFor("hook_stacks")
-			
+
 			if main_hero:HasScepter() then
 				stacks = main_hero:FindAbilityByName("imba_pudge_meat_hook"):GetSpecialValueFor("hook_stacks") + main_hero:FindAbilityByName("imba_pudge_meat_hook"):GetSpecialValueFor("scepter_hook_stacks")
 			end
-		
+
 			return borrowed_stacks
 		end
 	end
-	
+
 	local stacks = caster:FindAbilityByName("imba_pudge_meat_hook"):GetSpecialValueFor("hook_stacks")
 
 	if caster:HasScepter() then

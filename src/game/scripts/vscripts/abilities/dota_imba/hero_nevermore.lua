@@ -44,7 +44,7 @@ local function IsGinger(unit)
 			return true
 		end
 	end
-	
+
 	return false
 end
 
@@ -363,7 +363,7 @@ function imba_nevermore_shadowraze_far:OnSpellStart()
 
 	--if level_of_ability >= 6 then
 	if level_of_ability >= 3 then
-	
+
 		-- Create a third raze with its values, behind the caster
 		local back_direction = (main_raze_point - caster:GetAbsOrigin()):Normalized()
 		local level_6_raze_point = caster:GetAbsOrigin() + back_direction * level_6_raze_distance
@@ -376,7 +376,7 @@ function imba_nevermore_shadowraze_far:OnSpellStart()
 
 	--if level_of_ability == 7 then
 	if level_of_ability == 4 then
-	
+
 		-- Create the last raze at the far end
 		local level_7_raze_point = caster:GetAbsOrigin() + caster:GetForwardVector() * level_7_raze_distance
 		local lvl_7_raze_hit_hero = CastShadowRazeOnPoint(caster, ability, level_7_raze_point, level_7_raze_radius)
@@ -394,7 +394,7 @@ end
 -- Shadowraze Handlers --
 -------------------------
 
---Return a boolean if the caster has the Soul Harvest modifier: True if the raze hit an enemy hero, false otherwise. 
+--Return a boolean if the caster has the Soul Harvest modifier: True if the raze hit an enemy hero, false otherwise.
 --Return nil if the caster doesn't have the modifier.
 function CastShadowRazeOnPoint(caster, ability, point, radius)
 	-- Ability properties
@@ -491,11 +491,11 @@ function CastShadowRazeOnPoint(caster, ability, point, radius)
 			modifier_combo_handler:IncrementStackCount()
 			modifier_combo_handler:ForceRefresh()
 		end
-	
+
 		-- Check if the raze has hit an enemy hero for Soul Frenzy
 		if caster:HasModifier(modifier_harvest) then
 			for _,enemy in pairs(enemies) do
-				if enemy:IsRealHero() then	
+				if enemy:IsRealHero() then
 					return true
 				end
 			end
@@ -518,22 +518,22 @@ function ApplyShadowRazeDamage(caster, ability, enemy)
 	local soul_projectile_speed = ability:GetSpecialValueFor("soul_projectile_speed")
 	local stack_bonus_damage = ability:GetSpecialValueFor("stack_bonus_damage")
 	local duration = ability:GetSpecialValueFor("duration")
-	
+
 	-- Add stacking Shadowraze damage
 	local debuff_boost = 0
-		
+
 	if enemy:HasModifier(modifier_debuff) then
 		debuff_boost	= stack_bonus_damage * enemy:FindModifierByName(modifier_debuff):GetStackCount()
 		damage 			= damage + debuff_boost
 	end
-	
-	-- If the caster has Necromastery souls, increase the damage of Shadowraze and steal a soul    
+
+	-- If the caster has Necromastery souls, increase the damage of Shadowraze and steal a soul
 	if caster:HasModifier(modifier_souls) then
 		local stacks = caster:GetModifierStackCount(modifier_souls, caster)
 
 		-- Talent: Necromastery soul grant additional damage (REMOVED)
 	   -- damage_per_soul = damage_per_soul + caster:FindTalentValue("special_bonus_imba_nevermore_8")
-	   
+
 		-- Adjust damage
 		damage = damage + (stacks * damage_per_soul) + debuff_boost
 
@@ -575,13 +575,13 @@ function ApplyShadowRazeDamage(caster, ability, enemy)
 						ability = ability
 						}
 
-	local actualy_damage = ApplyDamage(damageTable)    
-	
+	local actualy_damage = ApplyDamage(damageTable)
+
 	-- Apply a debuff stack that causes shadowrazes to do more damage
 	if not enemy:HasModifier(modifier_debuff) then
 		enemy:AddNewModifier(caster, ability, modifier_debuff, {duration = duration})
 	end
-	
+
 	local modifier_debuff_counter = enemy:FindModifierByName(modifier_debuff)
 	if modifier_debuff_counter then
 		modifier_debuff_counter:IncrementStackCount()
@@ -833,7 +833,7 @@ function imba_nevermore_necromastery:GetManaCost(level)
 end
 
 function imba_nevermore_necromastery:GetCooldown(level)
-	
+
 	local cooldown = self:GetCaster():FindTalentValue("special_bonus_imba_nevermore_2", "cooldown")
 
 	return cooldown
@@ -993,10 +993,10 @@ function modifier_imba_necromastery_souls:OnIntervalThink()
 
 	   -- print(self.max_souls)
 	  --  print(self.total_max_souls)
-		
-		-- Check if the souls cap is correct and reset it in case it's wrong 
+
+		-- Check if the souls cap is correct and reset it in case it's wrong
 		--(happens with a bug that reset the extra max souls cap from talent #3 on death and when dropping/selling aghanim scepter)
-		
+
 		if self.caster:HasTalent("special_bonus_imba_nevermore_3") then
 			if self.total_max_souls ~= self.max_souls + self.ability.hero_killed then
 				self.total_max_souls = self.max_souls + self.ability.hero_killed
@@ -1115,29 +1115,20 @@ function modifier_imba_necromastery_souls:OnAttackLanded(keys)
 			-- #4 Talent: Souls now also grant lifesteal, only from enemies creeps or heroes
 			if self.caster:HasTalent("special_bonus_imba_nevermore_4") then
 				if target:GetTeamNumber() ~= self.caster:GetTeamNumber() and target:IsCreep() or target:IsHero() then
-					local particle_lifesteal = "particles/generic_gameplay/generic_lifesteal.vpcf"
+					-- Calculate lifesteal percentage
+					local stacks = self:GetStackCount()
+					local lifesteal_per_soul = self.caster:FindTalentValue("special_bonus_imba_nevermore_4")
+					local lifesteal = lifesteal_per_soul * stacks
 
-					if self.caster:IsRealHero() then
+					local lifesteal_event = {
+						attacker = self.caster,
+						damage_type = DAMAGE_TYPE_PHYSICAL,
+						damage_flags = DOTA_DAMAGE_FLAG_BYPASSES_PHYSICAL_BLOCK,
+						unit = target,
+						damage = keys.damage,
+					}
 
-						local damage = keys.damage
-						local stacks = self:GetStackCount()
-						local lifesteal_per_soul = self.caster:FindTalentValue("special_bonus_imba_nevermore_4")
-
-						-- Calculate lifesteal percentage
-						local lifesteal = lifesteal_per_soul * stacks
-
-						-- Heal the caster for a percentage of damage dealt
-						local heal_amount = damage * lifesteal * 0.01
-						self.caster:Heal(heal_amount, self.caster)
-
-						-- Add lifesteal effect
-						local particle_lifesteal_fx = ParticleManager:CreateParticle(particle_lifesteal, PATTACH_ABSORIGIN_FOLLOW, self.caster)
-						ParticleManager:SetParticleControl(particle_lifesteal_fx, 0, self.caster:GetAbsOrigin())
-					else
-						-- Add lifesteal effect
-						local particle_lifesteal_fx = ParticleManager:CreateParticle(particle_lifesteal, PATTACH_ABSORIGIN_FOLLOW, self.caster)
-						ParticleManager:SetParticleControl(particle_lifesteal_fx, 0, self.caster:GetAbsOrigin())
-					end
+					NormalLifestealCustom(lifesteal_event, self.ability, lifesteal, 40, false)
 				end
 			end
 
@@ -1592,7 +1583,7 @@ function imba_nevermore_requiem:OnAbilityPhaseInterrupted()
 
 	-- Remove phased movement from caster
 	self:GetCaster():RemoveModifierByName("modifier_imba_reqiuem_phase_buff")
-	
+
 	self:GetCaster():StopSound(self.sound)
 end
 

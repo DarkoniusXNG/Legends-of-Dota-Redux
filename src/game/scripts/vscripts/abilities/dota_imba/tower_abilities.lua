@@ -2911,13 +2911,10 @@ function modifier_imba_tower_soul_leech_aura_buff:OnCreated()
 		return nil
 	end
 	self.parent = self:GetParent()
-	self.particle_lifesteal = "particles/generic_gameplay/generic_lifesteal.vpcf"
-	self.particle_spellsteal = "particles/items3_fx/octarine_core_lifesteal.vpcf"
 
 	-- Ability specials
 	self.soul_leech_pct = self.ability:GetSpecialValueFor("soul_leech_pct")
 	self.leech_per_protective = self.ability:GetSpecialValueFor("leech_per_protective")
-	self.creep_lifesteal_pct = self.ability:GetSpecialValueFor("creep_lifesteal_pct")
 end
 
 function modifier_imba_tower_soul_leech_aura_buff:OnRefresh()
@@ -2929,48 +2926,99 @@ function modifier_imba_tower_soul_leech_aura_buff:IsHidden()
 end
 
 function modifier_imba_tower_soul_leech_aura_buff:DeclareFunctions()
-	local decFuncs = {MODIFIER_EVENT_ON_TAKEDAMAGE}
-
-	return decFuncs
+	return {
+		MODIFIER_EVENT_ON_TAKEDAMAGE,
+	}
 end
 
-function modifier_imba_tower_soul_leech_aura_buff:OnTakeDamage(keys)
-	local attacker = keys.attacker
-	local target = keys.unit
-	local damage = keys.damage
-	local damage_type = keys.damage_type
+function modifier_imba_tower_soul_leech_aura_buff:OnTakeDamage(event)
+	local parent = self:GetParent()
+	local ability = self:GetAbility()
+	local attacker = event.attacker
+	local damage = event.damage
+	local damaged_unit = event.unit
+	local dmg_category = event.damage_category
+	local inflictor = event.inflictor
 
 	local protective_instinct_stacks = self.caster:GetModifierStackCount("modifier_imba_tower_protective_instinct", self.caster)
 
+	-- Check if attacker exists
+	if not attacker or attacker:IsNull() then
+		return
+	end
+
+	-- Check if attacker has this modifier
+	if attacker ~= parent then
+		return
+	end
+
+	-- Check if damaged entity exists
+	if not damaged_unit or damaged_unit:IsNull() then
+		return
+	end
+
+	-- Ignore self damage
+	if damaged_unit == attacker then
+		return
+	end
+
+	-- Check if entity is an item, rune or something weird
+	if damaged_unit.GetUnitName == nil then
+		return
+	end
+
+	-- Buildings and wards can't lifesteal and spell lifesteal -> they cant get this modifier anyway
+	--if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+		--return
+	--end
+
+	-- Lifesteal and spell lifesteal should not work against buildings, wards and invulnerable units.
+	if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
+		return
+	end
+
+	-- Lifesteal and spell lifesteal should not work while dead
+	if not attacker:IsAlive() then
+		return
+	end
+
+	-- Check damage if 0 or negative
+	if damage <= 0 then
+		return
+	end
+
+	-- Determine lifesteal or spell lifesteal
+	local lifesteal_bool = false
+	local spell_lifesteal_bool = false
+	if dmg_category == DOTA_DAMAGE_CATEGORY_ATTACK then
+		if event.damage_type == DAMAGE_TYPE_PHYSICAL then
+			-- Physical attacks
+			lifesteal_bool = true
+		else
+			-- Magical attacks
+			spell_lifesteal_bool = true
+		end
+	elseif dmg_category == DOTA_DAMAGE_CATEGORY_SPELL then
+		-- Spell damage
+		spell_lifesteal_bool = true
+	end
+
+	if not inflictor or inflictor:IsNull() then
+		-- Normal attacks and weird stuff do not have inflictor
+		lifesteal_bool = true
+	end
+
 	-- Only apply if the parent of this buff attacked an enemy
-	if attacker == self.parent and self.parent:GetTeamNumber() ~= target:GetTeamNumber() then
+	if attacker:GetTeamNumber() == damaged_unit:GetTeamNumber() then
+		retun
+	end
 
-		-- Play appropriate effect depending on damage type
-		if damage_type == DAMAGE_TYPE_MAGICAL or damage_type == DAMAGE_TYPE_PURE then
-			local particle_spellsteal_fx = ParticleManager:CreateParticle(self.particle_spellsteal, PATTACH_ABSORIGIN, attacker)
-			ParticleManager:SetParticleControl(particle_spellsteal_fx, 0, attacker:GetAbsOrigin())
-			ParticleManager:ReleaseParticleIndex(particle_spellsteal_fx)
-		end
-
-		if damage_type == DAMAGE_TYPE_PHYSICAL then
-			local particle_lifesteal_fx = ParticleManager:CreateParticle(self.particle_lifesteal, PATTACH_ABSORIGIN, attacker)
-			ParticleManager:SetParticleControl(particle_lifesteal_fx, 0, attacker:GetAbsOrigin())
-			ParticleManager:ReleaseParticleIndex(particle_lifesteal_fx)
-		end
-
-		-- Calculate life/spell steal
-		local soul_leech_total = self.soul_leech_pct + self.leech_per_protective * protective_instinct_stacks
-
-		-- Decrease heal if the target is a creep
-		if target:IsCreep() then
-			soul_leech_total = soul_leech_total * (self.creep_lifesteal_pct * 0.01)
-		end
-
-		-- Heal caster by damage, only if damage isn't negative (to prevent negative heal)
-		if damage > 0 then
-			local heal_amount = damage * (soul_leech_total * 0.01)
-			self.parent:Heal(heal_amount, self.parent)
-		end
+	-- Calculate life/spell steal
+	local soul_leech_total = self.soul_leech_pct + self.leech_per_protective * protective_instinct_stacks
+	if spell_lifesteal_bool then
+		SpellLifestealCustom(event, ability, soul_leech_total, 80, false, false)
+	elseif lifesteal_bool then
+		NormalLifestealCustom(event, ability, soul_leech_total, 40, false)
 	end
 end
 

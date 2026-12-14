@@ -83,7 +83,7 @@ if IsServer() then
 			return
 		end
 
-		if parent:PassivesDisabled() or parent:IsIllusion() then
+		if parent:PassivesDisabled() then
 			return
 		end
 
@@ -112,7 +112,12 @@ if IsServer() then
 			return
 		end
 
-		-- Don't affect buildings, wards and invulnerable units.
+		-- Buildings and wards can't lifesteal
+		if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+			return
+		end
+
+		-- Lifesteal should not work against buildings, wards and invulnerable units.
 		if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
 			return
 		end
@@ -122,27 +127,14 @@ if IsServer() then
 			return
 		end
 
-		-- Normal lifesteal should not work for spells and magic damage attacks
-		if event.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK or event.damage_type ~= DAMAGE_TYPE_PHYSICAL or event.inflictor then
+		-- Normal lifesteal should not work for spells (and magical attacks)
+		if event.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then
 			return
 		end
 
 		-- Calculate the lifesteal (heal) amount
-		local lifesteal_amount = 0
 		local lifesteal_from_flesh_heap = parent:GetModifierStackCount("modifier_pudge_custom_flesh_heap_kill_tracker", parent) * self.flesh_heap_amount
-		if damaged_unit:IsRealHero() or damaged_unit:IsStrongIllusionCustom() then
-			lifesteal_amount = damage * lifesteal_from_flesh_heap / 100
-		else
-			-- Illusions are treated as creeps too
-			lifesteal_amount = damage * (lifesteal_from_flesh_heap / 100) * (1 - self.lifesteal_penalty_against_creeps / 100)
-		end
-
-		if lifesteal_amount > 0 then
-			-- Normal Lifesteal
-			attacker:HealWithParams(lifesteal_amount, ability, true, true, attacker, false)
-			local particle2 = ParticleManager:CreateParticle("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
-			ParticleManager:ReleaseParticleIndex(particle2)
-		end
+		NormalLifestealCustom(event, ability, lifesteal_from_flesh_heap, self.lifesteal_penalty_against_creeps, false)
 	end
 end
 
