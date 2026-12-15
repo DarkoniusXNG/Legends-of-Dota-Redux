@@ -15,12 +15,6 @@ if hero_ids then print("[UTIL] Loaded Hero IDs, with "..#hero_ids.." keys.") end
 skills = LoadKeyValues("scripts/kv/skills.kv")
 if skills then print("[UTIL] Loaded Skillbuilds, with "..#skills.." keys.") end
 
-function DebugPrint(...)
-  if IsInToolsMode() then
-    print(...)
-  end
-end
-
 function DebugPrintTable(...)
   if IsInToolsMode() then
     PrintTable(...)

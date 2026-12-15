@@ -8,6 +8,10 @@ function nextGenOrderFilter(filterTable)
   local abilityIndex = filterTable["entindex_ability"]
   local targetIndex = filterTable["entindex_target"]
   
+  if not units["0"] or not targetIndex or not abilityIndex then
+	return filterTable
+  end
+  
   local unit = EntIndexToHScript(units["0"])
   local target = EntIndexToHScript(targetIndex)
   local ability = EntIndexToHScript(abilityIndex)

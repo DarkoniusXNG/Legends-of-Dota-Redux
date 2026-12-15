@@ -10,6 +10,12 @@ for i = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
 	ALREADYPRECACHING[i] = {}
 end
 
+function DebugPrint(...)
+  if IsInToolsMode() then
+    print(...)
+  end
+end
+
 if not util then
     util = class({})
 end

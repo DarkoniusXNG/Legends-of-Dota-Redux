@@ -73,6 +73,8 @@
 	//=================================================================================================================
 	"ringmaster_dark_carnival_souvenirs"
 	{
+		//"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+
 		"ReduxFlags"                                                           "support | doNotRandom"
 		"ReduxPerks"                                                           "support"
 	}

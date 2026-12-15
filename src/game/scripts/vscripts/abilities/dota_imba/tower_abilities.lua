@@ -3010,7 +3010,7 @@ function modifier_imba_tower_soul_leech_aura_buff:OnTakeDamage(event)
 
 	-- Only apply if the parent of this buff attacked an enemy
 	if attacker:GetTeamNumber() == damaged_unit:GetTeamNumber() then
-		retun
+		return
 	end
 
 	-- Calculate life/spell steal

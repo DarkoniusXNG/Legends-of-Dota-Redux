@@ -1921,8 +1921,6 @@ function Pregame:networkHeroes()
             -- Store all the useful information
             local theData = {
                 AttributePrimary = heroData.AttributePrimary or baseHero.AttributePrimary,
-                Role = heroData.Role or baseHero.Role,
-                Rolelevels = heroData.Rolelevels or baseHero.Rolelevels,
                 AttackCapabilities = heroData.AttackCapabilities or baseHero.AttackCapabilities,
                 AttackDamageMin = heroData.AttackDamageMin or baseHero.AttackDamageMin,
                 AttackDamageMax = heroData.AttackDamageMax or baseHero.AttackDamageMax,
@@ -8044,7 +8042,7 @@ function Pregame:fixSpawningIssues()
             end
         end
 
-        if spawnedUnit:GetUnitName() == "npc_dota_flying_courier" or spawnedUnit:GetUnitName() == "npc_dota_courier" and OptionManager:GetOption('turboCourier') == 1 then
+        if (spawnedUnit:GetUnitName() == "npc_dota_flying_courier" or spawnedUnit:GetUnitName() == "npc_dota_courier") and OptionManager:GetOption('turboCourier') == 1 then
             spawnedUnit:AddNewModifier(spawnedUnit, nil, "modifier_turbo_courier", {})
         end
 

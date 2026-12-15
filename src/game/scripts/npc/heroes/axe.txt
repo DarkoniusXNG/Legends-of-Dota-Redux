@@ -44,7 +44,7 @@
 	//=================================================================================================================
 	"axe_one_man_army"
 	{
-		//"AbilityBehavior"                   "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityBehavior"                   "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
 		//"AbilityTextureName"                "custom/npc_dota_hero_axe_perk"
 
 		"ReduxFlags"                        "tank"
