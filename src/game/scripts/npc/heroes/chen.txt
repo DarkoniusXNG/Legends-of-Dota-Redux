@@ -53,7 +53,7 @@
 	"chen_hand_of_god"
 	{
 		"ReduxFlags"                                                           "support"
-		"ReduxPerks"                                                           "support | light"
+		"ReduxPerks"                                                           "audio | support | light"
 	}
 
 	"chen_divine_favor"

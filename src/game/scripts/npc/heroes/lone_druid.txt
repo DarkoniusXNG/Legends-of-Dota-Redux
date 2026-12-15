@@ -23,7 +23,7 @@
 
 	"lone_druid_true_form_battle_cry"
 	{
-		"ReduxPerks"                                                           "rage"
+		"ReduxPerks"                                                           "audio | rage"
 
 		"AbilityType"                                                          "ABILITY_TYPE_ULTIMATE"
 		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
@@ -96,7 +96,7 @@
 	"lone_druid_savage_roar"
 	{
 		"ReduxFlags"                                                           "doNotRandom"
-		"ReduxPerks"                                                           "rage | enemymoving"
+		"ReduxPerks"                                                           "audio | rage | enemymoving"
 	}
 
 	// "lone_druid_rabid"

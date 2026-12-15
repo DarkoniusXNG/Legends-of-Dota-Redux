@@ -106,7 +106,7 @@
 	"naga_siren_song_of_the_siren"
 	{
 		"ReduxFlags"                                                           "support | wtfAutoBan"
-		"ReduxPerks"                                                           "support | sleep"
+		"ReduxPerks"                                                           "audio | support | sleep"
 		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // trolling
 	}
 

@@ -134,6 +134,7 @@
 
 		"TalentRequiredAbility"                                                   "tinker_laser"
 	}
+
 	"special_bonus_unique_tinker_4"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -142,14 +143,20 @@
 
 		"TalentRequiredAbility"                                                   "tinker_laser"
 	}
+
 	"special_bonus_unique_tinker_5"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"special_bonus_base"
 
-		"TalentRequiredAbility"                                                   "tinker_keen_teleport"
+		"TalentRequiredAbility"
+		{
+			"1"	"tinker_keen_teleport"
+			"2"	"tinker_rearm" // because Keen Conveyance is linked to Rearm
+		}
 	}
+
 	"special_bonus_unique_tinker_march_duration"
 	{
 		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
@@ -157,5 +164,32 @@
 		"BaseClass"						"special_bonus_base"
 
 		"TalentRequiredAbility"                                                   "tinker_march_of_the_machines"
+	}
+
+	"special_bonus_unique_tinker_deploy_turrets_knockback"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "tinker_deploy_turrets"
+	}
+
+	"special_bonus_unique_tinker_deploy_turrets_missile_damage"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "tinker_deploy_turrets"
+	}
+
+	"special_bonus_unique_tinker_rearm_channel_time"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "tinker_rearm"
 	}
 }

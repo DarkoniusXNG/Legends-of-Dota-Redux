@@ -14,7 +14,7 @@
 	"legion_commander_press_the_attack"
 	{
 		"ReduxFlags" 				"upgradeable | support | mobility"
-		"ReduxPerks"               	"support | mobility"
+		"ReduxPerks"               	"audio | support | mobility"
 	}
 
 	//=================================================================================================================

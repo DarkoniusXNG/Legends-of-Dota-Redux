@@ -47,7 +47,7 @@
 	"ringmaster_the_box"
 	{
 		"ReduxFlags"                                                           "support | tank | wtfAutoBan"
-		"ReduxPerks"                                                           "support"
+		"ReduxPerks"                                                           "audio | support"
 		"ReduxBans"                                                            "tinker_rearm | dazzle_bad_juju_redux | arc_warden_tempest_double | meepo_divided_we_stand" // invulnerability and trolling
 	}
 
@@ -57,7 +57,7 @@
 	"ringmaster_wheel"
 	{
 		"ReduxFlags"                                                           "stun"
-		"ReduxPerks"                                                           "skillshot | enemymoving"
+		"ReduxPerks"                                                           "audio | enemymoving | skillshot"
 	}
 
 	//=================================================================================================================

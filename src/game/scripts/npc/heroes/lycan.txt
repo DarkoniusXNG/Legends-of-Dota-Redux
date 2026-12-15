@@ -11,7 +11,7 @@
 	"lycan_howl"
 	{
 		"ReduxFlags"                                                           "support"
-		"ReduxPerks"                                                           "rage"
+		"ReduxPerks"                                                           "audio | rage"
 	}
 
 	"lycan_feral_impulse"

@@ -1,0 +1,107 @@
+// Abilities for Phoenix
+"DOTAAbilities"
+{
+	"phoenix_icarus_dive"
+	{
+		"ReduxFlags"                                                           "mobility"
+		"ReduxPerks"                                                           "dragon | fire | mobility | self_damage"
+		"ReduxBans"                                                            "batrider_sticky_napalm"
+	}
+
+	"phoenix_fire_spirits"
+	{
+		"ReduxPerks"                                                           "fire | self_damage | skillshot"
+		"ReduxBans"                                                            "batrider_sticky_napalm"
+	}
+
+	"phoenix_launch_fire_spirit"
+	{
+		"ReduxFlags"                                                           "doNotRandom"
+		"ReduxPerks"                                                           "skillshot"
+	}
+
+	"phoenix_sun_ray"
+	{
+		"ReduxFlags"                                                           "support"
+		"ReduxPerks"                                                           "support | fire | self_damage | light"
+		"ReduxBans"                                                            "batrider_sticky_napalm"
+	}
+
+	"phoenix_supernova" // current Ultimate
+	{
+		"ReduxFlags"                                                           "upgradeable | stun | cooldown"
+		"ReduxPerks"                                                           "fire | transformation"
+		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // trolling and invulnerability
+	}
+
+	"phoenix_dying_light" // current Innate
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+
+		"ReduxPerks"                                                           "fire | light"
+	}
+
+	// talents
+	"special_bonus_unique_phoenix_1"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "phoenix_supernova"
+	}
+
+	"special_bonus_unique_phoenix_2"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "phoenix_supernova"
+	}
+
+	"special_bonus_unique_phoenix_3"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "phoenix_fire_spirits"
+	}
+
+	"special_bonus_unique_phoenix_4"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "phoenix_icarus_dive"
+	}
+
+	"special_bonus_unique_phoenix_5"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "phoenix_sun_ray"
+	}
+
+	"special_bonus_unique_phoenix_6"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "phoenix_icarus_dive"
+	}
+
+	"special_bonus_unique_phoenix_dying_light_damage"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "phoenix_dying_light"
+	}
+}

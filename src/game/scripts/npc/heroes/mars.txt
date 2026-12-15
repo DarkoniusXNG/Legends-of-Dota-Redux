@@ -55,7 +55,7 @@
 	//=================================================================================================================
 	"mars_arena_of_blood"
 	{
-		"ReduxPerks"	"enemymoving | blood | undead"
+		"ReduxPerks"	"audio | blood | enemymoving | undead"
 	}
 
 	// Talents

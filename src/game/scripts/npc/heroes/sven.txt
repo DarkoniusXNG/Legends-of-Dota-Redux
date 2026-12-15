@@ -17,7 +17,7 @@
 	"sven_warcry"
 	{
 		"ReduxFlags"                                                           "mobility | support | tank"
-		"ReduxPerks"                                                           "mobility | rage | support"
+		"ReduxPerks"                                                           "audio | mobility | rage | support"
 	}
 
 	"sven_gods_strength"

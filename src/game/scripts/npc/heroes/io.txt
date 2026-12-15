@@ -1,0 +1,111 @@
+// Abilities for Io/Wisp
+"DOTAAbilities"
+{
+	"wisp_tether"
+	{
+		"ReduxFlags"                                                           "instant_attacks | support | mobility" // instant_attacks because of the talent
+		"ReduxPerks"                                                           "support | light | mobility"
+		"ReduxBans"                                                            "spell_lab_symbiotic | life_stealer_infest"
+		"ReduxCost"                                                            "10"
+	}
+
+	"wisp_spirits"
+	{
+		"ReduxFlags"                                                           "upgradeable"
+		"ReduxPerks"                                                           "light | skillshot"
+		"ReduxCost"                                                            "10"
+	}
+
+	"wisp_overcharge"
+	{
+		"ReduxPerks"                                                           "light | lightning"
+	}
+
+	"wisp_relocate" // current Ultimate
+	{
+		"ReduxFlags"                                                           "support | mobility"
+		"ReduxPerks"                                                           "support | mobility | light | teleport"
+	}
+
+	"wisp_equilibrium" // current Innate
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+
+		"ReduxFlags"                                                           "support | tank"
+		"ReduxPerks"                                                           "support"
+	}
+
+	"wisp_essence_conduction" // old Innate
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"                                                   "custom/npc_dota_hero_wisp_perk"
+
+		"Innate"                                                               "0"
+
+		"ReduxFlags"                                                           "doNotRandom"
+	}
+
+	// talents
+	"special_bonus_unique_wisp"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "wisp_spirits"
+	}
+
+	"special_bonus_unique_wisp_3"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "wisp_tether"
+	}
+
+	"special_bonus_unique_wisp_4"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "wisp_tether"
+	}
+
+	"special_bonus_unique_wisp_6"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "wisp_relocate"
+	}
+
+	"special_bonus_unique_wisp_10"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "wisp_overcharge"
+	}
+
+	"special_bonus_unique_wisp_overcharge_duration"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "wisp_overcharge"
+	}
+
+	"special_bonus_unique_wisp_relocate_delay"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "wisp_relocate"
+	}
+}

@@ -1,0 +1,134 @@
+// Abilities for Bex
+"DOTAAbilities"
+{
+	"bex_cosmic_horrors"
+	{
+		"ReduxFlags"                                                           "stun | summon"
+		"ReduxPerks"                                                           "summon_non_ult"
+	}
+
+	"bex_eldritch_grasp"
+	{
+		"ReduxFlags"                                                           "support"
+		"ReduxPerks"                                                           "enemymoving | support"
+	}
+
+	"bex_shriek"
+	{
+		//"ReduxFlags"                                                           ""
+		"ReduxPerks"                                                           "audio | channeled"
+	}
+
+	"bex_shriek_stop"
+	{
+		"ReduxFlags"                                                           "doNotRandom"
+	}
+
+	"bex_howling_mass"
+	{
+		"ReduxFlags"                                                           "mobility"
+		"ReduxPerks"                                                           "mobility | transformation"
+	}
+
+	"bex_engorge"
+	{
+		"ReduxFlags"                                                           "doNotRandom | stun"
+		"ReduxPerks"                                                           "enemymoving"
+	}
+
+	"bex_madness" // current Innate
+	{
+		"ReduxFlags"                                                           "attack_modifier"
+		"ReduxPerks"                                                           "attack_modifier"
+		"ReduxCost"                                                            "10" // needs testing if it works with other spells
+	}
+
+	"bex_tendril" // current Scepter
+	{
+		"ReduxFlags"                                                           "summon"
+		"ReduxPerks"                                                           "summon_non_ult"
+	}
+
+	"bex_tendril_strike"
+	{
+		"ReduxFlags"                                                           "doNotRandom"
+		//"ReduxPerks"                                                           ""
+	}
+
+	// talents
+	"special_bonus_unique_bex_cosmic_horrors_cooldown"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "bex_cosmic_horrors"
+	}
+
+	"special_bonus_unique_bex_eldritch_grasp_radius"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "bex_eldritch_grasp"
+	}
+
+	"special_bonus_unique_bex_cosmic_horrors_health"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "bex_cosmic_horrors"
+	}
+
+	"special_bonus_unique_bex_howling_mass_cooldown"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "bex_howling_mass"
+	}
+
+	"special_bonus_unique_bex_madness_magic_resist_debuff_per_stack"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "bex_madness"
+	}
+
+	"special_bonus_unique_bex_engorge_shield_per_hero"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"
+		{
+			"1"	                                                               "bex_engorge"
+			"2"                                                                "bex_howling_mass" // because Engorge is linked to Howling Mass
+		}
+	}
+
+	"special_bonus_unique_bex_horror_haste"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "bex_cosmic_horrors"
+	}
+
+	"special_bonus_unique_bex_madness_debuff_duration"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "bex_madness"
+	}
+}

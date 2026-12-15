@@ -8,7 +8,7 @@
 
 	"vengefulspirit_wave_of_terror"
 	{
-		"ReduxPerks"                                                           "skillshot | undead"
+		"ReduxPerks"                                                           "audio | skillshot | undead"
 	}
 
 	"vengefulspirit_command_aura"
