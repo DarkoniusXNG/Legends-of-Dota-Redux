@@ -36,7 +36,7 @@
 	//=================================================================================================================
 	"abaddon_frostmourne"
 	{
-		"ReduxFlags"                    "attack_modifier | support"
+		"ReduxFlags"                    "attack_modifier"
 		"ReduxPerks"                    "attack_modifier | ice | undead | support"
 		"ReduxCost"                     "20"
 	}
@@ -46,7 +46,7 @@
 	//=================================================================================================================
 	"abaddon_borrowed_time"
 	{
-		"ReduxFlags"                    "upgradeable | wtfAutoBan | semi_passive | tank"
+		"ReduxFlags"                    "wtfAutoBan | semi_passive | tank"
 		"ReduxPerks"                    "undead | transformation"
 		"ReduxCost"                     "120"
 		"ReduxBans"                     "tinker_rearm" // invulnerability

@@ -14,8 +14,8 @@
 
 	"windrunner_windrun"
 	{
-		"ReduxFlags"                                                           "mobility | invis | upgradeable"
-		"ReduxPerks"                                                           "mobility | invis | ranger"
+		"ReduxFlags"                                                           "mobility"
+		"ReduxPerks"                                                           "mobility | ranger"
 		"ReduxCost"                                                            "10"
 	}
 

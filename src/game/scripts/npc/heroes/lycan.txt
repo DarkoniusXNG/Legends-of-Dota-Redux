@@ -23,7 +23,7 @@
 	"lycan_shapeshift"
 	{
 		"ReduxFlags"                                                           "attack_modifier | crit | mobility"
-		"ReduxPerks"                                                           "attack_modifier | mobility | rage | transformation"
+		"ReduxPerks"                                                           "mobility | rage | transformation"
 	}
 
 	//=================================================================================================================

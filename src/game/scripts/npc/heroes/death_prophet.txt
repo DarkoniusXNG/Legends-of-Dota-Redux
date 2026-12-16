@@ -19,7 +19,7 @@
 
 	"death_prophet_exorcism"
 	{
-		"ReduxFlags"                                                           "physical | summon | upgradeable"
+		"ReduxFlags"                                                           "physical | summon"
 		"ReduxPerks"                                                           "physical | undead"
 	}
 

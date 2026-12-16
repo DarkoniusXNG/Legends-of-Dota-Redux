@@ -5,7 +5,7 @@
 	//=================================================================================================================
 	"mirana_arrow"
 	{
-		"ReduxFlags"	"stun | upgradeable"
+		"ReduxFlags"	"stun"
 		"ReduxPerks"	"skillshot | ranger"
 	}
 
@@ -66,7 +66,7 @@
 	//=================================================================================================================
 	"mirana_starfall"
 	{
-		"ReduxFlags"		"upgradeable"
+		//"ReduxFlags"		""
         "ReduxPerks"		"light"
 	}
 

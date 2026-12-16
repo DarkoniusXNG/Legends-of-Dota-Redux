@@ -1774,16 +1774,31 @@ function Pregame:networkHeroes()
                     end
                 end
             end
-            if v["HasScepterUpgrade"] then
-                if tonumber(v["HasScepterUpgrade"]) ~= 0 then
-                    flags["upgradeable"] = flags["upgradeable"] or {}
-                    flags["upgradeable"][k] = 1
+            local ability_kvs = GetAbilityKeyValuesByName(k)
+            if ability_kvs then
+                if ability_kvs.HasScepterUpgrade then
+                    if tonumber(ability_kvs.HasScepterUpgrade) ~= 0 then
+                        flags["upgradeable"] = flags["upgradeable"] or {}
+                        flags["upgradeable"][k] = 1
+                    end
                 end
-            end
-            if v["HasShardUpgrade"] then
-                if tonumber(v["HasShardUpgrade"]) ~= 0 then
-                    flags["upgradeablewithshard"] = flags["upgradeablewithshard"] or {}
-                    flags["upgradeablewithshard"][k] = 1
+                if ability_kvs.IsGrantedByScepter then
+                    if tonumber(ability_kvs.IsGrantedByScepter) ~= 0 then
+                        flags["upgradeable"] = flags["upgradeable"] or {}
+                        flags["upgradeable"][k] = 1
+                    end
+                end
+                if ability_kvs.HasShardUpgrade then
+                    if tonumber(ability_kvs.HasShardUpgrade) ~= 0 then
+                        flags["upgradeablewithshard"] = flags["upgradeablewithshard"] or {}
+                        flags["upgradeablewithshard"][k] = 1
+                    end
+                end
+                if ability_kvs.IsGrantedByShard then
+                    if tonumber(ability_kvs.IsGrantedByShard) ~= 0 then
+                        flags["upgradeablewithshard"] = flags["upgradeablewithshard"] or {}
+                        flags["upgradeablewithshard"][k] = 1
+                    end
                 end
             end
         end
