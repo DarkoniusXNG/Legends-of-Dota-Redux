@@ -28,11 +28,10 @@ function CheckDistance(keys)
 			return
 		end
 
-		-- Changing damage type and damage flags of the event just to make it work always
 		local spell_lifesteal_event = {
 			attacker = caster,
-			damage_type = DAMAGE_TYPE_MAGICAL,
-			damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR,
+			damage_type = DAMAGE_TYPE_MAGICAL, -- we put magical to make spell lifesteal always work
+			damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR, -- we put this to make spell lifesteal always work
 			unit = target,
 			damage = damage_done,
 		}

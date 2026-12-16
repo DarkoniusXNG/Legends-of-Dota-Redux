@@ -4341,7 +4341,7 @@
                 "LinkedSpecialBonus" "special_bonus_imba_pudge_8"
             }
             "tick_rate" "1"
-            "spell_lifesteal" "100 125 150"
+            "spell_lifesteal" "100 125 150" // spell lifesteal
             "pull_units_per_second" "75"
             "pull_distance_limit" "125"
         }
@@ -8198,7 +8198,7 @@
                 "LinkedSpecialBonus" "special_bonus_imba_troll_warlord_8"
             }
             "trance_duration" "6.5"
-            "lifesteal" "40 60 80"
+            "lifesteal" "40 60 80" // normal lifesteal
             "attack_speed" "140 170 200"
             "movement_speed" "30 35 40"
             "range"				
@@ -10139,7 +10139,7 @@
             "debuff_duration" "4"
             "ms_slow_pct" "20"
             "damage_per_second" "20 40 60 80"
-            "attacker_lifesteal_pct" "20"
+            "attacker_lifesteal_pct" "20" // normal lifesteal
             "projectile_speed" "1000"
             "damage_interval" "1"
         }
@@ -10179,14 +10179,12 @@
 		"AbilityValues"
         {
             "radius" "1200"
-            "lifesteal_pct"
+            "lifesteal_pct" // normal lifesteal
             {
                 "value" "18 22 26 30"
-                "LinkedSpecialBonus" "special_bonus_imba_skeleton_king_9"
             }
-            "spellsteal_pct" "5 10 15 20"
-            "caster_heal" "20 30 40 50"
-            "heal_delay" "0.2"
+            "spellsteal_pct" "5 10 15 20" // spell lifesteal
+            "caster_heal" "20 30 40 50" // portion of the lifesteal or spell lifesteal going to Wraith King
         }
 	}
 

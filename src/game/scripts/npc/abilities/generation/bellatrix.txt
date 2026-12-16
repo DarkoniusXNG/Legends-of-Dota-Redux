@@ -57,7 +57,7 @@
 			}
             "delay" "1.5"
             "buff_duration" "2"
-            "lifesteal" "50"
+            "lifesteal" "50" // heal based on damage done
         }
         "precache"
         {

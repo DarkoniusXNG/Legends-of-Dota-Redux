@@ -27,7 +27,7 @@
             }
             "delay"                                                            "10.0" // spore duration
             "damage"                                                           "125 200 275 350"
-            "lifesteal_hero"                                                   "40"
+            "lifesteal_hero"                                                   "40" // spell lifesteal based on damage done
             "spore_health"                                                     "150" // needs to be changed for explosive_spore unit too
             "spore_movespeed"                                                  "500" // needs to be changed for explosive_spore unit too
         }

@@ -77,8 +77,8 @@ function imba_wraith_king_wraithfire_blast:OnSpellStart()
 	local target = self:GetCursorTarget()
 	local sound_cast = "Hero_SkeletonKing.Hellfire_Blast"
 	local cast_response = {"skeleton_king_wraith_ability_hellfire_05", "skeleton_king_wraith_ability_hellfire_06", "skeleton_king_wraith_ability_hellfire_07"}
-	local rare_cast_response = {"skeleton_king_wraith_ability_hellfire_03", "skeleton_king_wraith_ability_hellfire_04"}        
-	local particle_warmup = "particles/units/heroes/hero_skeletonking/skeletonking_hellfireblast_warmup.vpcf"    
+	local rare_cast_response = {"skeleton_king_wraith_ability_hellfire_03", "skeleton_king_wraith_ability_hellfire_04"}
+	local particle_warmup = "particles/units/heroes/hero_skeletonking/skeletonking_hellfireblast_warmup.vpcf"
 
 	-- Roll for rare cast response
 	if RollPercentage(5) then
@@ -87,7 +87,7 @@ function imba_wraith_king_wraithfire_blast:OnSpellStart()
 	-- If failed, roll for normal cast response
 	elseif RollPercentage(75) then
 		EmitSoundOn(cast_response[math.random(1,#cast_response)], caster)
-	end        
+	end
 
 	-- Play cast sound
 	EmitSoundOn(sound_cast, caster)
@@ -103,26 +103,26 @@ end
 
 function LaunchWraithblastProjectile(caster, ability, source, target, main, bTalent)
 	-- Ability properties
-	local particle_projectile = "particles/units/heroes/hero_skeletonking/skeletonking_hellfireblast.vpcf"    
+	local particle_projectile = "particles/units/heroes/hero_skeletonking/skeletonking_hellfireblast.vpcf"
 
 	-- Ability specials
 	local projectile_speed = ability:GetSpecialValueFor("projectile_speed")
 
-	-- Launch projectile on target    
+	-- Launch projectile on target
 	local wraithblast_projectile
 	wraithblast_projectile = {Target = target,
 							  Source = source,
 							  Ability = ability,
 							  EffectName = particle_projectile,
 							  iMoveSpeed = projectile_speed,
-							  bDodgeable = true, 
+							  bDodgeable = true,
 							  bVisibleToEnemies = true,
 							  bReplaceExisting = false,
-							  bProvidesVision = false,  
+							  bProvidesVision = false,
 							  iSourceAttachment = DOTA_PROJECTILE_ATTACHMENT_ATTACK_2,
 							  ExtraData = {main_blast = main, bTalent = bTalent or false}
 	}
-	
+
 	if bTalent then
 		wraithblast_projectile.iMoveSpeed = 500
 	end
@@ -140,7 +140,7 @@ function imba_wraith_king_wraithfire_blast:OnProjectileHit_ExtraData(target, loc
 	local caster = self:GetCaster()
 	local ability = self
 	local kill_response = "skeleton_king_wraith_ability_hellfire_01"
-	local sound_hit = "Hero_SkeletonKing.Hellfire_BlastImpact"    
+	local sound_hit = "Hero_SkeletonKing.Hellfire_BlastImpact"
 	local modifier_stun = "modifier_imba_wraithfire_blast_stun"
 	local modifier_debuff = "modifier_imba_wraithfire_blast_debuff"
 
@@ -150,10 +150,10 @@ function imba_wraith_king_wraithfire_blast:OnProjectileHit_ExtraData(target, loc
 	local secondary_targets_radius = ability:GetSpecialValueFor("secondary_targets_radius")
 	local secondary_target_stun_duration = ability:GetSpecialValueFor("secondary_target_stun_duration")
 	local debuff_duration = ability:GetSpecialValueFor("debuff_duration")
-	local projectile_speed = ability:GetSpecialValueFor("projectile_speed")    
+	local projectile_speed = ability:GetSpecialValueFor("projectile_speed")
 
 	-- Play impact sound
-	EmitSoundOn(sound_hit, caster)    
+	EmitSoundOn(sound_hit, caster)
 
 	-- If the target suddenly became magic immune, do nothing
 	if target:IsMagicImmune() then
@@ -174,12 +174,12 @@ function imba_wraith_king_wraithfire_blast:OnProjectileHit_ExtraData(target, loc
 
 		-- If it was a main blast, deal damage
 		local damageTable = {victim = target,
-							 attacker = caster, 
+							 attacker = caster,
 							 damage = damage,
 							 damage_type = DAMAGE_TYPE_MAGICAL,
 							 ability = ability
 							 }
-		
+
 		ApplyDamage(damageTable)
 
 		-- Main stun the target
@@ -226,7 +226,7 @@ function imba_wraith_king_wraithfire_blast:OnProjectileHit_ExtraData(target, loc
 		local direction = (target:GetAbsOrigin() - caster:GetAbsOrigin()):Normalized()
 		local distance = (target:GetAbsOrigin() - caster:GetAbsOrigin()):Length2D()
 		local summon_point = caster:GetAbsOrigin() + direction * distance - 100
-		local wraith = CreateUnitByName("npc_imba_wraith_king_wraith", summon_point, true, caster, caster, caster:GetTeamNumber())        
+		local wraith = CreateUnitByName("npc_imba_wraith_king_wraith", summon_point, true, caster, caster, caster:GetTeamNumber())
 
 		-- Set the wraith as controllable by the player
 		local playerid = caster:GetPlayerID()
@@ -294,15 +294,15 @@ function modifier_imba_wraithfire_blast_debuff:OnCreated()
 	self.attacker_lifesteal_pct = self.ability:GetSpecialValueFor("attacker_lifesteal_pct")
 	self.damage_interval = self.ability:GetSpecialValueFor("damage_interval")
 
-	-- Add debuff particle    
-	self.particle_debuff_fx = ParticleManager:CreateParticle(self.particle_debuff, PATTACH_ABSORIGIN_FOLLOW, self.parent)    
-	ParticleManager:SetParticleControl(self.particle_debuff_fx, 0, self.parent:GetAbsOrigin())    
+	-- Add debuff particle
+	self.particle_debuff_fx = ParticleManager:CreateParticle(self.particle_debuff, PATTACH_ABSORIGIN_FOLLOW, self.parent)
+	ParticleManager:SetParticleControl(self.particle_debuff_fx, 0, self.parent:GetAbsOrigin())
 	self:AddParticle(self.particle_debuff_fx, false, false, -1, false, false)
 
 	-- Start thinking
 	if IsServer() then
 		self:SetStackCount(self.ms_slow_pct * (1 - self.parent:GetStatusResistance()))
-	
+
 		self:StartIntervalThink(self.damage_interval)
 	end
 end
@@ -317,65 +317,102 @@ function modifier_imba_wraithfire_blast_debuff:OnIntervalThink()
 		-- Calculate damage
 		local damage = self.damage_per_second * self.damage_interval
 
-		local damageTable = {victim = self.parent,
-							 attacker = self.caster, 
-							 damage = damage,
-							 damage_type = DAMAGE_TYPE_MAGICAL,
-							 ability = self.ability
-							 }
-		
+		local damageTable = {
+			victim = self.parent,
+			attacker = self.caster,
+			damage = damage,
+			damage_type = DAMAGE_TYPE_MAGICAL,
+			ability = self.ability,
+		}
+
 		ApplyDamage(damageTable)
 	end
 end
 
 function modifier_imba_wraithfire_blast_debuff:DeclareFunctions()
-	local decFuncs = {MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE,
-					  MODIFIER_EVENT_ON_ATTACK_LANDED}
-
-	return decFuncs
+	return {
+		MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE,
+		MODIFIER_EVENT_ON_TAKEDAMAGE,
+	}
 end
 
 function modifier_imba_wraithfire_blast_debuff:GetModifierMoveSpeedBonus_Percentage()
 	return self:GetStackCount() * (-1)
 end
 
-function modifier_imba_wraithfire_blast_debuff:OnAttackLanded(keys)
-	local attacker = keys.attacker
-	local target = keys.target
-	local damage = keys.damage
+if IsServer() then
+	function modifier_imba_wraithfire_blast_debuff:OnTakeDamage(event)
+		local parent = self:GetParent()
+		local attacker = event.attacker
+		local damaged_unit = event.unit
+		local damage = event.damage
 
-	-- Only apply if the target is the parent of the debuff
-	if self.parent == target then
+		-- Check if attacker exists
+		if not attacker or attacker:IsNull() then
+			return
+		end
+
+		-- Check if damaged entity exists
+		if not damaged_unit or damaged_unit:IsNull() then
+			return
+		end
+
+		-- Check if damaged entity has this modifier
+		if damaged_unit ~= parent then
+			return
+		end
+
+		-- Ignore self damage -> team is checked later
+		--if damaged_unit == attacker then
+			--return
+		--end
+
+		-- Check if attacker is something weird
+		if attacker.GetUnitName == nil then
+			return
+		end
 
 		-- If the attacker was on the same team, do nothing
-		if attacker:GetTeamNumber() == target:GetTeamNumber() then
-			return nil
+		if attacker:GetTeamNumber() == damaged_unit:GetTeamNumber() then
+			return
 		end
 
-		-- If the attacker is a building, a ward or a courier, do nothing
-		if attacker:IsBuilding() then
-			return nil
+		-- Buildings and wards can't lifesteal
+		if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+			return
 		end
 
-		-- Add lifesteal particle
-		self.particle_lifesteal_fx = ParticleManager:CreateParticle(self.particle_lifesteal, PATTACH_ABSORIGIN_FOLLOW, attacker)
-		ParticleManager:SetParticleControl(self.particle_lifesteal_fx, 0, attacker:GetAbsOrigin())
-		ParticleManager:SetParticleControl(self.particle_lifesteal_fx, 1, attacker:GetAbsOrigin())
-		ParticleManager:ReleaseParticleIndex(self.particle_lifesteal_fx)
+		-- Lifesteal should not work against buildings, wards and invulnerable units. -> they cant get this modifier anyway
+		--if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
+			--return
+		--end
 
-		-- If it's an illusion, it doesn't heal (just fakes it)
-		if attacker:IsIllusion() then
-			return nil
+		-- Lifesteal should not work while dead
+		if not attacker:IsAlive() then
+			return
 		end
 
-		-- Calculate heal amount based on damage
-		local heal_amount = damage * self.attacker_lifesteal_pct * 0.01
+		-- Check damage if 0 or negative
+		if damage <= 0 then
+			return
+		end
 
-		-- Heal the attacker
-		attacker:Heal(heal_amount, self.caster)
+		-- Normal lifesteal should not work for spells (and magical attacks)
+		if event.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then
+			return
+		end
+
+		local lifesteal_worked = NormalLifestealCustom(event, self.ability, self.attacker_lifesteal_pct, 40, false)
+
+		if lifesteal_worked then
+			-- Add lifesteal particle
+			self.particle_lifesteal_fx = ParticleManager:CreateParticle(self.particle_lifesteal, PATTACH_ABSORIGIN_FOLLOW, attacker)
+			ParticleManager:SetParticleControl(self.particle_lifesteal_fx, 0, attacker:GetAbsOrigin())
+			ParticleManager:SetParticleControl(self.particle_lifesteal_fx, 1, attacker:GetAbsOrigin())
+			ParticleManager:ReleaseParticleIndex(self.particle_lifesteal_fx)
+		end
 	end
 end
-
 
 modifier_imba_wraithfire_blast_debuff_talent = modifier_imba_wraithfire_blast_debuff_talent or class({})
 
@@ -487,7 +524,7 @@ end
 function modifier_imba_vampiric_aura:AllowIllusionDuplicate() return true end
 function modifier_imba_vampiric_aura:IsHidden() return true end
 function modifier_imba_vampiric_aura:IsPurgable() return false end
-function modifier_imba_vampiric_aura:IsDebuff() return false end    
+function modifier_imba_vampiric_aura:IsDebuff() return false end
 
 function modifier_imba_vampiric_aura:GetAuraRadius()
 	return self.radius
@@ -530,21 +567,14 @@ modifier_imba_vampiric_aura_buff = class({})
 
 function modifier_imba_vampiric_aura_buff:OnCreated()
 	-- Ability properties
-	self.caster = self:GetCaster()
 	self.ability = self:GetAbility()
-	self.parent = self:GetParent()
 	self.particle_lifesteal = "particles/units/heroes/hero_skeletonking/wraith_king_vampiric_aura_lifesteal.vpcf"
-
-	-- elfansoer: fix particle missing
-	-- self.particle_spellsteal = "particles/hero/skeleton_king/skeleton_king_vampiric_aura_lifesteal.vpcf"
-	self.particle_spellsteal = "particles/units/heroes/hero_skeletonking/wraith_king_vampiric_aura_lifesteal.vpcf"
+	
 
 	-- Ability specials
-	self.radius = self.ability:GetSpecialValueFor("radius")
 	self.lifesteal_pct = self.ability:GetSpecialValueFor("lifesteal_pct")
 	self.spellsteal_pct = self.ability:GetSpecialValueFor("spellsteal_pct")
 	self.caster_heal = self.ability:GetSpecialValueFor("caster_heal")
-	self.heal_delay = self.ability:GetSpecialValueFor("heal_delay")    
 end
 
 function modifier_imba_vampiric_aura_buff:OnRefresh()
@@ -556,171 +586,178 @@ function modifier_imba_vampiric_aura_buff:IsPurgable() return false end
 function modifier_imba_vampiric_aura_buff:IsDebuff() return false end
 
 function modifier_imba_vampiric_aura_buff:DeclareFunctions()
-	local decFuncs = {MODIFIER_EVENT_ON_TAKEDAMAGE}
-
-	return decFuncs
+	return {
+		MODIFIER_EVENT_ON_TAKEDAMAGE,
+	}
 end
 
-function modifier_imba_vampiric_aura_buff:OnTakeDamage(keys)
-	if IsServer() then
-		local attacker = keys.attacker
-		local damage = keys.damage
-		local damage_type = keys.damage_type
-		local target = keys.unit
+if IsServer() then
+	function modifier_imba_vampiric_aura_buff:OnTakeDamage(event)
+		local parent = self:GetParent()
+		local caster = self:GetCaster()
+		local ability = self:GetAbility()
 
-		-- Only apply on the parent attacks
-		if self.parent == attacker then
+		local attacker = event.attacker
+    	local damage = event.damage
+    	local damaged_unit = event.unit
+    	local dmg_category = event.damage_category
+    	local inflictor = event.inflictor
 
-			local heal_amount = 0
-
-			-- If the target is on the same team, do nothing
-			if attacker:GetTeamNumber() == target:GetTeamNumber() then
-				return nil
-			end
-
-			-- If the target is a building, a courier or a ward, do nothing
-			if target:IsBuilding() or target:IsOther() then
-				return nil
-			end
-
-			-- If the damage was physical, use the lifesteal particle, and heal using the lifesteal values
-			if damage_type == DAMAGE_TYPE_PHYSICAL then
-				local particle_lifesteal_fx = ParticleManager:CreateParticle(self.particle_lifesteal, PATTACH_CUSTOMORIGIN_FOLLOW, attacker)
-				ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 0, attacker, PATTACH_POINT_FOLLOW, "attach_hitloc", attacker:GetAbsOrigin(), true)                
-				ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 1, target, PATTACH_POINT_FOLLOW, "attach_hitloc", target:GetAbsOrigin(), true)                                
-				ParticleManager:ReleaseParticleIndex(particle_lifesteal_fx)                
-
-				-- If it was an illusion, no heal is done (fakes lifesteal)
-				if attacker:IsIllusion() then
-					return nil
-				end
-
-				-- #9 Talent: Vampiric Aura lifesteal increase
-				local lifesteal_pct = self.lifesteal_pct + self.caster:FindTalentValue("special_bonus_imba_skeleton_king_9")
-
-				-- Calculate lifesteal and heal the attacker
-				heal_amount = damage * lifesteal_pct * 0.01
-				self.parent:Heal(heal_amount, self.caster)
-
-			-- If the damage was magical or pure, use the skeletonking particle instead, and heal using the spellsteal values
-			else
-				if not self.delay_particle_time or (GameRules:GetGameTime() - self.delay_particle_time > 1) then
-					local particle_spellsteal_fx = ParticleManager:CreateParticle(self.particle_spellsteal, PATTACH_CUSTOMORIGIN_FOLLOW, attacker)
-					ParticleManager:SetParticleControlEnt(particle_spellsteal_fx, 0, attacker, PATTACH_POINT_FOLLOW, "attach_hitloc", attacker:GetAbsOrigin(), true)                
-					ParticleManager:SetParticleControlEnt(particle_spellsteal_fx, 1, target, PATTACH_POINT_FOLLOW, "attach_hitloc", target:GetAbsOrigin(), true)                
-					ParticleManager:ReleaseParticleIndex(particle_spellsteal_fx)
-
-					self.delay_particle_time = GameRules:GetGameTime()
-				end
-
-				-- If it was an illusion, no heal is done (fakes lifesteal)
-				if attacker:IsIllusion() then
-					return nil
-				end
-
-				-- Calculate lifesteal and heal the attacker
-				heal_amount = damage * self.spellsteal_pct * 0.01
-				self.parent:Heal(heal_amount, self.caster)
-			end
-
-			-- After a small delay, find both illusions and the real aura bearer
-			Timers:CreateTimer(self.heal_delay, function()
-				local casters = FindUnitsInRadius(self.parent:GetTeamNumber(),
-												  self.parent:GetAbsOrigin(),
-												  nil,
-												  self.radius,
-												  DOTA_UNIT_TARGET_TEAM_FRIENDLY,
-												  DOTA_UNIT_TARGET_HERO,
-												  DOTA_UNIT_TARGET_FLAG_INVULNERABLE,
-												  FIND_ANY_ORDER,
-												  false)
-
-				for _,caster in pairs(casters) do
-
-					-- Ignore everyone that are not the same name as the caster
-					if caster:GetUnitName() == self.caster:GetUnitName() and attacker:GetUnitName() ~= self.caster:GetUnitName() then
-
-						-- If any healing was done by anyone that is not the caster, show a transition to the aura bearer(s)            
-						if heal_amount > 0 and caster ~= attacker then
-							local particle_lifesteal_fx = ParticleManager:CreateParticle(self.particle_lifesteal, PATTACH_CUSTOMORIGIN_FOLLOW, caster)
-							ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 0, caster, PATTACH_POINT_FOLLOW, "attach_hitloc", caster:GetAbsOrigin(), true)                
-							ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 1, self.parent, PATTACH_POINT_FOLLOW, "attach_hitloc", self.parent:GetAbsOrigin(), true)                                
-							ParticleManager:ReleaseParticleIndex(particle_lifesteal_fx)                                        
-
-							-- Heal the aura bearer, if it's a real hero
-							if caster:IsRealHero() then
-								local caster_heal = heal_amount * self.caster_heal * 0.01
-								caster:Heal(caster_heal, caster)
-							end
-						end
-					end
-				end
-			end)
+		-- Check if attacker exists
+		if not attacker or attacker:IsNull() then
+			return
 		end
 
-		if self.parent == target and target ~= self.caster and self:GetCaster():HasTalent("special_bonus_imba_skeleton_king_1") then
-			local heal_amount = 0
+		-- Check if attacker has this modifier
+		if attacker ~= parent then
+			return
+		end
 
-			-- If the target is on the same team, do nothing
-			if attacker:GetTeamNumber() == target:GetTeamNumber() then
-				return nil
+		-- Check if damaged entity exists
+		if not damaged_unit or damaged_unit:IsNull() then
+			return
+		end
+
+		-- Ignore self damage
+		if damaged_unit == attacker then
+			return
+		end
+
+		-- Check if entity is an item, rune or something weird
+		if damaged_unit.GetUnitName == nil then
+			return
+		end
+
+		-- Buildings and wards can't lifesteal and spell lifesteal -> they cant get this modifier anyway
+		--if attacker:IsTower() or attacker:IsBarracks() or attacker:IsBuilding() or attacker:IsOther() then
+			--return
+		--end
+
+		-- Lifesteal and spell lifesteal should not work against buildings, wards and invulnerable units.
+		if damaged_unit:IsTower() or damaged_unit:IsBarracks() or damaged_unit:IsBuilding() or damaged_unit:IsOther() or damaged_unit:IsInvulnerable() then
+			return
+		end
+
+		-- Lifesteal and spell lifesteal should not work while dead
+		if not attacker:IsAlive() then
+			return
+		end
+
+		-- Check damage if 0 or negative
+		if damage <= 0 then
+			return
+		end
+
+		-- Determine lifesteal or spell lifesteal
+		local lifesteal_bool = false
+		local spell_lifesteal_bool = false
+		if dmg_category == DOTA_DAMAGE_CATEGORY_ATTACK then
+			if event.damage_type == DAMAGE_TYPE_PHYSICAL then
+				-- Physical attacks
+				lifesteal_bool = true
+			else
+				-- Magical attacks
+				spell_lifesteal_bool = true
 			end
+		elseif dmg_category == DOTA_DAMAGE_CATEGORY_SPELL then
+			-- Spell damage
+			spell_lifesteal_bool = true
+		end
 
-			-- If the attacker is a building, a courier or a ward, do nothing
-			if attacker:IsBuilding() or attacker:IsOther() then
-				return nil
-			end
+		if not inflictor or inflictor:IsNull() then
+			-- Normal attacks and weird stuff do not have inflictor
+			lifesteal_bool = true
+		end
 
-			-- If it was an illusion, no heal is done (fakes lifesteal)
-			if target:IsIllusion() then
-				return nil
-			end
+		local lifesteal_worked = false
+		local spell_lifesteal_worked = false
+		if spell_lifesteal_bool then
+			spell_lifesteal_worked = SpellLifestealCustom(event, ability, self.spellsteal_pct, 80, true, false)
+		elseif lifesteal_bool then
+			lifesteal_worked = NormalLifestealCustom(event, ability, self.lifesteal_pct, 40, false)
+		end
+		
+		if lifesteal_worked or spell_lifesteal_worked then
+			local particle_lifesteal_fx = ParticleManager:CreateParticle(self.particle_lifesteal, PATTACH_CUSTOMORIGIN_FOLLOW, attacker)
+			ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 0, attacker, PATTACH_POINT_FOLLOW, "attach_hitloc", attacker:GetAbsOrigin(), true)
+			ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 1, damaged_unit, PATTACH_POINT_FOLLOW, "attach_hitloc", damaged_unit:GetAbsOrigin(), true)
+			ParticleManager:ReleaseParticleIndex(particle_lifesteal_fx)
+		end
+		
+		-- Check if caster exists
+		if not caster or caster:IsNull() then
+			return
+		end
+		
+		-- Check if attacker is the caster or it has the aura applier
+		if caster == attacker or attacker:HasModifier("modifier_imba_vampiric_aura") then
+			return
+		end
+		
+		-- Check if caster is dead
+		if not caster:IsAlive() then
+			return
+		end
+		
+		local heal_amount
+		if lifesteal_worked then
+			heal_amount = lifesteal_worked
+		elseif spell_lifesteal_worked then
+			heal_amount = spell_lifesteal_worked
+		end
 
-			-- Calculate lifesteal and heal the attacker
-			heal_amount = damage 
+		-- Check if lifesteal or spell lifesteal even happened or worked
+		if not heal_amount then
+			return
+		end
 
-			-- After a small delay, find both illusions and the real aura bearer
-			Timers:CreateTimer(self.heal_delay, function()
-				if not self.caster:IsAlive() then
-					return nil
-				end
-				local casters = FindUnitsInRadius(self.parent:GetTeamNumber(),
-												  self.parent:GetAbsOrigin(),
-												  nil,
-												  self.radius,
-												  DOTA_UNIT_TARGET_TEAM_FRIENDLY,
-												  DOTA_UNIT_TARGET_HERO,
-												  DOTA_UNIT_TARGET_FLAG_INVULNERABLE,
-												  FIND_ANY_ORDER,
-												  false)
+		-- Show For The King heal on the caster no matter what the caster is
+		local particle_lifesteal_fx = ParticleManager:CreateParticle(self.particle_lifesteal, PATTACH_CUSTOMORIGIN_FOLLOW, caster)
+		ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 0, caster, PATTACH_POINT_FOLLOW, "attach_hitloc", caster:GetAbsOrigin(), true)
+		ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 1, attacker, PATTACH_POINT_FOLLOW, "attach_hitloc", attacker:GetAbsOrigin(), true)
+		ParticleManager:ReleaseParticleIndex(particle_lifesteal_fx)
+		
+		-- Calculate For The King heal
+		local for_the_king_heal = heal_amount * self.caster_heal * 0.01
 
-				for _,caster in pairs(casters) do
-
-					-- Ignore everyone that are not the same name as the caster
-					if caster:GetUnitName() == self.caster:GetUnitName() and attacker:GetUnitName() ~= self.caster:GetUnitName() then
-
-						-- If any healing was done by anyone that is not the caster, show a transition to the aura bearer(s)            
-						if heal_amount > 0 and caster ~= attacker then
-							local particle_lifesteal_fx = ParticleManager:CreateParticle(self.particle_lifesteal, PATTACH_CUSTOMORIGIN_FOLLOW, caster)
-							ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 0, caster, PATTACH_POINT_FOLLOW, "attach_hitloc", caster:GetAbsOrigin(), true)                
-							ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 1, target, PATTACH_POINT_FOLLOW, "attach_hitloc", self.parent:GetAbsOrigin(), true)                                
-							ParticleManager:ReleaseParticleIndex(particle_lifesteal_fx)                                        
-
-							-- Heal the aura bearer, if it's a real hero
-							if caster:IsRealHero() then
-								local caster_heal = heal_amount * self.caster:FindTalentValue("special_bonus_imba_skeleton_king_1") * 0.01
-								caster:Heal(caster_heal, caster)
-							end
-						end
+		if caster:IsRealHero() then
+			-- For the King heal works only for real heroes
+			caster:Heal(for_the_king_heal, ability)
+		else
+			-- Caster is an illusion and overrides the real hero if the real hero is nearby
+			local caster_candidates = FindUnitsInRadius(
+				attacker:GetTeamNumber(),
+				attacker:GetAbsOrigin(),
+				nil,
+				ability:GetSpecialValueFor("radius"),
+				DOTA_UNIT_TARGET_TEAM_FRIENDLY,
+				DOTA_UNIT_TARGET_HERO,
+				DOTA_UNIT_TARGET_FLAG_INVULNERABLE + DOTA_UNIT_TARGET_FLAG_NOT_ILLUSIONS + DOTA_UNIT_TARGET_FLAG_OUT_OF_WORLD,
+				FIND_ANY_ORDER,
+				false
+			)
+			local real_caster
+			for _, candidate in pairs(caster_candidates) do
+				if candidate and not candidate:IsNull() then
+					if candidate:GetUnitName() == caster:GetUnitName() and candidate:GetPlayerOwnerID() == caster:GetPlayerOwnerID() and candidate:HasModifier("modifier_imba_vampiric_aura") and candidate ~= attacker and candidate ~= caster then
+						real_caster = candidate
+						break
 					end
 				end
-			end)
+			end
+			if real_caster then
+				-- For the King heal works only the real caster
+				real_caster:Heal(for_the_king_heal, ability)
+				
+				-- Show For The King heal on the real caster
+				local particle_lifesteal_fx = ParticleManager:CreateParticle(self.particle_lifesteal, PATTACH_CUSTOMORIGIN_FOLLOW, real_caster)
+				ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 0, real_caster, PATTACH_POINT_FOLLOW, "attach_hitloc", real_caster:GetAbsOrigin(), true)
+				ParticleManager:SetParticleControlEnt(particle_lifesteal_fx, 1, attacker, PATTACH_POINT_FOLLOW, "attach_hitloc", attacker:GetAbsOrigin(), true)
+				ParticleManager:ReleaseParticleIndex(particle_lifesteal_fx)
+			end
 		end
 	end
 end
-
-
-
 
 --------------------------------
 --       MORTAL STRIKE        --
@@ -741,17 +778,17 @@ end
 
 function imba_wraith_king_mortal_strike:OnSpellStart()
 	self.caster	= self:GetCaster()
-	
+
 	-- AbilitySpecials
 	self.skeleton_duration		=	self:GetSpecialValueFor("skeleton_duration")
 	self.max_skeleton_charges	=	self:GetSpecialValueFor("max_skeleton_charges")
 	self.spawn_interval			=	self:GetSpecialValueFor("spawn_interval")
 	self.reincarnate_time		=	self:GetSpecialValueFor("reincarnate_time")
 	self.skeletons_per_charge	=	self:GetSpecialValueFor("skeletons_per_charge")
-	
+
 	if self.caster:HasModifier("modifier_imba_mortal_strike") then
 		local skeleton_modifier = self.caster:FindModifierByName("modifier_imba_mortal_strike")
-		
+
 		for unit = 0, skeleton_modifier:GetStackCount() - 1 do
 			Timers:CreateTimer(unit * self.spawn_interval, function()
 				for units_per_charge = 1, self.skeletons_per_charge do
@@ -760,18 +797,18 @@ function imba_wraith_king_mortal_strike:OnSpellStart()
 						skeleton:AddNewModifier(self.caster, self, "modifier_imba_mortal_strike_skeleton", {duration = self.skeleton_duration - FrameTime()})
 						skeleton:SetControllableByPlayer( self.caster:GetPlayerID(),  true )
 						skeleton:SetOwner(self.caster)
-						
+
 						-- Resolve NPC positions to try and make sure skeletons don't get stuck on each other
 						ResolveNPCPositions(skeleton:GetAbsOrigin(), skeleton:GetHullRadius())
-						
+
 						-- No gold/exp on first death
 						skeleton:SetMaximumGoldBounty(0)
 						skeleton:SetMinimumGoldBounty(0)
 						skeleton:SetDeathXP(0)
-						
+
 						-- First spawn, so it will reincarnate if it dies once
 						skeleton.fresh	= true
-						
+
 						-- Issue one aggressive move command to the enemy's ancient and that's it
 						Timers:CreateTimer(FrameTime(), function()
 							if self.caster:GetTeam() == DOTA_TEAM_GOODGUYS then
@@ -792,13 +829,13 @@ function imba_wraith_king_mortal_strike:OnSpellStart()
 						end)
 					end)
 				end
-				
+
 				skeleton_modifier.skeleton_counter = skeleton_modifier.skeleton_counter - 1
 				skeleton_modifier:DecrementStackCount()
 			end)
 		end
 	end
-	
+
 	self.caster:EmitSound("Hero_SkeletonKing.MortalStrike.Cast")
 end
 
@@ -811,7 +848,7 @@ function modifier_imba_mortal_strike_skeleton:OnCreated()
 	self.ability	= self:GetAbility()
 	self.caster		= self:GetCaster()
 	self.parent		= self:GetParent()
-	
+
 	-- AbilitySpecials
 	self.skeleton_duration		=	self.ability:GetSpecialValueFor("skeleton_duration")
 	self.max_skeleton_charges	=	self.ability:GetSpecialValueFor("max_skeleton_charges")
@@ -827,7 +864,7 @@ end
 
 function modifier_imba_mortal_strike_skeleton:OnDeath(keys)
 	if not IsServer() then return end
-	
+
 	if self.parent == keys.unit and self:GetParent().fresh and self.parent ~= keys.attacker then
 		self.remaining_time = math.max(self.parent:FindModifierByName("modifier_kill"):GetRemainingTime() - self.reincarnate_time, 0)
 		self:StartIntervalThink(self.reincarnate_time)
@@ -841,7 +878,7 @@ function modifier_imba_mortal_strike_skeleton:OnIntervalThink()
 		skeleton:SetControllableByPlayer( self.caster:GetPlayerID(),  true )
 		skeleton:SetOwner(self.caster)
 		skeleton.fresh	= false
-		
+
 		-- Issue one aggressive move command to the enemy's ancient and that's it
 		Timers:CreateTimer(FrameTime(), function()
 			if self.caster:GetTeam() == DOTA_TEAM_GOODGUYS then
@@ -861,7 +898,7 @@ function modifier_imba_mortal_strike_skeleton:OnIntervalThink()
 			end
 		end)
 	end)
-	
+
 	self:StartIntervalThink(-1)
 end
 
@@ -895,12 +932,12 @@ function modifier_imba_mortal_strike:OnCreated()
 	self.bonus_health_duration = self.ability:GetSpecialValueFor("bonus_health_duration")
 	self.bonus_health_hero_mult = self.ability:GetSpecialValueFor("bonus_health_hero_mult")
 	self.stack_value = self.ability:GetSpecialValueFor("stack_value")
-	
+
 	self.skeleton_duration		=	self.ability:GetSpecialValueFor("skeleton_duration")
 	self.max_skeleton_charges	=	self.ability:GetSpecialValueFor("max_skeleton_charges")
 	self.spawn_interval			=	self.ability:GetSpecialValueFor("spawn_interval")
 	self.reincarnate_time		=	self.ability:GetSpecialValueFor("reincarnate_time")
-	
+
 	-- Initialize skeleton stacks
 	self.skeleton_counter	= self.skeleton_counter or 0
 
@@ -954,16 +991,16 @@ function modifier_imba_mortal_strike:GetModifierPreAttack_CriticalStrike(keys)
 				return nil
 			end
 
-			-- Psuedo Roll for a critical            
+			-- Psuedo Roll for a critical
 			if RollPseudoRandom(self.crit_chance, self) then
 				-- Mark this attack as a critical for a small duration
 
 				-- elfansoer: fix mortal strike bonuses not working
 				-- self.mortal_critical_strike = true
 
-				-- Timers:CreateTimer(self.caster:GetAttackSpeed(false), function()                    
+				-- Timers:CreateTimer(self.caster:GetAttackSpeed(false), function()
 				-- 	self.mortal_critical_strike = false
-				-- end)    
+				-- end)
 
 				-- self.caster:EmitSound("Hero_SkeletonKing.CriticalStrike")
 				self.records[ keys.record ] = true
@@ -986,7 +1023,7 @@ function modifier_imba_mortal_strike:OnAttackLanded(keys)
 		local damage = keys.damage
 
 		-- Only apply on attacks of the caster
-		if attacker == self.caster then            
+		if attacker == self.caster then
 			-- If this attack was not a crit, do nothing
 
 			-- elfansoer: fix mortal strike bonuses not working
@@ -1010,7 +1047,7 @@ function modifier_imba_mortal_strike:OnAttackLanded(keys)
 				new_stacks = new_stacks * self.bonus_health_hero_mult
 			end
 
-			-- Each stack has its value, so the actual number of stacks is lower. Number is always rounded up 
+			-- Each stack has its value, so the actual number of stacks is lower. Number is always rounded up
 			new_stacks = math.ceil(new_stacks / self.stack_value)
 
 			-- Add (or refresh) the bonus health modifier
@@ -1019,7 +1056,7 @@ function modifier_imba_mortal_strike:OnAttackLanded(keys)
 				for i = 1, new_stacks do
 					modifier_health_handler:IncrementStackCount()
 					modifier_health_handler:ForceRefresh()
-				end                
+				end
 			end
 
 			if self.caster:HasTalent("special_bonus_imba_skeleton_king_8") then
@@ -1056,7 +1093,7 @@ end
 
 function modifier_imba_mortal_strike:OnDeath(keys)
 	if not IsServer() then return end
-	
+
 	if self.caster == keys.attacker and (not keys.unit.WillReincarnate or keys.unit.WillReincarnate and not keys.unit:WillReincarnate()) then
 		self.skeleton_counter = math.min(self.skeleton_counter + 0.5, self.max_skeleton_charges)
 		self:SetStackCount(self.skeleton_counter)
@@ -1077,7 +1114,7 @@ function modifier_imba_mortal_strike_buff:OnCreated()
 		self.stack_value = self.ability:GetSpecialValueFor("stack_value")
 
 		-- Initialize table
-		self.stacks_table = {}        
+		self.stacks_table = {}
 
 		-- Start thinking
 		self:StartIntervalThink(0.1)
@@ -1097,10 +1134,10 @@ function modifier_imba_mortal_strike_buff:OnIntervalThink()
 			-- For each stack, check if it is past its expiration time. If it is, remove it from the table
 			for i = #self.stacks_table, 1, -1 do
 				if self.stacks_table[i] + self.bonus_health_duration < GameRules:GetGameTime() then
-					table.remove(self.stacks_table, i)             
+					table.remove(self.stacks_table, i)
 				end
 			end
-			
+
 			-- If after removing the stacks, the table is empty, remove the modifier.
 			if #self.stacks_table == 0 then
 				self:Destroy()
@@ -1158,7 +1195,7 @@ function modifier_imba_mortal_strike_buff_talent:OnCreated()
 		self.stack_value = self.ability:GetSpecialValueFor("stack_value")
 
 		-- Initialize table
-		self.stacks_table = {}        
+		self.stacks_table = {}
 
 		-- Start thinking
 		self:StartIntervalThink(0.1)
@@ -1178,10 +1215,10 @@ function modifier_imba_mortal_strike_buff_talent:OnIntervalThink()
 			-- For each stack, check if it is past its expiration time. If it is, remove it from the table
 			for i = #self.stacks_table, 1, -1 do
 				if self.stacks_table[i] + self.bonus_health_duration < GameRules:GetGameTime() then
-					table.remove(self.stacks_table, i)             
+					table.remove(self.stacks_table, i)
 				end
 			end
-			
+
 			-- If after removing the stacks, the table is empty, remove the modifier.
 			if #self.stacks_table == 0 then
 				self:Destroy()
@@ -1242,7 +1279,7 @@ end
 
 function imba_wraith_king_reincarnation:GetManaCost(level)
 	local caster = self:GetCaster()
-	local ability = self    
+	local ability = self
 	local reincarnate_mana_cost = ability:GetSpecialValueFor("reincarnate_mana_cost")
 
 	-- #6 Talent: Reincarnation no longer needs mana
@@ -1330,11 +1367,11 @@ function imba_wraith_king_reincarnation:TheWillOfTheKing( OnDeathKeys, BuffInfo 
 
 		if BuffInfo.caster:HasTalent("special_bonus_imba_skeleton_king_10") then
 			local wraithfire_blast = BuffInfo.caster:FindAbilityByName("imba_wraith_king_wraithfire_blast")
-			
+
 			if wraithfire_blast and wraithfire_blast:IsTrained() then
-		
+
 				local enemies = FindUnitsInRadius(BuffInfo.caster:GetTeamNumber(), unit:GetAbsOrigin(), nil, 900, DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)
-				
+
 				for _, enemy in pairs(enemies) do
 					LaunchWraithblastProjectile(BuffInfo.caster, wraithfire_blast, unit, enemy, true, true)
 				end
@@ -1343,21 +1380,21 @@ function imba_wraith_king_reincarnation:TheWillOfTheKing( OnDeathKeys, BuffInfo 
 
 		-- Wait for the caster to reincarnate, then play its sound
 		--Timers:CreateTimer(BuffInfo.reincarnate_delay, function()
-		--    EmitSoundOn(BuffInfo.sound_reincarnation, BuffInfo.caster) 
-		--end)                
-		
-	else                
-		BuffInfo.reincarnation_death = false     
+		--    EmitSoundOn(BuffInfo.sound_reincarnation, BuffInfo.caster)
+		--end)
+
+	else
+		BuffInfo.reincarnation_death = false
 	end
 end
 
 -- Reicarnation modifier
 modifier_imba_reincarnation = modifier_imba_reincarnation or class({})
 
-function modifier_imba_reincarnation:OnCreated()    
+function modifier_imba_reincarnation:OnCreated()
 		-- Ability properties
 		self.caster = self:GetCaster()
-		self.ability = self:GetAbility()    
+		self.ability = self:GetAbility()
 		self.particle_death = "particles/units/heroes/hero_skeletonking/wraith_king_reincarnate.vpcf"
 		self.sound_death = "Hero_SkeletonKing.Reincarnate"
 		self.sound_reincarnation = "Hero_SkeletonKing.Reincarnate.Stinger"
@@ -1366,10 +1403,10 @@ function modifier_imba_reincarnation:OnCreated()
 
 		-- Ability specials
 		self.reincarnate_delay = self.ability:GetSpecialValueFor("reincarnate_delay")
-		self.passive_respawn_haste = self.ability:GetSpecialValueFor("passive_respawn_haste")        
+		self.passive_respawn_haste = self.ability:GetSpecialValueFor("passive_respawn_haste")
 		self.slow_radius = self.ability:GetSpecialValueFor("slow_radius")
 		self.slow_duration = self.ability:GetSpecialValueFor("slow_duration")
-		self.scepter_wraith_form_radius = self.ability:GetSpecialValueFor("scepter_wraith_form_radius")        
+		self.scepter_wraith_form_radius = self.ability:GetSpecialValueFor("scepter_wraith_form_radius")
 
 	if IsServer() then
 		-- Set WK as immortal!
@@ -1380,7 +1417,7 @@ function modifier_imba_reincarnation:OnCreated()
 	end
 end
 
-function modifier_imba_reincarnation:IsHidden() 
+function modifier_imba_reincarnation:IsHidden()
 	if self:GetParent() == self.caster then
 		return true
 	else
@@ -1428,7 +1465,7 @@ function modifier_imba_reincarnation:OnRefresh()
 end
 
 function modifier_imba_reincarnation:DeclareFunctions()
-	local decFuncs = {MODIFIER_PROPERTY_REINCARNATION,                      
+	local decFuncs = {MODIFIER_PROPERTY_REINCARNATION,
 					  MODIFIER_PROPERTY_TRANSLATE_ACTIVITY_MODIFIERS,
 					  MODIFIER_EVENT_ON_DEATH,
 					  MODIFIER_PROPERTY_RESPAWNTIME_STACKING}
@@ -1437,7 +1474,7 @@ function modifier_imba_reincarnation:DeclareFunctions()
 end
 
 function modifier_imba_reincarnation:ReincarnateTime()
-	if IsServer() then  
+	if IsServer() then
 		if not self.can_die and self.caster:IsRealHero() then
 			return self.reincarnate_delay
 		end
@@ -1460,9 +1497,9 @@ function modifier_imba_reincarnation:OnDeath(keys)
 		local reincarnate = keys.reincarnate
 
 		-- Only apply if the caster is the unit that died
-		if self:GetParent() == unit then            
+		if self:GetParent() == unit then
 			imba_wraith_king_reincarnation:TheWillOfTheKing( keys, self )
-			
+
 		end
 	end
 end
@@ -1476,10 +1513,10 @@ end
 function modifier_imba_reincarnation:GetAuraEntityReject(target)
 	-- Aura ignores everyone that are already under the effects of Wraith Form (also edge case for Phoenix Scepter Supernova -_-)
 	if target:HasModifier(self.modifier_wraith) or (target:HasModifier("modifier_imba_phoenix_supernova_scepter_passive") and target:HasScepter() and not target:HasModifier("modifier_imba_phoenix_supernova_scepter_passive_cooldown")) then
-		return true 
+		return true
 	end
 
-	return false    
+	return false
 end
 
 function modifier_imba_reincarnation:GetAuraSearchFlags()
@@ -1500,7 +1537,7 @@ end
 
 function modifier_imba_reincarnation:IsAura()
 	if not self.caster:IsNull() and self.caster:IsRealHero() and self.caster:HasScepter() and self.caster == self:GetParent() then
-		return true        
+		return true
 	end
 
 	return false
@@ -1517,7 +1554,7 @@ function modifier_imba_reincarnation_wraith_form_buff:OnCreated()
 	self.parent = self:GetParent()
 	self.modifier_wraith_form = "modifier_imba_reincarnation_wraith_form"
 
-	-- Ability specials    
+	-- Ability specials
 	self.scepter_wraith_form_duration = self.ability:GetSpecialValueFor("scepter_wraith_form_duration")
 	self.max_wraith_form_heroes = self.ability:GetSpecialValueFor("max_wraith_form_heroes")
 end
@@ -1536,13 +1573,13 @@ end
 function modifier_imba_reincarnation_wraith_form_buff:OnTakeDamage(keys)
 	if IsServer() then
 		local attacker = keys.attacker
-		local target = keys.unit 
+		local target = keys.unit
 		local damage = keys.damage
 
 		-- Only apply if the unit taking damage is the parent
 		if self.parent == target then
-			
-			-- Check if the damage is fatal 
+
+			-- Check if the damage is fatal
 			if damage >= self.parent:GetHealth() then
 
 				-- Check for Shallow Grave: nothing happens
@@ -1579,7 +1616,7 @@ function modifier_imba_reincarnation_wraith_form_buff:OnTakeDamage(keys)
 							keys.inflictor.ghost_death = true
 						end
 					end
-				end                
+				end
 			end
 		end
 	end
@@ -1731,7 +1768,7 @@ end
 --        KINGDOM COME        --
 --------------------------------
 imba_wraith_king_kingdom_come = imba_wraith_king_kingdom_come or class({})
-LinkLuaModifier("modifier_imba_kingdom_come", "abilities/dota_imba/hero_skeleton_king.lua", LUA_MODIFIER_MOTION_NONE)    
+LinkLuaModifier("modifier_imba_kingdom_come", "abilities/dota_imba/hero_skeleton_king.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_imba_kingdom_come_slow", "abilities/dota_imba/hero_skeleton_king.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_imba_kingdom_come_stun", "abilities/dota_imba/hero_skeleton_king.lua", LUA_MODIFIER_MOTION_NONE)
 
@@ -1800,7 +1837,7 @@ function imba_wraith_king_kingdom_come:OnAbilityPhaseInterrupted()
 	self:GetCaster():StopSound("Hero_WraithKing.EruptionCast")
 end
 
-function imba_wraith_king_kingdom_come:OnSpellStart()    
+function imba_wraith_king_kingdom_come:OnSpellStart()
 	local keys = self:GetCaster():FindModifierByNameAndCaster("modifier_imba_kingdom_come", self:GetCaster())
 	-- Create Kingdom
 
@@ -1824,7 +1861,7 @@ function modifier_imba_kingdom_come:OnCreated()
 
 	-- Ability specials
 	self.radius = self.ability:GetSpecialValueFor("radius")
-	self.slow_duration = self.ability:GetSpecialValueFor("slow_duration")        
+	self.slow_duration = self.ability:GetSpecialValueFor("slow_duration")
 end
 
 function modifier_imba_kingdom_come:IsHidden() return true end
@@ -1854,7 +1891,7 @@ end
 -- Kingdom Come slow
 modifier_imba_kingdom_come_slow = class({})
 
-function modifier_imba_kingdom_come_slow:OnCreated()    
+function modifier_imba_kingdom_come_slow:OnCreated()
 	-- Ability properties
 	self.caster = self:GetCaster()
 	self.ability = self:GetAbility()
@@ -1862,19 +1899,19 @@ function modifier_imba_kingdom_come_slow:OnCreated()
 	self.particle_slow = "particles/units/heroes/hero_skeletonking/wraith_king_reincarnate_slow_debuff.vpcf"
 	self.modifier_stun = "modifier_imba_kingdom_come_stun"
 	self.position = self:GetCaster():GetAbsOrigin()
-	
+
 	-- Ability specials
 	self.ms_slow_pct = self.ability:GetSpecialValueFor("ms_slow_pct")
 	self.as_slow = self.ability:GetSpecialValueFor("as_slow")
 	self.stun_duration = self.ability:GetSpecialValueFor("stun_duration")
-	self.damage = self.ability:GetSpecialValueFor("damage")        
+	self.damage = self.ability:GetSpecialValueFor("damage")
 	self.radius = self.ability:GetSpecialValueFor("radius")
 	self.wraith_duration = self.ability:GetSpecialValueFor("wraith_duration")
 
 	-- Add particle effect
 	local particle_slow_fx = ParticleManager:CreateParticle(self.particle_slow, PATTACH_ABSORIGIN_FOLLOW, self.parent)
 	ParticleManager:SetParticleControl(particle_slow_fx, 0, self.parent:GetAbsOrigin())
-	self:AddParticle(particle_slow_fx, false, false, -1, false, false)    
+	self:AddParticle(particle_slow_fx, false, false, -1, false, false)
 end
 
 function modifier_imba_kingdom_come_slow:DeclareFunctions()
@@ -1896,15 +1933,15 @@ function modifier_imba_kingdom_come_slow:GetModifierAttackSpeedBonus_Constant()
 	return self.as_slow * (-1)
 end
 
-function modifier_imba_kingdom_come_slow:OnDestroy()    
+function modifier_imba_kingdom_come_slow:OnDestroy()
 	if IsServer() then
-		-- Check the distance, see if it's still inside the ring AoE        
+		-- Check the distance, see if it's still inside the ring AoE
 		local distance = (self.position - self.parent:GetAbsOrigin()):Length2D()
 
 		-- if the parent is too far, do nothing
 		if distance > self.radius then
 			return nil
-		end 
+		end
 
 		-- If this is a real hero, stun and deal damage to it
 		if self.parent:IsRealHero() then
@@ -1912,12 +1949,12 @@ function modifier_imba_kingdom_come_slow:OnDestroy()
 			self.parent:AddNewModifier(self.caster, self.ability, self.modifier_stun, {duration = self.stun_duration})
 
 			local damageTable = {victim = self.parent,
-								 attacker = self.caster, 
+								 attacker = self.caster,
 								 damage = self.damage,
 								 damage_type = DAMAGE_TYPE_MAGICAL,
 								 ability = self.ability
 								 }
-			
+
 			ApplyDamage(damageTable)
 
 			-- Summon a Wraith near it
@@ -1926,8 +1963,8 @@ function modifier_imba_kingdom_come_slow:OnDestroy()
 			local summon_point = self.caster:GetAbsOrigin() + direction * distance - 100
 
 			-- elfansoer: fix missing unit
-			-- local wraith = CreateUnitByName("npc_imba_wraith_king_wraith", summon_point, true, self.caster, self.caster, self.caster:GetTeamNumber())        
-			local wraith = CreateUnitByName("npc_dota_wraith_king_skeleton_warrior", summon_point, true, self.caster, self.caster, self.caster:GetTeamNumber())        
+			-- local wraith = CreateUnitByName("npc_imba_wraith_king_wraith", summon_point, true, self.caster, self.caster, self.caster:GetTeamNumber())
+			local wraith = CreateUnitByName("npc_dota_wraith_king_skeleton_warrior", summon_point, true, self.caster, self.caster, self.caster:GetTeamNumber())
 			wraith:SetModel( "models/creeps/neutral_creeps/n_creep_ghost_b/n_creep_ghost_frost.vmdl" )
 			wraith:SetOriginalModel( "models/creeps/neutral_creeps/n_creep_ghost_b/n_creep_ghost_frost.vmdl" )
 			wraith:AddAbility( "imba_wraith_king_wraith_soul_strike" ):SetLevel( 1 )
@@ -1969,7 +2006,7 @@ function modifier_imba_kingdom_come_stun:CheckState()
 end
 
 function modifier_imba_kingdom_come_stun:IsHidden() return false end
-function modifier_imba_kingdom_come_stun:IsPurgeException() return false end 
+function modifier_imba_kingdom_come_stun:IsPurgeException() return false end
 function modifier_imba_kingdom_come_stun:IsStunDebuff() return false end
 
 function modifier_imba_kingdom_come_stun:GetEffectName()
@@ -2014,8 +2051,8 @@ end
 --    WRAITH'S SOUL STRIKE    --
 --------------------------------
 imba_wraith_king_wraith_soul_strike = class({})
-LinkLuaModifier("modifier_imba_wraith_soul_strike", "abilities/dota_imba/hero_skeleton_king.lua", LUA_MODIFIER_MOTION_NONE)    
-LinkLuaModifier("modifier_imba_wraith_soul_strike_slow", "abilities/dota_imba/hero_skeleton_king.lua", LUA_MODIFIER_MOTION_NONE)    
+LinkLuaModifier("modifier_imba_wraith_soul_strike", "abilities/dota_imba/hero_skeleton_king.lua", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_imba_wraith_soul_strike_slow", "abilities/dota_imba/hero_skeleton_king.lua", LUA_MODIFIER_MOTION_NONE)
 
 function imba_wraith_king_wraith_soul_strike:GetAbilityTextureName()
    return "ghost_frost_attack"
@@ -2036,7 +2073,7 @@ function modifier_imba_wraith_soul_strike:OnCreated()
 		end
 
 		-- Ability properties
-		self.caster = self:GetCaster()    
+		self.caster = self:GetCaster()
 		self.ability = self:GetAbility()
 		self.owner = self.caster:GetOwner()
 		self.modifier_slow = "modifier_imba_wraith_soul_strike_slow"
@@ -2062,28 +2099,28 @@ function modifier_imba_wraith_soul_strike:OnAttack(keys)
 		local target = keys.target
 		local attacker = keys.attacker
 
-		-- Only apply on caster's attacks 
+		-- Only apply on caster's attacks
 		if attacker == self.caster then
 
 			-- Reduce a stack
-			self:DecrementStackCount()     
+			self:DecrementStackCount()
 
-			-- If there are no more stacks, kill the Wraith            
+			-- If there are no more stacks, kill the Wraith
 			local stacks = self:GetStackCount()
-			if stacks == 0 then            
+			if stacks == 0 then
 				Timers:CreateTimer(0.3, function()
 					self.caster:Kill(self.ability, self.caster)
 				end)
 			end
 		end
 	end
-end 
+end
 
-function modifier_imba_wraith_soul_strike:OnAttackLanded(keys)    
+function modifier_imba_wraith_soul_strike:OnAttackLanded(keys)
 	local target = keys.target
 	local attacker = keys.attacker
 
-	-- Only apply on caster's attacks 
+	-- Only apply on caster's attacks
 	if attacker == self.caster then
 
 		-- If the target is a building, do nothing
@@ -2094,14 +2131,14 @@ function modifier_imba_wraith_soul_strike:OnAttackLanded(keys)
 		-- Calculate damage based on Max HP
 		local damage = self.caster:GetMaxHealth() * self.max_hp_as_damage_pct * 0.01
 
-		-- Deal pure damage to enemy 
+		-- Deal pure damage to enemy
 		local damageTable = {victim = target,
-							 attacker = self.caster, 
+							 attacker = self.caster,
 							 damage = damage,
 							 damage_type = DAMAGE_TYPE_MAGICAL,
 							 ability = self.ability
 							 }
-		
+
 		ApplyDamage(damageTable)
 
 		-- #4 Talent: Kingdom Come Wraiths's attacks slow enemies

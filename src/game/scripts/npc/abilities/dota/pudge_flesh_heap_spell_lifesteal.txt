@@ -22,7 +22,7 @@
             }
         }
 
-        "ReduxFlags"                                                           "dota_custom"
+        "ReduxFlags"                                                           "dota_custom | lifesteal"
 		"ReduxPerks"                                                           "undead"
         "ReduxCost"                                                            "40"
     }

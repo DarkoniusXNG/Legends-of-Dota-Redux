@@ -1377,11 +1377,10 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
         {
-            "soul_leech_pct" "20 30 40"
+            "soul_leech_pct" "20 30 40" // lifesteal + spell lifesteal
             "aura_radius" "900"
             "aura_stickyness" "0.5"
             "leech_per_protective" "3"
-            "creep_lifesteal_pct" "50"
         }
 	}
 
@@ -1626,7 +1625,6 @@
 		{
 			"particle" 									"particles/units/heroes/hero_abaddon/abaddon_frost_slow.vpcf"
 			"particle" 									"particles/units/heroes/hero_abaddon/abaddon_frost_buff.vpcf"
-			"particle"									"particles/generic_gameplay/generic_lifesteal.vpcf"
 		}
 	}
 
@@ -11520,7 +11518,6 @@
 			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_bloodseeker.vsndevts"
 			"particle"	"particles/hero/bloodseeker/bloodseeker_boiling_blood.vpcf"
 			"particle"	"particles/status_fx/status_effect_bloodrage.vpcf"
-			"particle"	"particles/generic_gameplay/generic_lifesteal.vpcf"
 		}
 
 		// Special

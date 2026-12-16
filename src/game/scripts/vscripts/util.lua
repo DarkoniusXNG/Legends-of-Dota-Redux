@@ -954,7 +954,7 @@ function NormalLifestealCustom(event, ability, lifesteal_percent, creep_penalty,
 		local particle = ParticleManager:CreateParticle("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, attacker)
 		ParticleManager:ReleaseParticleIndex(particle)
 
-		return true
+		return health_restore
 	else
 		print("NormalLifestealCustom called with 0% lifesteal or 100%+ creep penalty.")
 		return false
@@ -1038,7 +1038,7 @@ function SpellLifestealCustom(event, ability, spell_lifesteal_percent, creep_pen
 		ParticleManager:SetParticleControl(particle, 0, attacker:GetAbsOrigin())
 		ParticleManager:ReleaseParticleIndex(particle)
 
-		return true
+		return health_restore
 	else
 		print("SpellLifestealCustom called with 0% spell lifesteal or 100%+ creep penalty.")
 		return false

@@ -22,7 +22,7 @@
             }
         }
 
-        "ReduxFlags"                                                           "attack_modifier | dota_custom"
+        "ReduxFlags"                                                           "attack_modifier | dota_custom | lifesteal"
 		"ReduxPerks"                                                           "attack_modifier | undead"
         "ReduxCost"                                                            "40"
     }
