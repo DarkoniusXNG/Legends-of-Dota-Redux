@@ -5,7 +5,7 @@
 	//=================================================================================================================
 	"mirana_arrow"
 	{
-		"ReduxFlags"	"stun | upgradeable"
+		"ReduxFlags"	"stun"
 		"ReduxPerks"	"skillshot | ranger"
 	}
 
@@ -66,7 +66,7 @@
 	//=================================================================================================================
 	"mirana_starfall"
 	{
-		"ReduxFlags"		"upgradeable"
+		//"ReduxFlags"		""
         "ReduxPerks"		"light"
 	}
 
@@ -118,6 +118,8 @@
 	//=================================================================================================================
 	"mirana_celestial_quiver"
 	{
+		//"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AUTOCAST | DOTA_ABILITY_BEHAVIOR_ATTACK | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI"
+
 		"ReduxFlags"                  	"attack_modifier"
 		"ReduxPerks"                  	"attack_modifier | autocast_basic | ranger"
 	}

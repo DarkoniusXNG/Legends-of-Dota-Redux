@@ -23,7 +23,7 @@
 
 	"lone_druid_true_form_battle_cry"
 	{
-		"ReduxPerks"                                                           "rage"
+		"ReduxPerks"                                                           "audio | rage"
 
 		"AbilityType"                                                          "ABILITY_TYPE_ULTIMATE"
 		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
@@ -72,7 +72,7 @@
 
 	"lone_druid_spirit_bear_demolish" // Spirit Bear's innate
 	{
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
 
 		"ReduxFlags"                    "attack_modifier | doNotRandom"
 		"ReduxPerks"                    "attack_modifier"
@@ -96,7 +96,7 @@
 	"lone_druid_savage_roar"
 	{
 		"ReduxFlags"                                                           "doNotRandom"
-		"ReduxPerks"                                                           "rage | enemymoving"
+		"ReduxPerks"                                                           "audio | rage | enemymoving"
 	}
 
 	// "lone_druid_rabid"

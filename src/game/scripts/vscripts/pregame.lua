@@ -1774,16 +1774,31 @@ function Pregame:networkHeroes()
                     end
                 end
             end
-            if v["HasScepterUpgrade"] then
-                if tonumber(v["HasScepterUpgrade"]) ~= 0 then
-                    flags["upgradeable"] = flags["upgradeable"] or {}
-                    flags["upgradeable"][k] = 1
+            local ability_kvs = GetAbilityKeyValuesByName(k)
+            if ability_kvs then
+                if ability_kvs.HasScepterUpgrade then
+                    if tonumber(ability_kvs.HasScepterUpgrade) ~= 0 then
+                        flags["upgradeable"] = flags["upgradeable"] or {}
+                        flags["upgradeable"][k] = 1
+                    end
                 end
-            end
-            if v["HasShardUpgrade"] then
-                if tonumber(v["HasShardUpgrade"]) ~= 0 then
-                    flags["upgradeablewithshard"] = flags["upgradeablewithshard"] or {}
-                    flags["upgradeablewithshard"][k] = 1
+                if ability_kvs.IsGrantedByScepter then
+                    if tonumber(ability_kvs.IsGrantedByScepter) ~= 0 then
+                        flags["upgradeable"] = flags["upgradeable"] or {}
+                        flags["upgradeable"][k] = 1
+                    end
+                end
+                if ability_kvs.HasShardUpgrade then
+                    if tonumber(ability_kvs.HasShardUpgrade) ~= 0 then
+                        flags["upgradeablewithshard"] = flags["upgradeablewithshard"] or {}
+                        flags["upgradeablewithshard"][k] = 1
+                    end
+                end
+                if ability_kvs.IsGrantedByShard then
+                    if tonumber(ability_kvs.IsGrantedByShard) ~= 0 then
+                        flags["upgradeablewithshard"] = flags["upgradeablewithshard"] or {}
+                        flags["upgradeablewithshard"][k] = 1
+                    end
                 end
             end
         end
@@ -1921,8 +1936,6 @@ function Pregame:networkHeroes()
             -- Store all the useful information
             local theData = {
                 AttributePrimary = heroData.AttributePrimary or baseHero.AttributePrimary,
-                Role = heroData.Role or baseHero.Role,
-                Rolelevels = heroData.Rolelevels or baseHero.Rolelevels,
                 AttackCapabilities = heroData.AttackCapabilities or baseHero.AttackCapabilities,
                 AttackDamageMin = heroData.AttackDamageMin or baseHero.AttackDamageMin,
                 AttackDamageMax = heroData.AttackDamageMax or baseHero.AttackDamageMax,
@@ -8044,7 +8057,7 @@ function Pregame:fixSpawningIssues()
             end
         end
 
-        if spawnedUnit:GetUnitName() == "npc_dota_flying_courier" or spawnedUnit:GetUnitName() == "npc_dota_courier" and OptionManager:GetOption('turboCourier') == 1 then
+        if (spawnedUnit:GetUnitName() == "npc_dota_flying_courier" or spawnedUnit:GetUnitName() == "npc_dota_courier") and OptionManager:GetOption('turboCourier') == 1 then
             spawnedUnit:AddNewModifier(spawnedUnit, nil, "modifier_turbo_courier", {})
         end
 

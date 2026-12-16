@@ -24,7 +24,7 @@
 		"ReduxFlags"                                "upgradeable | stun | mana"
 		"ReduxPerks"                                "channeled | demon | drain"
 		"ReduxBans"                                 "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // long bkb piercing stun
-		"ReduxCost"                                 "30"
+		"ReduxCost"                                 "40"
 	}
 
 	//=================================================================================================================
@@ -43,7 +43,7 @@
 	//=================================================================================================================
 	"bane_ichor_of_nyctasha"
 	{
-		"AbilityBehavior"                   "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+		"AbilityBehavior"                   "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
 
 		"ReduxFlags"                                                           "doNotRandom"
 		"ReduxPerks"                                                           "demon"

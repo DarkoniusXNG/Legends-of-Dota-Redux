@@ -14,8 +14,8 @@
 
 	"windrunner_windrun"
 	{
-		"ReduxFlags"                                                           "mobility | invis | upgradeable"
-		"ReduxPerks"                                                           "mobility | invis | ranger"
+		"ReduxFlags"                                                           "mobility"
+		"ReduxPerks"                                                           "mobility | ranger"
 		"ReduxCost"                                                            "10"
 	}
 
@@ -72,6 +72,8 @@
 
 	"windrunner_tailwind" // current Innate
 	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+
 		"ReduxFlags"                                                           "mobility"
 		"ReduxPerks"                                                           "mobility | ranger"
 		"ReduxCost"                                                            "10"

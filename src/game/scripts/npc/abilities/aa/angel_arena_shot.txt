@@ -70,7 +70,7 @@
                 }
             }
         }
-        "ReduxFlags"                                                           "crit | attack_modifier"
+        "ReduxFlags"                                                           "attack_modifier | crit | lifesteal"
         "ReduxPerks"                                                           "attack_modifier"
         "ReduxCost"                                                            "30"
     }

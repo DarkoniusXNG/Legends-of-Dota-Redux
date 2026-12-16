@@ -29,9 +29,11 @@
 
 	"pugna_oblivion_savant" // current Innate
 	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI"
+
 		"ReduxFlags"                                                           "cooldown"
 		"ReduxPerks"                                                           "undead"
-		"ReduxCost"                                                            "20"
+		"ReduxCost"                                                            "80"
 	}
 
 	// talents

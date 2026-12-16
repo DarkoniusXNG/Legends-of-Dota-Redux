@@ -1,0 +1,151 @@
+// Abilities for Timbersaw
+"DOTAAbilities"
+{
+	"shredder_whirling_death"
+	{
+		"ReduxPerks"                                                           "scientific"
+		"ReduxCost"                                                            "10"
+	}
+
+	"shredder_timber_chain"
+	{
+		"ReduxFlags"                                                           "mobility"
+		"ReduxPerks"                                                           "mobility | scientific | skillshot"
+	}
+
+	"shredder_reactive_armor"
+	{
+		"ReduxFlags"                                                           "tank | upgradeable"
+		"ReduxPerks"                                                           "scientific"
+		"ReduxCost"                                                            "40"
+	}
+
+	"shredder_chakram" // current Ultimate
+	{
+		"ReduxPerks"                                                           "blades | scientific | skillshot"
+	}
+
+	"shredder_return_chakram"
+	{
+		"ReduxFlags"                                                           "doNotRandom"
+		"ReduxPerks"                                                           "scientific"
+	}
+
+	"shredder_flamethrower" // current Shard
+	{
+		"ReduxPerks"                    "fire"
+
+		"MaxLevel"						"4"
+
+		"AbilityCooldown"				"20 19 18 17"
+		"AbilityManaCost"				"100"
+
+		"AbilityValues"
+		{
+			"damage_per_second"		"70 80 90 100"
+			"duration"		"8"
+			"width"
+			{
+				"value"			"275"
+				"affected_by_aoe_increase"	"1"
+			}
+			"length"
+			{
+				"value"			"400"
+				"affected_by_aoe_increase"	"1"
+			}
+			"move_slow_pct"	"30 35 40 45"
+			"building_dmg_pct"	"40 50 60 70"
+			"debuff_linger_duration"	"2.0"
+		}
+	}
+
+	"shredder_exposure_therapy" // current Innate
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+
+		"ReduxFlags"                                                           "mana"
+	}
+
+	"shredder_twisted_chakram" // old Facet
+	{
+		"ReduxFlags"                                                           "doNotRandom"
+		"ReduxPerks"                                                           "blades | scientific | skillshot"
+
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+	}
+
+	"shredder_chakram_2" // old Scepter
+	{
+		"ReduxFlags"                                                           "doNotRandom"
+		"ReduxPerks"                                                           "blades | scientific | skillshot"
+	}
+
+	// talents
+	"special_bonus_unique_timbersaw"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "shredder_whirling_death"
+	}
+
+	"special_bonus_unique_timbersaw_2"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "shredder_reactive_armor"
+	}
+
+	"special_bonus_unique_timbersaw_3"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "shredder_timber_chain"
+	}
+
+	"special_bonus_unique_timbersaw_4"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"
+		{
+			"1"                                                                "shredder_chakram"
+			"2"                                                                "shredder_twisted_chakram"
+		}
+	}
+
+	"special_bonus_unique_timbersaw_5"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "shredder_whirling_death"
+	}
+
+	"special_bonus_unique_timbersaw_reactive_armor_regen_per_stack"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "shredder_reactive_armor"
+	}
+
+	"special_bonus_unique_timbersaw_exposure_therapy_health"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "shredder_exposure_therapy"
+	}
+}

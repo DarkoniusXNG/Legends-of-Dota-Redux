@@ -11,19 +11,43 @@
 		"IsBreakable"					"1"
 
 		"ReduxCost"                                                            "360"
-		"ReduxFlags"                                                           "cooldown | mobility"
-		"ReduxPerks"                                                           "mobility"
+		"ReduxFlags"                                                           "attack_modifier | cooldown | mobility"
+		"ReduxPerks"                                                           "attack_modifier | mobility"
 		"ReduxBans"                                                            "death_prophet_witchcraft"
 
         "AbilityValues"
 		{
+			"spirits"
+			{
+				"value"									"1"
+				"special_bonus_unique_death_prophet_2"	"+1"
+			}
+			"radius"
+			{
+				"value"	"700"
+				"affected_by_aoe_increase"	"1"
+			}
+			"spirit_speed"			"650"
+			"max_distance"			"2000"
+			"give_up_distance"		"1200"
+
+			"attack_damage_pct"
+			{
+				"value"				"30"
+				"hero_levelup"		"+2"
+			}
+			"current_damage_tooltip"
+			{
+				"dynamic_value"				"true"
+			}
+
+			"building_damage_pct"	"50"
+			"spirit_duration"		"20"
+			"heal_percent"			"50"
+
 			"movement_speed_pct"
 			{
-				"value"				"1"
-				"hero_levelup"		"+1"
-			}
-			"cooldown_reduction_pct"
-			{
+				"value"             "1"
 				"hero_levelup"		"+1"
 			}
 		}

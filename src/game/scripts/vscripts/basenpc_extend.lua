@@ -47,6 +47,18 @@ if CDOTA_BaseNPC then
 			end
 
 			return false
+		else
+			-- Cold Feet Leashes
+			local cold_feet_mod = self:FindModifierByName("modifier_cold_feet")
+			if cold_feet_mod then
+				local cold_feet_ab = cold_feet_mod:GetAbility()
+				if cold_feet_ab then
+					local leash_true = cold_feet_ab:GetSpecialValueFor("leash") == 1
+					if leash_true then
+						return true
+					end
+				end
+			end
 		end
 
 		for _, v in pairs(normal_leashes) do
@@ -71,8 +83,13 @@ if CDOTA_BaseNPC then
 		local undispellable_ability_debuffs = {
 			"modifier_antimage_empowered_mana_break_debuff",              -- Anti-Mage scepter debuff
 			"modifier_axe_berserkers_call",
+			"modifier_bex_eldritch_grasp_latch",                          -- Eldritch Grasp tentacles on enemies (slow, damage, pull)
+			"modifier_bex_howling_mass_victim",                           -- Engorge: out of world and invulnerable inside Bex
+			"modifier_bex_madness_debuff",                                -- Madness: forced attacks on allies (taunt)
+			"modifier_bex_madness_tracker",                               -- Madness stacks
 			"modifier_bloodseeker_rupture",
 			"modifier_dazzle_innate_weave_armor_counter",                 -- same modifier used as a buff and debuff
+			"modifier_dazzle_poison_touch",                               -- Poison Touch becomes undispellable with the talent
 			"modifier_doom_bringer_doom",
 			"modifier_doom_bringer_doom_aura_enemy",
 			"modifier_doom_bringer_doom_break",
@@ -85,7 +102,7 @@ if CDOTA_BaseNPC then
 			"modifier_huskar_burning_spear_debuff",                       -- Burning Spear stacks
 			"modifier_huskar_life_break_taunt",                           -- Huskar Life Break scepter taunt
 			"modifier_ice_blast",
-			"modifier_invoker_deafening_blast_disarm",
+			--"modifier_invoker_deafening_blast_disarm",                  -- 7.42
 			"modifier_maledict",
 			"modifier_monkey_king_quadruple_tap_counter",                 -- Jingu Mastery stacks on enemies
 			"modifier_obsidian_destroyer_astral_imprisonment_prison",
@@ -308,6 +325,7 @@ if CDOTA_BaseNPC then
 				local ab = self:GetAbilityByIndex(abilitySlot)
 				if ab then
 					self:RemoveAbility(ab:GetAbilityName())
+					self:RemoveAbilityFromIndex(abilitySlot)
 				end
 			end
 			-- Add all hero abilities to the illusion
@@ -467,6 +485,7 @@ if CDOTA_BaseNPC then
 			"modifier_abaddon_borrowed_time_damage_redirect", -- transformation modifier and an ultimate
 			"modifier_alchemist_chemical_rage",               -- transformation modifier and an ultimate
 			"modifier_brewmaster_primal_split_duration",
+			"modifier_bex_howling_mass",
 			"modifier_dragon_knight_dragon_form",             -- transformation modifier and an ultimate,
 			"modifier_earthspirit_petrify",
 			"modifier_keeper_of_the_light_spirit_form",       -- transformation modifier and an ultimate
@@ -527,6 +546,7 @@ if CDOTA_BaseNPC then
 			"modifier_chaos_knight_phantasmagoria",
 			"modifier_morphling_replicate_illusion",
 			"modifier_grimstroke_scepter_buff",
+			"modifier_item_riftshadow_prism_illusion",
 		}
 		for _, v in pairs(strong_illus) do
 			if self:HasModifier(v) then
@@ -657,6 +677,7 @@ if C_DOTA_BaseNPC then
 			"modifier_abaddon_borrowed_time_damage_redirect", -- transformation modifier and an ultimate
 			"modifier_alchemist_chemical_rage",               -- transformation modifier and an ultimate
 			"modifier_brewmaster_primal_split_duration",
+			"modifier_bex_howling_mass",
 			"modifier_dragon_knight_dragon_form",             -- transformation modifier and an ultimate,
 			"modifier_earthspirit_petrify",
 			"modifier_keeper_of_the_light_spirit_form",       -- transformation modifier and an ultimate

@@ -8,7 +8,7 @@
 
 	"vengefulspirit_wave_of_terror"
 	{
-		"ReduxPerks"                                                           "skillshot | undead"
+		"ReduxPerks"                                                           "audio | skillshot | undead"
 	}
 
 	"vengefulspirit_command_aura"
@@ -43,7 +43,7 @@
 	//=================================================================================================================
 	"vengefulspirit_retribution"
 	{
-		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+		//"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
 
 		"ReduxPerks"                                                           "rage | undead"
 	}

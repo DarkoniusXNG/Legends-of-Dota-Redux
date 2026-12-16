@@ -47,6 +47,8 @@
 	//=================================================================================================================
 	"lina_slow_burn"
 	{
+		//"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI"
+
 		"ReduxPerks"                                                           "fire"
 		"ReduxBans"                                                            "batrider_sticky_napalm"
 		"ReduxCost"                                                            "50" // works with all magic spell dmg

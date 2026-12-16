@@ -32,8 +32,8 @@ function modifier_magus_oaa:OnCreated()
   self:OnRefresh()
   self.ignore_abilities = {
     abaddon_borrowed_time = 1,                           -- invulnerability
-	abyssal_underlord_cancel_dark_rift = 1,              -- self grief
-	abyssal_underlord_cancel_dark_rift_oaa = 1,          -- self grief
+    abyssal_underlord_cancel_dark_rift = 1,              -- self grief
+    abyssal_underlord_cancel_dark_rift_oaa = 1,          -- self grief
     alchemist_unstable_concoction = 1,                   -- self grief
     angel_arena_tome_agi = 1,                            -- powerful
     angel_arena_tome_agi_op = 1,                         -- powerful
@@ -50,10 +50,11 @@ function modifier_magus_oaa:OnCreated()
     --angel_arena_transmute = 1,                           -- instant kill (not able to target heroes in code)
     arc_warden_tempest_double = 1,                       -- multiple Tempest Doubles and lag
     bane_nightmare_end = 1,                              -- self grief
+    bex_shriek_stop = 1,                                 -- self grief
     brewmaster_primal_split = 1,                         -- invulnerability
     centaur_mount = 1,                                   -- self grief
     chaos_knight_phantasm = 1,                           -- invulnerability and lag
-	chaos_knight_armageddons_flank_end = 1,              -- self grief
+    chaos_knight_armageddons_flank_end = 1,              -- self grief
     chen_holy_persuasion = 1,                            -- instant kill, dominating every creep or hero on attack
     --chen_summon_convert = 1,                             -- self grief
     clinkz_death_pact = 1,                               -- instant kill
@@ -89,7 +90,7 @@ function modifier_magus_oaa:OnCreated()
     keeper_of_the_light_spirit_form_illuminate_end = 1,  -- self grief
     kez_raptor_dance = 1,                                -- bugs out
     kunkka_return = 1,                                   -- self grief
-	largo_amphibian_rhapsody = 1,                        -- self grief
+    largo_amphibian_rhapsody = 1,                        -- self grief
     lich_death_charge = 1,                               -- instant kill allies or self
     life_stealer_consume = 1,                            -- self grief
     life_stealer_infest = 1,                             -- self grief and maybe instant kill, DOTA_UNIT_TARGET_TEAM_CUSTOM
@@ -188,10 +189,10 @@ function modifier_magus_oaa:OnCreated()
     hoodwink_acorn_shot = 1,                             -- looping
     hoodwink_decoy = 1,                                  -- lag
     invoker_chaos_meteor = 1,                            -- lag and maybe crash
-	invoker_chaos_meteor_ad = 1,                         -- lag and maybe crash
+    invoker_chaos_meteor_ad = 1,                         -- lag and maybe crash
     invoker_exort = 1,                                   -- self grief in most cases
     invoker_forge_spirit = 1,                            -- self grief in most cases
-	invoker_forge_spirit_ad = 1,                         -- self grief in most cases
+    invoker_forge_spirit_ad = 1,                         -- self grief in most cases
     invoker_invoke = 1,                                  -- self grief in most cases
     invoker_quas = 1,                                    -- self grief in most cases
     invoker_wex = 1,                                     -- self grief in most cases
@@ -229,7 +230,7 @@ function modifier_magus_oaa:OnCreated()
     slark_depth_shroud = 1,                              -- untargettable melee hero, powerful
     slark_shadow_dance = 1,                              -- untargettable melee hero, powerful
     sniper_take_aim = 1,                                 -- self grief in most cases
-	terrorblade_conjure_image = 1,                       -- lag
+    terrorblade_conjure_image = 1,                       -- lag
     tidehunter_anchor_smash = 1,                         -- looping
     tidehunter_kraken_shell = 1,                         -- self grief in most cases
     troll_warlord_battle_trance = 1,                     -- self grief or unkillable

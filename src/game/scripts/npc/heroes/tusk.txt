@@ -1,0 +1,202 @@
+// Abilities for Tusk
+"DOTAAbilities"
+{
+	"tusk_ice_shards"
+	{
+		"ReduxPerks"                                                           "ice | skillshot"
+	}
+
+	"tusk_snowball"
+	{
+		"ReduxFlags"                                                           "support | mobility | stun | wtfAutoBan"
+		"ReduxPerks"                                                           "support | mobility | ice"
+		"ReduxBans"                                                            "tinker_rearm | dazzle_bad_juju_redux | arc_warden_tempest_double | meepo_divided_we_stand" // trolling and invulnerability
+	}
+
+	"tusk_tag_team"
+	{
+		"ReduxFlags"                                                           "physical | support"
+		"ReduxPerks"                                                           "ice | physical"
+	}
+
+	"tusk_walrus_punch" // current Ultimate
+	{
+		"ReduxFlags"                                                           "crit | attack_modifier | bash"
+		"ReduxPerks"                                                           "attack_modifier | bash | enemymoving"
+		"ReduxCost"                                                            "40"
+	}
+
+	"tusk_drinking_buddies" // current Shard
+	{
+		"ReduxFlags"					"mobility | support"
+		"ReduxPerks"					"mobility | support"
+
+		"MaxLevel"						"4"
+
+		"AbilityCooldown"				"14 13 12 11"
+		"AbilityManaCost"				"80"
+
+		"AbilityValues"
+		{
+			"AbilityCastRange"			"1000"
+			"alt_cast_castrange_pct"	"50"
+			"buff_duration"
+			{
+				"value"								"7.0"
+			}
+			"pull_duration"				"0.2"
+
+			"min_distance"				"250"
+			"max_distance"				"1300"
+
+			"movespeed_bonus"			"25 30 35 40"
+			"armor_bonus"
+			{
+				"value"					"7 10 13 16"
+			}
+		}
+	}
+
+	"tusk_walrus_kick" // current Scepter
+	{
+		"ReduxFlags"                                                           "stun"
+		"ReduxPerks"                                                           "enemymoving"
+		"ReduxCost"                                                            "20"
+
+		//"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_VECTOR_TARGETING"
+		"MaxLevel"						"4"
+
+		"AbilityCooldown"				"12 11 10 9"
+
+		"AbilityValues"
+		{
+			"air_time"					"1.0"
+			"push_length"				"1400"
+			"move_slow"					"40"
+			"slow_duration"				"2 2.5 3 3.5"
+			"damage"
+			{
+				"value"					"100 250 400 550" // nerfed intentionally
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"search_radius"
+			{
+				"value"			"250"
+				"affected_by_aoe_increase"	"1"
+			}
+			"creep_cooldown_reduction_pct"	"50"
+		}
+	}
+
+	"tusk_bitter_chill" // current Innate
+	{
+		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+
+		"ReduxPerks"                    "aura | ice" // not support because it affects enemies
+		"ReduxCost"                     "20" // really good
+	}
+
+	"tusk_frozen_sigil"
+	{
+		"ReduxFlags"                                                           "summon"
+		"ReduxPerks"                                                           "ice | support | summon_non_ult"
+		//"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // lag
+
+		"MaxLevel"						"4"
+
+		"AbilityCooldown"				"30 29 28 27"
+
+		"AbilityValues"
+		{
+			"sigil_radius"
+			{
+				"value" "650 700 750 800"
+			}
+			"sigil_duration"
+			{
+				"value" "25"
+			}
+			"move_slow" // does not work for some reason
+			{
+				"value" "40 45 50 55"
+			}
+			"attack_slow"
+			{
+				"value" "20 40 60 80"
+			}
+		}
+	}
+
+	// talents
+	"special_bonus_unique_tusk"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "tusk_walrus_punch"
+	}
+
+	"special_bonus_unique_tusk_2"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "tusk_snowball"
+	}
+
+	"special_bonus_unique_tusk_3"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "tusk_tag_team"
+	}
+
+	"special_bonus_unique_tusk_4"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "tusk_walrus_punch"
+	}
+
+	// "special_bonus_unique_tusk_5"
+	// {
+		// "AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		// "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// "BaseClass"						"special_bonus_base"
+
+		// "TalentRequiredAbility"                                                "tusk_ice_shards"
+	// }
+
+	"special_bonus_unique_tusk_6"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "tusk_snowball"
+	}
+
+	"special_bonus_unique_tusk_7"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "tusk_walrus_punch"
+	}
+
+	"special_bonus_unique_tusk_shard_dps"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                "tusk_ice_shards"
+	}
+}

@@ -301,16 +301,18 @@ function Ingame:FilterExecuteOrder(filterTable)
 		end
 		local item_kvs = GetAbilityKeyValuesByName(shop_item_name)
 		local isNeutral = false
-        local isNeutralEnchantment = false
-        if item_kvs then
-            local hasKey1 = item_kvs.ItemIsNeutralActiveDrop
+		local isNeutralEnchantment = false
+		if item_kvs then
+			local hasKey1 = item_kvs.ItemIsNeutralActiveDrop
 			local hasKey2 = item_kvs.ItemIsNeutralPassiveDrop
-            if hasKey2 then
-			    isNeutralEnchantment = tonumber(hasKey2) == 1
-            end
-            if hasKey1 then
-                isNeutral = tonumber(hasKey1) == 1 or isNeutralEnchantment
-            end
+			if hasKey2 then
+				isNeutralEnchantment = tonumber(hasKey2) == 1
+			end
+			if hasKey1 then
+				isNeutral = tonumber(hasKey1) == 1 or isNeutralEnchantment
+			else
+				isNeutral = isNeutralEnchantment
+			end
 		end
 
 		if isNeutral then

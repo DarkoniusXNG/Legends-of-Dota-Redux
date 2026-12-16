@@ -63,6 +63,8 @@
 
 	"nyx_assassin_scarab_metabolism" // current Innate
 	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+
 		"ReduxFlags"                                                           "mana | mobility | tank"
 		"ReduxPerks"                                                           "mobility"
 	}

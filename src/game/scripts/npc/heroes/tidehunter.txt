@@ -11,7 +11,7 @@
 	{
 		"ReduxFlags"                                                           "tank"
 		"ReduxPerks"                                                           "water"
-		"ReduxCost"                                                            "20"
+		"ReduxCost"                                                            "30"
 	}
 
 	"tidehunter_anchor_smash"

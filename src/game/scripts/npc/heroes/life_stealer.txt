@@ -40,7 +40,7 @@
 	//=================================================================================================================
 	"life_stealer_feast"
 	{
-		"ReduxFlags"					"attack_modifier | physical"
+		"ReduxFlags"					"attack_modifier | lifesteal | physical"
 		"ReduxPerks"					"attack_modifier | physical | blood | undead"
 		"ReduxCost"						"80"
 		"ReduxBans"						"holdout_multishot | life_stealer_feast_melee"
@@ -51,7 +51,7 @@
 	//=================================================================================================================
 	"life_stealer_open_wounds"
 	{
-		"ReduxFlags"		"support"
+		"ReduxFlags"		"lifesteal | support"
 		"ReduxPerks"		"support | blood"
 	}
 

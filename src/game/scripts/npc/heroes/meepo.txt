@@ -22,7 +22,7 @@
 	//=================================================================================================================
 	"meepo_ransack"
 	{
-		"ReduxFlags"                    "attack_modifier"
+		"ReduxFlags"                    "attack_modifier | lifesteal"
 		"ReduxPerks"                    "attack_modifier | earth"
 	}
 

@@ -43,13 +43,14 @@
 	//=================================================================================================================
 	"keeper_of_the_light_radiant_bind"
 	{
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+
 		"ReduxPerks"                    "light"
 
-		//"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"MaxLevel"						"4"
 
 		"AbilityManaCost"				"120"
-		"AbilityCastRange"				"850"
+		"AbilityCastRange"				"750 800 850 900"
 
 		"AbilityValues"
 		{
@@ -57,8 +58,8 @@
 			"slow"						"10 12 14 16"
 			"magic_resistance"
 			{
-				"value"				"20 30 40 50"
-				"special_bonus_unique_keeper_of_the_light_3"			"+10"
+				"value"				"16 24 32 40"
+				"special_bonus_unique_keeper_of_the_light_3"			"+8"
 			}
 			"stun_duration"
 			{

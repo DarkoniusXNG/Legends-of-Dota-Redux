@@ -26,6 +26,8 @@
 
 	"techies_mutually_assured_destruction" // current Innate, shard upgrade is bugged sometimes (maybe only bugged for Techies?)
 	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI"
+		
 		"ReduxFlags"                                                           "mana | upgradeablewithshard"
 		"ReduxPerks"                                                           "scientific | trap | explosive"
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand"

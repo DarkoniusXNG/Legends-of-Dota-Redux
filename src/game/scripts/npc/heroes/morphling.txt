@@ -50,7 +50,7 @@
 	"morphling_ebb_and_flow" // current Innate
 	{
 		"ReduxPerks"                                                           "water"
-		"ReduxCost"                                                            "30"
+		"ReduxCost"                                                            "40"
 	}
 
 	"morphling_flow" // old Facet

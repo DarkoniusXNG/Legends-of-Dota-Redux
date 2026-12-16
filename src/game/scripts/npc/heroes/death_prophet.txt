@@ -19,7 +19,7 @@
 
 	"death_prophet_exorcism"
 	{
-		"ReduxFlags"                                                           "physical | summon | upgradeable"
+		"ReduxFlags"                                                           "physical | summon"
 		"ReduxPerks"                                                           "physical | undead"
 	}
 
@@ -28,10 +28,10 @@
 	//=================================================================================================================
 	"death_prophet_witchcraft"
 	{
-		"AbilityBehavior"                   "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
 
-		"ReduxFlags"                                                           "cooldown | mobility"
-		"ReduxPerks"                                                           "mobility | undead"
+		"ReduxFlags"                                                           "attack_modifier | mobility"
+		"ReduxPerks"                                                           "attack_modifier | mobility | undead"
 		"ReduxCost"                                                            "30"
 	}
 

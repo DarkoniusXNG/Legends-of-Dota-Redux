@@ -167,7 +167,7 @@
         "AbilityTextureName"            "custom/pangolier_swashbuckle_op"
 
         "ReduxFlags"                                                           "mobility"
-        "ReduxPerks"                                                           "blades | mobility"
+        "ReduxPerks"                                                           "audio | blades | mobility"
 		"ReduxCost"                                                            "120"
 
         "AbilityCastPoint"              "0.0"

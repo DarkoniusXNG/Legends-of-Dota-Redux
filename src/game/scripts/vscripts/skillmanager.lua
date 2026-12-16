@@ -189,8 +189,10 @@ function SkillManager:GetHeroSkills(heroClass)
     local heroData = GetUnitKeyValuesByName(heroClass)
     for i = 1, DOTA_MAX_ABILITIES do
         local ab = heroData["Ability"..i]
-        if ab and ab ~= '' and ab ~= 'special_bonus_attributes' then --and ab ~= 'generic_hidden' then
-            table.insert(skills, ab)
+        skills[i] = nil
+        if ab and ab ~= '' and ab ~= 'special_bonus_attributes' and ab ~= 'generic_hidden' then
+            --table.insert(skills, ab)
+            skills[i] = ab
         end
     end
 
@@ -217,7 +219,7 @@ function SkillManager:RemoveAllSkills(hero)
 
     -- Remove all old skills - it actually hides them
     for k,v in pairs(currentSkillList[hero]) do
-        if hero:HasAbility(v) then
+        if v and hero:HasAbility(v) then
             --if PlayerResource:IsFakeClient(hero:GetPlayerID()) then
                 hero:FindAbilityByName(v):SetHidden(true)
            -- else
@@ -266,7 +268,7 @@ end
 -- Returns a multiplier skill name, if it exists
 function SkillManager:GetMultiplierSkillName(skillName)
     local mult = OptionManager:GetOption('customSpellPower')
-    local useLevel1ults = OptionManager:GetOption('useLevel1ults')
+    local useLevel1ults = OptionManager:GetOption('useLevel1ults') -- 15.12.2026 this is false
 
     -- Check that we are actually doing a multiplier
     if mult and mult ~= 1 then
@@ -276,21 +278,20 @@ function SkillManager:GetMultiplierSkillName(skillName)
         end
 
         if useLevel1ults then
-            -- Check if the multiplier skill exists with lvl1 ult
+            -- Check if the multiplier skill exists with lvl1 ult -> 15.12.2026 doesnt exist
             if multiplierSkills[skillName..'_'..mult..'_lvl1'] then
                 return skillName..'_'..mult..'_lvl1'
             end
         end
 
-        -- Check if the multiplier skill exists
+        -- Check if the multiplier skill exists -> 15.12.2026 doesnt exist
         if multiplierSkills[skillName..'_'..mult] then
             return skillName..'_'..mult
         end
     end
 
-    -- Check if the lvl1  ult skill exists
     if useLevel1ults then
-        -- Check if the multiplier skill exists
+        -- Check if the multiplier skill exists -> 15.12.2026 doesnt exist
         if multiplierSkills[skillName..'_lvl1'] then
             return skillName..'_lvl1'
         end
@@ -302,7 +303,7 @@ end
 
 -- Precaches a build - NOT USED
 function SkillManager:PrecacheBuild(build)
-    for i=1,23 do
+    for i = 1, DOTA_MAX_ABILITIES do
         local v = build[i]
         if v then
             -- Precache
@@ -326,6 +327,8 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
     -- Ensure the hero isn't nil
     if hero == nil or not IsValidEntity(hero) or not hero:IsAlive() then return end
 
+	if hero:IsIllusion() then return end
+
     -- If we are currently swapping a hero, ignore
     if inSwap then return end
 
@@ -335,7 +338,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
 
     -- Check if there is a new hero
     local playerID
-    local isRealHero = false
+    local isRealHero = hero:IsRealHero()
     if hero:IsHero() then
         playerID = hero:GetPlayerID()
 
@@ -354,12 +357,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
         self.abilityCooldowns[playerID] = self.abilityCooldowns[playerID] or {}
         cooldownInfo = self.abilityCooldowns[playerID]
 
-        -- Hero check
-        if hero:IsRealHero() then
-            isRealHero = true
-        end
-
-        if hero:IsRealHero() and build.hero and (not realHero or realHero == hero) then
+        if isRealHero and build.hero and (not realHero or realHero == hero) then
             -- Reset current skills
             currentSkillList[hero] = nil
 
@@ -379,7 +377,6 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
             for i = DOTA_ITEM_SLOT_1, DOTA_STASH_SLOT_6 do
                 local item = hero:GetItemInSlot(i)
 
-                -- Sprint is a item only for Slardar, do not replace
                 if item then
                     items[i] = {
                         name = item:GetName(),
@@ -396,7 +393,6 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
                     hero:RemoveItem(item)
                 end
             end
-
 
             -- Handle cooldowns
             for i = 0, hero:GetAbilityCount() - 1 do
@@ -522,57 +518,14 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
     -- Check if this hero is a melee hero
     local melee = isMeleeHero(hero:GetUnitName())
 
-    -- Devour fix
-    --[[for i=1,6 do
-        local v = build[i]
-        if v == 'doom_bringer_devour' then
-            -- We need the empty slots in 4 & 5
-            build[4] = 'doom_bringer_empty1'
-            build[5] = 'doom_bringer_empty2'
-            break
-        end
-    end]]
-
-    -- Spell steal fix
-    local spellSteal = false
-    for i=1,6 do
-        local v = build[i]
-        if v == 'rubick_spell_steal' then
-            table.remove(build, i)
-            spellSteal = true
-        end
-    end
-
-    if spellSteal then
-        build[4] = 'rubick_spell_steal'
-        build[5] = nil
-        build[6] = nil
-    end
-
-    -- Devour fix
-    local devFix = false
-    for i=1,6 do
-        local v = build[i]
-        if v == 'doom_bringer_devour' then
-            table.remove(build, i)
-            devFix = true
-        end
-    end
-
-    if devFix then
-        build[4] = 'doom_bringer_devour'
-        build[5] = nil
-        build[6] = nil
-    end
-
     -- List of abilities we've already seen
     local seenAbilities = {}
 
     -- Copy
-    local abs = {}
-    for k,v in ipairs(currentSkillList[hero]) do
-        table.insert(abs, v)
-    end
+    --local abs = {}
+    --for k,v in ipairs(currentSkillList[hero]) do
+        --table.insert(abs, v)
+    --end
 
     local isTower = towerClasses[hero:GetUnitName()] or autoLevelSkills
 
@@ -583,7 +536,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
 
     -- Give all the abilities in this build
     local abNum = 0
-    for i=1,23 do
+    for i = 1, DOTA_MAX_ABILITIES do
         local v = build[i]
         if v then
             --slotCount = slotCount+1
@@ -608,6 +561,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
             SkillManager:precacheSkill(v)
 
             local multV = self:GetMultiplierSkillName(v)
+            DebugPrint("ApplyBuild: "..hero:GetUnitName().." is supposed to have ability: "..multV)
             if isRealHero then
                 -- Check for a bot
                 if PlayerResource:IsFakeClient(playerID) then
@@ -619,6 +573,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
 
             -- Add to build
             if not seenAbilities[multV] and hero:HasAbility(multV) then
+                DebugPrint("ApplyBuild: "..hero:GetUnitName().." already has ability: "..multV)
                 -- Hero already has, lets hook and move it
                 local oldAb = hero:FindAbilityByName(multV)
 
@@ -631,13 +586,14 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
                     hero:RemoveAbility(multV) -- this part of code will never execute unless FindAbilityByName is bugged
                 end
             else
+                DebugPrint("ApplyBuild: Adding ability: "..multV.." to "..hero:GetUnitName())
                 local newAb = hero:AddAbility(multV)
                 if newAb and not IsSupposedToBeHiddenCustom(newAb) then
                     newAb:SetHidden(false)
                 end
 
                 -- Insert
-                table.insert(abs, v)
+                --table.insert(abs, v)
             end
             -- If it's a tower, level it
             if isTower then
@@ -670,7 +626,75 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
 
     -- Do a nice little sort
     if not PlayerResource:IsFakeClient(playerID) then
-        for i=1,23 do
+        if isRealHero then
+			for i = 0, hero:GetAbilityCount() - 1 do
+				local ab = hero:GetAbilityByIndex(i)
+				if ab then
+					local name_of_ab_in_slot = ab:GetAbilityName()
+					if build[i+1] and name_of_ab_in_slot ~= build[i+1] then
+						DebugPrint("ApplyBuild: "..name_of_ab_in_slot.." is NOT in correct slot")
+						local ab1 = hero:FindAbilityByName(build[i+1])
+						if not ab1 then
+							DebugPrint("ApplyBuild: ab1 does not exist -> Adding")
+							ab1 = hero:AddAbility(build[i+1])
+						end
+						DebugPrint("ApplyBuild: "..name_of_ab_in_slot.." swapping slots with "..build[i+1])
+						hero:SwapAbilities(ab1, ab, true, true)
+						if ab1 then
+							ab1:SetHidden(false)
+						end
+						if ab then
+							ab:SetHidden(false)
+						end
+					else
+						if not build[i+1] then
+							DebugPrint("ApplyBuild: Ability in build "..tostring(i+1).." is nil.")
+						else
+							DebugPrint("ApplyBuild: "..name_of_ab_in_slot.." is in correct slot")
+						end
+					end
+				elseif build[i+1] then
+					DebugPrint("ApplyBuild: Removing slot "..tostring(i).." reservation. AddAbility ignores reserved slots.")
+					-- Remove slot reservation
+					hero:RemoveAbilityFromIndex(i)
+					-- Slot is empty (Some heroes have reserved slots)
+					local ab2 = hero:FindAbilityByName(build[i+1])
+					if not ab2 then
+						DebugPrint("ApplyBuild: ab2 does not exist -> Adding")
+						ab2 = hero:AddAbility(build[i+1]) -- this should fill the empty slot
+					else
+						DebugPrint("ApplyBuild: Removing and re-adding ab2 "..ab2:GetAbilityName().." to fix its slot.")
+						-- We cannot swap with an empty slot (nil ability) so we remove and re-add
+						hero:RemoveAbilityByHandle(ab2)
+						hero:AddAbility(build[i+1]) -- Re-add it, it should fill the empty slot
+					end
+				else
+					DebugPrint("ApplyBuild: Ability in build "..tostring(i+1).." is nil.")
+				end
+			end
+		end
+
+        for i = 1, DOTA_MAX_ABILITIES do
+            local v = build[i]
+            if v then
+                local seekAbility = self:GetMultiplierSkillName(v)
+                local ab = hero:FindAbilityByName(seekAbility)
+                if ab then
+                    if isTower then
+                        -- Unhide every ability on towers
+                        ab:SetHidden(false)
+                    elseif isRealHero and i > 6 and IsSupposedToBeHiddenCustom(ab) then
+                        -- Hide only abilities on heroes if their slot is > 6 and if they are supposed to be hidden to reduce clutter
+                        ab:SetHidden(true)
+                    else
+                        -- Unhide in all other cases
+                        ab:SetHidden(false)
+                    end
+                end
+            end
+        end
+        --[[
+        for i = 1, DOTA_MAX_ABILITIES do
             local v = build[i]
             if v then
                 local inSlot = abs[i]
@@ -699,7 +723,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
                     end
 
                     -- Perform swap internally
-                    for j=i+1,23 do
+                    for j = i+1, DOTA_MAX_ABILITIES do
                         if build[i] == abs[j] then
                             abs[j] = abs[i]
                             break
@@ -739,7 +763,9 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
                 end
             end
         end
+        ]]
     end
+
     -- Add missing abilities
     for k,v in pairs(extraSkills) do
         -- Do they already have this skill?
@@ -754,6 +780,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
             local realAbility = k
 
             -- Add the ability
+            DebugPrint("ApplyBuild: Adding extra skill: "..realAbility.." to "..hero:GetUnitName())
             hero:AddAbility(realAbility)
 
             local ab1 = hero:FindAbilityByName(realAbility)
@@ -768,6 +795,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
             currentSkillList[hero][abNum] = realAbility
         end
     end
+
     -- Handle cooldowns
     for i = 0, hero:GetAbilityCount() - 1 do
         local ab = hero:GetAbilityByIndex(i)

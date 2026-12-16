@@ -4658,7 +4658,7 @@ function generateFormattedHeroStatsString(heroName, info) {
 			heroStats += heroStatsLine("heroStats_magicalResistance", info.MagicalResistance);
 		}
 
-		if (stringToDecimalPlaces(info.StatusManaRegen) != 0.01) {
+		if (stringToDecimalPlaces(info.StatusManaRegen) != 0) {
 			heroStats += heroStatsLine("heroStats_baseManaRegen", stringToDecimalPlaces(info.StatusManaRegen));
 		}
 

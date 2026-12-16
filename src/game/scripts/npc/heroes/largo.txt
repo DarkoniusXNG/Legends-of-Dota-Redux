@@ -10,7 +10,7 @@
 	"largo_frogstomp"
 	{
 		"ReduxFlags"                                                           "stun"
-		"ReduxPerks"                                                           "earth | water"
+		"ReduxPerks"                                                           "audio | earth | water"
 	}
 
 	"largo_croak_of_genius"
@@ -22,25 +22,25 @@
 	"largo_amphibian_rhapsody"
 	{
 		"ReduxFlags"                                                           "doNotRandom | tank | upgradeable"
-		"ReduxPerks"                                                           "water"
+		"ReduxPerks"                                                           "audio | water"
 	}
 
 	"largo_song_fight_song"
 	{
 		"ReduxFlags"                                                           "doNotRandom | support"
-		"ReduxPerks"                                                           "support"
+		"ReduxPerks"                                                           "audio | support"
 	}
 
 	"largo_song_double_time"
 	{
 		"ReduxFlags"                                                           "doNotRandom | mobility | support"
-		"ReduxPerks"                                                           "mobility | support"
+		"ReduxPerks"                                                           "audio | mobility | support"
 	}
 
 	"largo_song_good_vibrations"
 	{
 		"ReduxFlags"                                                           "doNotRandom | support"
-		"ReduxPerks"                                                           "support"
+		"ReduxPerks"                                                           "audio | support"
 	}
 
 	//=================================================================================================================
@@ -48,7 +48,7 @@
 	//=================================================================================================================
 	"largo_encore"
 	{
-		"AbilityBehavior"                   "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
 
 		"ReduxFlags"                                                           "support | upgradeablewithshard"
 		"ReduxPerks"                                                           "support"

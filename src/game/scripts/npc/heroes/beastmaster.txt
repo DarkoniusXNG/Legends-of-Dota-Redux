@@ -23,7 +23,7 @@
 	"beastmaster_primal_roar"
 	{
 		"ReduxFlags"                                                           "stun"
-		"ReduxPerks"                                                           "enemymoving | rage"
+		"ReduxPerks"                                                           "audio | enemymoving | rage"
 		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // long bkb piercing stun
 	}
 

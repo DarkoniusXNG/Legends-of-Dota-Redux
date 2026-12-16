@@ -567,7 +567,7 @@
             "damage_per_second" "60 100 140" // Pure damage type!
             "movement_slow" "-15 -20 -25"
             "interval" "0.1"
-            "lifesteal" "50" // spell lifesteal
+            "lifesteal" "50" // spell lifesteal based on damage done
             "distance"	"750" // break distance
             "duration" "12.0"
             "radius_scepter"

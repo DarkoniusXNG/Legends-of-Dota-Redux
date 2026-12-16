@@ -1,0 +1,113 @@
+// Abilities for Ursa
+"DOTAAbilities"
+{
+	"ursa_earthshock"
+	{
+		"ReduxPerks"                                                           "earth"
+	}
+
+	"ursa_overpower"
+	{
+		"ReduxPerks"                                                           "audio | rage"
+		"ReduxCost"                                                            "30" // high value low winrate
+		"ReduxBans"                                                            "tusk_walrus_punch"
+	}
+
+	"ursa_fury_swipes"
+	{
+		"ReduxFlags"                                                           "attack_modifier | physical"
+		"ReduxPerks"                                                           "attack_modifier | physical"
+		"ReduxCost"                                                            "60"
+		"ReduxBans"                                                            "ursa_fury_swipes_lod"
+	}
+
+	"ursa_enrage" // current Ultimate
+	{
+		"ReduxFlags"                                                           "upgradeable | tank | wtfAutoBan"
+		"ReduxPerks"                                                           "audio | rage | transformation"
+		"ReduxCost"                                                            "10"
+		"ReduxBans"                                                            "tinker_rearm" // invulnerability
+	}
+
+	"ursa_maul" // current Innate
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+	}
+
+	"ursa_bear_down" // old Innate
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE" // requires Enrage
+		"AbilityTextureName"                                                   "custom/npc_dota_hero_ursa_perk"
+
+		"MaxLevel"						"4"
+
+		"AbilityValues"
+		{
+			"debuff_amp"				"15 22 29 36"
+		}
+	}
+
+	// talents
+	"special_bonus_unique_ursa"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "ursa_fury_swipes"
+	}
+
+	"special_bonus_unique_ursa_2"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "ursa_earthshock"
+	}
+
+	"special_bonus_unique_ursa_3"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "ursa_earthshock"
+	}
+
+	"special_bonus_unique_ursa_4"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "ursa_fury_swipes"
+	}
+
+	"special_bonus_unique_ursa_7"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "ursa_overpower"
+	}
+
+	"special_bonus_unique_ursa_8"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "ursa_enrage"
+	}
+
+	"special_bonus_unique_ursa_maul_health"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "ursa_maul"
+	}
+}

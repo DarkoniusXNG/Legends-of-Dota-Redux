@@ -17,7 +17,7 @@
 	"sven_warcry"
 	{
 		"ReduxFlags"                                                           "mobility | support | tank"
-		"ReduxPerks"                                                           "mobility | rage | support"
+		"ReduxPerks"                                                           "audio | mobility | rage | support"
 	}
 
 	"sven_gods_strength"
@@ -55,6 +55,8 @@
 	//=================================================================================================================
 	"sven_wrath_of_god"
 	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+
 		"ReduxFlags"                                                           "attack_modifier | doNotRandom"
 		"ReduxPerks"                                                           "attack_modifier | rage"
 	}

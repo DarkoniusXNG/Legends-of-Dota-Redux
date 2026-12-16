@@ -19,8 +19,12 @@ function SecondLife( OnDeathKeys )
 		end
 	end
 
-	-- Refresh items
-	for i = DOTA_ITEM_SLOT_1, DOTA_STASH_SLOT_6 do
+	-- Refresh items (only active slots so not backpack or stash)
+	local max_slot = DOTA_ITEM_SLOT_6
+	if unit:HasModifier("modifier_spoons_stash_oaa") then
+		max_slot = DOTA_ITEM_SLOT_9
+	end
+	for i = DOTA_ITEM_SLOT_1, max_slot do
 		local item = unit:GetItemInSlot(i)
 		if item and IsValidEntity(item) then
 			if item.EndCooldown then

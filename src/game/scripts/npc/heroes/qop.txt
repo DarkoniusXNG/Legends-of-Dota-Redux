@@ -1,0 +1,129 @@
+// Abilities for Queen of Pain
+"DOTAAbilities"
+{
+	"queenofpain_shadow_strike"
+	{
+		"ReduxFlags"                                                           "upgradeable"
+		"ReduxPerks"                                                           "blades | dagger | poison"
+	}
+
+	"queenofpain_blink"
+	{
+		"ReduxFlags"                                                           "mobility"
+		"ReduxPerks"                                                           "mobility | blink"
+		"ReduxCost"                                                            "100"
+		//"ReduxBans"                                                            "nyx_assassin_burrow | nyx_assassin_burrow_redux" // Burrow roots you
+	}
+
+	"queenofpain_scream_of_pain"
+	{
+		"ReduxPerks"                                                           "audio"
+	}
+
+	"queenofpain_sonic_wave"
+	{
+		"ReduxPerks"                                                           "audio | skillshot | enemymoving"
+	}
+
+	"queenofpain_succubus" // current Innate
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+
+		"ReduxFlags"                                                           "lifesteal"
+	}
+
+	"queenofpain_bondage" // old Facet
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"                                                   "custom/npc_dota_hero_queenofpain_perk"
+
+		"MaxLevel"                                                             "4"
+
+		"Innate"                                                               "0"
+
+		"ReduxFlags"                                                           "tank"
+
+		"AbilityValues"
+		{
+			"spell_reflect_pct"			"20 25 30 35"
+			"radius"
+			{
+				"value"			"1200 1400 1600 1800"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+
+	"queenofpain_masochist" // old Innate
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"                                                   "custom/npc_dota_hero_queenofpain_perk"
+
+		"MaxLevel"                                                             "4"
+
+		"Innate"                                                               "0"
+
+		"ReduxPerks"                                                           "self_damage"
+
+		"AbilityValues"
+		{
+			"spell_amplification"			"14 18 22 26"
+			"damage_reflected_to_self"		"20"
+		}
+	}
+
+	// talents
+	"special_bonus_unique_queen_of_pain_1"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "queenofpain_shadow_strike"
+	}
+
+	"special_bonus_unique_queen_of_pain_2"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "queenofpain_scream_of_pain"
+	}
+
+	"special_bonus_unique_queen_of_pain_3"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "queenofpain_sonic_wave"
+	}
+
+	"special_bonus_unique_queen_of_pain_4"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "queenofpain_shadow_strike"
+	}
+
+	"special_bonus_unique_queen_of_pain_6"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "queenofpain_blink"
+	}
+
+	"special_bonus_unique_queen_of_pain_7"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+
+		"TalentRequiredAbility"                                                   "queenofpain_sonic_wave"
+	}
+}

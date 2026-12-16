@@ -15,7 +15,7 @@ function swain_demonic_ascension:OnSpellStart()
 
   -- Apply buff
   caster:AddNewModifier(caster, self, "modifier_swain_demonic_ascension_buff", {duration = max_buff_duration})
-  
+
   -- Sound
   caster:EmitSound("Hero_Nightstalker.Trickling_Fear")
 end
@@ -48,7 +48,7 @@ function modifier_swain_demonic_ascension_buff:OnCreated()
   local max_demonic_energy = ability:GetSpecialValueFor("max_demonic_energy") -- 50
   local interval = ability:GetSpecialValueFor("interval") -- 0.5
   local radius = ability:GetSpecialValueFor("radius") -- 650
-  
+
   -- AoE particle
   self.particle = ParticleManager:CreateParticle("particles/units/heroes/hero_night_stalker/nightstalker_crippling_fear_aura.vpcf", PATTACH_ABSORIGIN_FOLLOW, self:GetParent())
   ParticleManager:SetParticleControl(self.particle, 2, Vector(radius, radius, radius))
@@ -313,7 +313,7 @@ function modifier_swain_demonic_ascension_debuff:OnCreated()
   -- KVs that are needed
   local interval = ability:GetSpecialValueFor("interval") -- 0.5
   local max_buff_duration = ability:GetSpecialValueFor("max_buff_duration") -- 100
-  
+
   local caster_location = caster:GetAbsOrigin()
 
   -- Particle
@@ -381,11 +381,6 @@ function modifier_swain_demonic_ascension_debuff:OnIntervalThink()
   local heal_per_second = ability:GetSpecialValueFor("heal_per_second") -- 15/27.5/40
   local heal_penalty_against_creeps = ability:GetSpecialValueFor("heal_penalty") -- 90
 
-  -- Reduce heal percent percent against illusions and creeps - same rule as spell lifesteal
-  if not parent:IsRealHero() then
-    heal_per_second = heal_per_second * (1 - heal_penalty_against_creeps/100)
-  end
-
   local damage_table = {
     attacker = caster,
     victim = parent,
@@ -397,16 +392,17 @@ function modifier_swain_demonic_ascension_debuff:OnIntervalThink()
   -- Apply damage to the parent
   ApplyDamage(damage_table)
 
-  -- Calculate heal amount indepently from the dmg
-  local heal_amount = heal_per_second * interval
-  -- Heal the caster (like spell lifesteal)
-  --caster:Heal(heal_amount, ability) -- Heal amp and heal reduction doesnt work with Heal method -> using HealWithParams instead
-  caster:HealWithParams(heal_amount, ability, false, true, caster, true)
+  -- Changing damage type and damage flags of the event just to make it work always
+  -- Changing damage because it's independent from the dmg
+  local spell_lifesteal_event = {
+    attacker = caster,
+    damage_type = DAMAGE_TYPE_MAGICAL,
+    damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR,
+    unit = parent,
+    damage = heal_per_second * interval,
+  }
 
-  -- Particle
-  --local particle = ParticleManager:CreateParticle("particles/items3_fx/octarine_core_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, caster)
-  --ParticleManager:SetParticleControl(particle, 0, caster:GetAbsOrigin())
-  --ParticleManager:ReleaseParticleIndex(particle)
+  SpellLifestealCustom(spell_lifesteal_event, ability, 100, heal_penalty_against_creeps, true, true)
 end
 
 function modifier_swain_demonic_ascension_debuff:OnDestroy()

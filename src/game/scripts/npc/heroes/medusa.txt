@@ -24,7 +24,7 @@
 	//=================================================================================================================
 	"medusa_split_shot"
 	{
-		"ReduxFlags"		"aoe_attack | attack_modifier | instant_attacks | semi_passive | upgradeable"
+		"ReduxFlags"		"aoe_attack | attack_modifier | instant_attacks | semi_passive" // instant_attacks because of scepter
 		"ReduxPerks"		"attack_modifier | ranger"
 		"ReduxBans"			"holdout_multishot"
 		"ReduxCost"			"10"
@@ -44,7 +44,7 @@
 	"medusa_mana_shield"
 	{
 		"ReduxFlags"		"tank | mana"
-		"ReduxCost"			"40"
+		"ReduxCost"			"80"
 	}
 
 	//=================================================================================================================

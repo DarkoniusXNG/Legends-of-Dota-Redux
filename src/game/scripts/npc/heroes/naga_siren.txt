@@ -73,6 +73,8 @@
 	"naga_siren_eelskin"
 	{
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+
+		"ReduxFlags"                    "tank"
 	}
 
 	//=================================================================================================================
@@ -104,7 +106,7 @@
 	"naga_siren_song_of_the_siren"
 	{
 		"ReduxFlags"                                                           "support | wtfAutoBan"
-		"ReduxPerks"                                                           "support | sleep"
+		"ReduxPerks"                                                           "audio | support | sleep"
 		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // trolling
 	}
 
@@ -147,7 +149,7 @@
 		"ReduxFlags"					"doNotRandom | upgradeable"
 		"ReduxPerks"                	"enemymoving | water | channeled"
 	}
-	
+
 	//=================================================================================================================
 	// Naga Siren: Slithereen Cutlass (unknown)
 	//=================================================================================================================

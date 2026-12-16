@@ -23,12 +23,13 @@
 	"witch_doctor_death_ward"
 	{
 		"ReduxFlags"                                                           "summon | upgradeable"
-		"ReduxPerks"                                                           "channeled | undead"
+		"ReduxPerks"                                                           "audio | channeled | undead"
 	}
 
 	"witch_doctor_voodoo_switcheroo"
 	{
 		"ReduxFlags"                                                           "doNotRandom | upgradeable | wtfAutoBan"
+		"ReduxPerks"                                                           "audio"
 		"ReduxBans"                                                            "tinker_rearm | dazzle_bad_juju_redux" // invulnerability
 
 		"MaxLevel"                      "4"

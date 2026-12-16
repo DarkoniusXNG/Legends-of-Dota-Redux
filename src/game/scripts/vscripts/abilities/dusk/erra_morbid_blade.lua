@@ -8,7 +8,7 @@ function erra_morbid_blade:OnSpellStart()
 	local threshold = self:GetSpecialValueFor("pure_threshold")
 
 	local damage = self:GetAbilityDamage()
-	local lifesteal = (self:GetSpecialValueFor("lifesteal")/100)
+	local lifesteal = self:GetSpecialValueFor("lifesteal")
 
 	local sound = "Erra.MorbidBlade"
 	local particle = "particles/units/heroes/hero_erra/morbid_blade.vpcf"
@@ -45,13 +45,21 @@ function erra_morbid_blade:OnSpellStart()
 
 	unit:EmitSound(sound)
 
-	for k,v in pairs(enemy_found) do
-		DealDamage(v,caster,damage,damage_type)
+	local lifesteal_event = {
+		attacker = caster,
+		damage_type = DAMAGE_TYPE_PHYSICAL, -- we put physical to make lifesteal always work
+		damage_flags = DOTA_DAMAGE_FLAG_BYPASSES_PHYSICAL_BLOCK, -- we put this to make lifesteal always work
+	}
 
-		if v:IsHero() then
-			caster:Heal(v:GetHealthDeficit()*lifesteal,caster)
-		else
-			caster:Heal(v:GetHealthDeficit()*(lifesteal*0.5),caster)
+	for _, v in pairs(enemy_found) do
+		if v and not v:IsNull() then
+			DealDamage(v,caster,damage,damage_type)
+			if caster:IsAlive() then
+				lifesteal_event.unit = v -- lifesteal is reduced against creeps, illusions etc.
+				lifesteal_event.damage = v:GetHealthDeficit() -- lifesteal is not based on dmg done but on missing hp
+
+				NormalLifestealCustom(lifesteal_event, self, lifesteal, 50, true)
+			end
 		end
 	end
 end

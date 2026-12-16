@@ -118,6 +118,8 @@
 	//=================================================================================================================
 	"grimstroke_ink_trail"
 	{
+		//"AbilityBehavior"                                  "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+
 		"ReduxFlags"	"tank"
 		//"ReduxPerks"	""
 		"ReduxCost"		"40" // works on any hero + dmg reduction is very powerful + scales per hero lvl

@@ -30,11 +30,6 @@ function ExplosiveSporeDamageAndHeal(keys)
     local damage = ability:GetLevelSpecialValueFor("damage", ability_level - 1)
     local spell_lifesteal = ability:GetLevelSpecialValueFor("lifesteal_hero", ability_level - 1)
 
-    local spell_lifesteal_penalty_against_creeps = 80
-
-    -- Needs to be done before the damage
-    local isTargetHero = target:IsRealHero() or target:IsStrongIllusionCustom()
-
 	local damage_table = {
         attacker = caster,
         ability = ability,
@@ -45,7 +40,7 @@ function ExplosiveSporeDamageAndHeal(keys)
 
     local damage_done = ApplyDamage(damage_table)
 
-    -- Don't heal while dead
+    -- Spell lifesteal should not work while dead
     if not caster:IsAlive() then
         return
     end
@@ -55,21 +50,13 @@ function ExplosiveSporeDamageAndHeal(keys)
         return
     end
 
-    -- Calculate the lifesteal (heal) amount
-    local spell_lifesteal_amount = 0
-    if isTargetHero then
-        spell_lifesteal_amount = damage_done * spell_lifesteal / 100
-    else
-        -- Illusions are treated as creeps too
-        spell_lifesteal_amount = damage_done * (spell_lifesteal / 100) * (1 - spell_lifesteal_penalty_against_creeps / 100)
-    end
+	local spell_lifesteal_event = {
+        attacker = caster,
+	    damage_type = DAMAGE_TYPE_MAGICAL, -- we put magical to make spell lifesteal always work
+	    damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR, -- we put this to make spell lifesteal always work
+	    unit = target,
+	    damage = damage_done,
+    }
 
-    -- Particle and spell lifesteal
-    if spell_lifesteal_amount > 0 then
-        -- Spell Lifesteal
-        caster:HealWithParams(spell_lifesteal_amount, ability, false, true, caster, true)
-        local particle1 = ParticleManager:CreateParticle("particles/items3_fx/octarine_core_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, caster)
-        ParticleManager:SetParticleControl(particle1, 0, caster:GetAbsOrigin())
-        ParticleManager:ReleaseParticleIndex(particle1)
-    end
+    SpellLifestealCustom(spell_lifesteal_event, ability, spell_lifesteal, 80, true, true)
 end
