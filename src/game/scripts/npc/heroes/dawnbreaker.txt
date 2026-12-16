@@ -20,7 +20,7 @@
 
 	"dawnbreaker_luminosity"
 	{
-		"ReduxFlags"                                                           "attack_modifier | crit | support"
+		"ReduxFlags"                                                           "attack_modifier | crit | lifesteal | support"
 		"ReduxPerks"                                                           "attack_modifier | light | support"
 	}
 

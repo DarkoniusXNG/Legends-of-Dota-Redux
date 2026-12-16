@@ -10451,6 +10451,7 @@
 "lod_cat_tank" "Tank"
 "lod_cat_upgradeable" "Aghanim's Scepter"
 "lod_cat_upgradeablewithshard" "Aghanim's Shard"
+"lod_cat_lifesteal"  "Lifesteal & Spell Lifesteal"
 "lodBalanceMessage" "<font color='#70EA72'>This is the drafting phase</font>. You need to select a HERO and ABILITIES. Once you have selected both, press the lock build button to proceed. You may unlock your build at any stage, however, you will not be able to change your build while it is locked. <br><br><font color='#70EA72'>Points Mode is on.</font> In Points Mode you have limited points to spend on abilities. Abilities are priced by how powerful they are and abilities with no price tags are free. Have fun!"
 "lodBanAnd" " and "
 "lodBanningInstructions" "Drag abilities or heroes here to ban them."

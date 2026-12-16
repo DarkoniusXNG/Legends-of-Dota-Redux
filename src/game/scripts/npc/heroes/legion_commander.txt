@@ -22,7 +22,7 @@
 	//=================================================================================================================
 	"legion_commander_moment_of_courage"
 	{
-		"ReduxFlags"             	"attack_modifier"
+		"ReduxFlags"             	"attack_modifier | lifesteal"
 		"ReduxPerks"             	"attack_modifier | rage"
 		"ReduxCost"               	"10"
 	}

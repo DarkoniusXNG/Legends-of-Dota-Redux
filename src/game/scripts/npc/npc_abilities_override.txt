@@ -116,21 +116,32 @@
 
 "DOTAAbilities"
 {
+	"broodmother_spiders_milk"
+	{
+		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+
+		"ReduxFlags"                                                           "lifesteal"
+		//"ReduxPerks"                                                           ""
+	}
+
 	"odobenus_blight"
 	{
 		"ReduxFlags"                                                           "attack_modifier"
 		"ReduxPerks"                                                           "attack_modifier | neutral | undead"
 	}
+
 	"eimermole_miners_aura"
 	{
 		//"ReduxFlags"                                                           ""
 		"ReduxPerks"                                                           "aura | neutral" // not support because it affects enemies
 	}
+
 	"ogre_seal_pup_disapproval_aura"
 	{
 		//"ReduxFlags"                                                           ""
 		"ReduxPerks"                                                           "aura | neutral" // not support because it affects enemies
 	}
+
 	"ogre_seal_flop"
 	{
 		"ReduxFlags"                                                           "mobility"
@@ -160,16 +171,19 @@
 			"neutral_cast_attempt_cooldown"		"8"
 		}
 	}
+
 	"mud_golem_hurl_big_boulder"
 	{
 		"ReduxFlags"                                                           "stun"
 		"ReduxPerks"                                                           "earth | neutral | skillshot"
 	}
+
 	"eimermole_miners_slam"
 	{
 		//"ReduxFlags"                                                           ""
 		"ReduxPerks"                                                           "earth | neutral"
 	}
+
 	"radigull_eggstremism"
 	{
 		"ReduxFlags"                                                           "silence"
@@ -219,7 +233,7 @@
 		}
 	}
 
-	"puck_puckish"
+	"puck_puckish" // current Innate
 	{
 		"ReduxFlags"                                                           "doNotRandom | mana"
 	}
@@ -1848,7 +1862,7 @@
 
 	"spawnlord_aura"
 	{
-		"ReduxFlags"		"support | tank"
+		"ReduxFlags"		"lifesteal | support | tank"
 		"ReduxPerks"		"aura | neutral | support"
 		"ReduxCost"			"10"
 
@@ -2204,7 +2218,7 @@
 
 	"troll_warlord_battle_trance"
 	{
-		"ReduxFlags"                                                           "wtfAutoBan"
+		"ReduxFlags"                                                           "lifesteal | wtfAutoBan"
 		"ReduxPerks"                                                           "rage | transformation"
 		"ReduxBans"                                                            "tinker_rearm | dazzle_bad_juju_redux" // invulnerability
 	}
@@ -2373,6 +2387,7 @@
 
 	"broodmother_insatiable_hunger"
 	{
+		"ReduxFlags"                                                           "lifesteal"
 		"ReduxPerks"                                                           "rage"
 		"ReduxCost"                                                            "10"
 	}

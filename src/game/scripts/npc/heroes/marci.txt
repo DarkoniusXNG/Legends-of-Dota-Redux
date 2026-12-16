@@ -33,7 +33,7 @@
 	//=================================================================================================================
 	"marci_guardian"
 	{
-		"ReduxFlags"	"attack_modifier | semi_passive | support"
+		"ReduxFlags"	"attack_modifier | lifesteal | semi_passive | support"
 		"ReduxPerks"	"attack_modifier | support"
 	}
 
@@ -42,7 +42,7 @@
 	//=================================================================================================================
 	"marci_bodyguard"
 	{
-		"ReduxFlags"	"attack_modifier | semi_passive | support"
+		"ReduxFlags"	"attack_modifier | lifesteal | semi_passive | support"
 		"ReduxPerks"	"attack_modifier | support"
 		"ReduxCost"		"20"
 	}

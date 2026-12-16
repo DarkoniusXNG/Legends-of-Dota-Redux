@@ -31,7 +31,7 @@
 	//=================================================================================================================
 	"lycan_pack_hunter"
 	{
-		"ReduxFlags"                                                           "attack_modifier"
+		"ReduxFlags"                                                           "attack_modifier | lifesteal"
 		"ReduxPerks"                                                           "attack_modifier"
 	}
 

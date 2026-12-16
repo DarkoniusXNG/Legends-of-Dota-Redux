@@ -24,7 +24,7 @@
             "non_hero_max_hp_heal" "15 20 25 30"
         }
 
-        "ReduxFlags"                                                           "dota_custom"
+        "ReduxFlags"                                                           "dota_custom | lifesteal"
         "ReduxPerks"                                                           "blood"
         "ReduxCost"                                                            "70"
     }
