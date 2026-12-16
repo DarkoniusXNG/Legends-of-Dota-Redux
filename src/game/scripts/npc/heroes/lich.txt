@@ -21,7 +21,7 @@
 	"lich_chain_frost"
 	{
 		"ReduxPerks"                                                           "ice"
-		"ReduxCost"                                                            "30"
+		"ReduxCost"                                                            "40"
 	}
 
 	"lich_ice_spire"

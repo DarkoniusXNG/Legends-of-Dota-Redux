@@ -13,7 +13,7 @@
 
 	"rubick_arcane_supremacy" // current Passive
 	{
-		"ReduxCost"                                                            "40"
+		"ReduxCost"                                                            "30"
 	}
 
 	"rubick_spell_steal" // current Ultimate

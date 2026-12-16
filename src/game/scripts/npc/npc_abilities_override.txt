@@ -321,6 +321,7 @@
 
 		"ReduxFlags"                                                           "physical | tank"
 		"ReduxPerks"                                                           "nature | physical | transformation"
+		"ReduxCost"                                                            "30"
 
 		"MaxLevel"						"3"
 
@@ -2212,7 +2213,7 @@
 	{
 		"ReduxFlags"                                                           "mobility"
 		"ReduxPerks"                                                           "mobility | blink"
-		"ReduxCost"                                                            "30"
+		"ReduxCost"                                                            "40"
 	}
 
 	"void_spirit_dissimilate"
@@ -2400,7 +2401,7 @@
 	{
 		"ReduxFlags"                                                           "stun | tank | upgradeable | disarm_break" // tank because of scepter
 		"ReduxPerks"                                                           "nature"
-		"ReduxCost"                                                            "30"
+		"ReduxCost"                                                            "40"
 	}
 
 	"broodmother_spawn_spiderlings"
@@ -2750,7 +2751,7 @@
 
 	"terrorblade_metamorphosis"
 	{
-		"ReduxCost"                                                            "30"
+		"ReduxCost"                                                            "40"
 		"ReduxPerks"                                                           "demon | transformation"
 	}
 

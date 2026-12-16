@@ -25,6 +25,7 @@
 	{
 		"ReduxFlags"            "attack_modifier"
 		"ReduxPerks"          	"attack_modifier | light"
+		"ReduxCost"             "10"
 	}
 
 	"omniknight_guardian_angel"
