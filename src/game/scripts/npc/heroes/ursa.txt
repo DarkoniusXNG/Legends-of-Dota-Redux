@@ -17,7 +17,7 @@
 	{
 		"ReduxFlags"                                                           "attack_modifier | physical"
 		"ReduxPerks"                                                           "attack_modifier | physical"
-		"ReduxCost"                                                            "80"
+		"ReduxCost"                                                            "60"
 		"ReduxBans"                                                            "ursa_fury_swipes_lod"
 	}
 
