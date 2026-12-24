@@ -3,6 +3,24 @@ if CDOTA_BaseNPC then
 	function CDOTA_BaseNPC:IsSpiritBearCustom()
 		return string.find(self:GetUnitName(), "npc_dota_lone_druid_bear")
 	end
+	
+	function CDOTA_BaseNPC:IsMonkeyKingCloneCustom()
+		local monkey_king_soldier_modifiers = {
+			"modifier_monkey_king_fur_army_soldier_hidden",
+			"modifier_monkey_king_fur_army_soldier",
+			"modifier_monkey_king_fur_army_thinker",
+			"modifier_monkey_king_fur_army_soldier_inactive",
+			"modifier_monkey_king_fur_army_soldier_in_position",
+		}
+
+		for _, v in pairs(monkey_king_soldier_modifiers) do
+			if self:HasModifier(v) then
+				return true
+			end
+		end
+
+		return false
+	end
 
 	function CDOTA_BaseNPC:HasShardCustom()
 		return self:HasModifier("modifier_item_aghanims_shard")
@@ -376,7 +394,36 @@ if CDOTA_BaseNPC then
 	end
 
 	function CDOTA_BaseNPC:HasUnitFlag(flag)
-		return GameRules.perks[flag][self:GetName()] ~= nil
+		if flag == "male" then
+			if self:HasAbilityFlag("Bearded") or self:HasAbilityFlag("NicePecs") or self:HasAbilityFlag("Potbelly") or (self:HasAbilityFlag("Parent") and not self:HasAbilityFlag("Female")) then
+				return true
+			end
+		end
+		if flag == "female" then
+			if self:HasUnitFlag("Female") then
+				return true
+			end
+		end
+		local name = self:GetUnitName()
+		local unit_data = GetUnitKeyValuesByName(name)
+		if unit_data then
+			if unit_data.Adjectives then
+				if unit_data.Adjectives[flag] then
+					return tonumber(unit_data.Adjectives[flag]) ~= 0
+				end
+			end
+		end
+		if self:IsHero() then
+			local base_hero_data = GetUnitKeyValuesByName("npc_dota_hero_base")
+			if base_hero_data then
+				if base_hero_data.Adjectives then
+					if base_hero_data.Adjectives[flag] then
+						return tonumber(base_hero_data.Adjectives[flag]) ~= 0
+					end
+				end
+			end
+		end
+		return GameRules.perks[flag][name] ~= nil
 	end
 
 	function CDOTA_BaseNPC:IsSleeping()

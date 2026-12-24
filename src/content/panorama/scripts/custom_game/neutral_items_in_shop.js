@@ -15,6 +15,7 @@ function FindDotaHudElement(id) {
 	return GetDotaHud().FindChildTraverse(id);
 }
 
+// unused
 function MakeNeutralItemsInShopColored() {
 	var itemsTier = FindDotaHudElement('GridNeutralItems');
 	var correctItemsInTier = itemsTier.FindChildrenWithClassTraverse('MainShopItem');
@@ -24,6 +25,7 @@ function MakeNeutralItemsInShopColored() {
 	}
 }
 
+// unused
 function OverrideDotaNeutralItemsShop() {
 	var shop_grid_1 = FindDotaHudElement("GridNeutralsCategory")
 	if(shop_grid_1) {

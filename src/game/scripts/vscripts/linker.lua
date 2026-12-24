@@ -9,6 +9,7 @@ local hero_names = {
 	"bane", -- ok, bot
 	"batrider", -- ok
 	"beastmaster", -- ok
+	--"bex",
 	"bloodseeker", -- ok, bot
 	"bounty_hunter", -- NEEDS REPLACEMENT, bot
 	"brewmaster", -- ok, A tier
@@ -46,6 +47,7 @@ local hero_names = {
 	"keeper_of_the_light", -- ok, A tier
 	"kez", -- ok, D tier
 	"kunkka", -- ok, S tier, bot
+	--"largo",
 	"legion_commander", -- ok
 	"leshrac", -- ok, S tier
 	"lich", -- ok, bot

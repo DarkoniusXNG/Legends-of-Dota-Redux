@@ -396,10 +396,10 @@ function Pregame:init()
 
     --List of keys in perks.kv, that aren't perks
     local NotPerks = {
-        chen_creep_abilities = true,
-        male = true,
-        female = true,
-        heroAbilityPairs = true,
+		chen_creep_abilities = true,
+		male = true,
+		female = true,
+		heroAbilityPairs = true,
     }
     local ability_perks = {}
     local function AddPerkToAbility(ability, perk)
@@ -1433,7 +1433,7 @@ function Pregame:onThink()
         if GameRules:State_Get() < DOTA_GAMERULES_STATE_PRE_GAME then
             return 0.1
         end
-        CustomGameEventManager:Send_ServerToAllClients("MakeNeutralItemsInShopColored", {})
+
         -- Do things after a small delay
         local this = self
 
@@ -8072,7 +8072,7 @@ function Pregame:fixSpawningIssues()
             local mainHero = PlayerResource:GetSelectedHeroEntity(playerID)
 
             -- Fix up tempest doubles/etc
-            if self.spawnedHeroesFor[playerID] and mainHero and mainHero ~= spawnedUnit and not spawnedUnit:IsSpiritBearCustom() then
+            if self.spawnedHeroesFor[playerID] and mainHero and mainHero ~= spawnedUnit and not spawnedUnit:IsSpiritBearCustom() and not hero:IsMonkeyKingCloneCustom() then
                 local notOnIllusions = {
                     lone_druid_spirit_bear = true,
                     necronomicon_warrior_last_will_lod = true,

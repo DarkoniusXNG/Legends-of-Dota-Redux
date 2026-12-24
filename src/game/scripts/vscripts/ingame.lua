@@ -127,10 +127,202 @@ end
 
 function Ingame:OnPlayerReconnect(keys)
     Timers:CreateTimer(function()
-        local player = PlayerResource:GetPlayer(keys.PlayerID)
-        CustomGameEventManager:Send_ServerToAllClients("MakeNeutralItemsInShopColored", {})
-        CustomGameEventManager:Send_ServerToPlayer(player, "lodAttemptReconnect", {})
-    end, DoUniqueString('reconnect'), 4.0)
+        local playerID = keys.PlayerID
+        local player = PlayerResource:GetPlayer(playerID)
+        if player then
+            CustomGameEventManager:Send_ServerToPlayer(player, "lodAttemptReconnect", {})
+        end
+        local game_state = GameRules:State_Get()
+        if game_state == DOTA_GAMERULES_STATE_CUSTOM_GAME_SETUP or game_state >= DOTA_GAMERULES_STATE_POST_GAME then
+            return
+        elseif game_state == DOTA_GAMERULES_STATE_HERO_SELECTION or game_state == DOTA_GAMERULES_STATE_STRATEGY_TIME then
+            if not Pregame.selectedSkills[playerID] then
+                Pregame.selectedSkills[playerID] = {}
+                for i = 1, Pregame.optionStore['lodOptionCommonMaxSlots'] do
+                    local randomSkill = Pregame:findRandomSkill({}, i, playerID)
+                    Pregame.selectedSkills[playerID][i] = randomSkill
+                end
+            end
+
+            if not Pregame.selectedHeroes[playerID] then
+                Pregame.selectedHeroes[playerID] = Pregame:getRandomHero()
+            end
+
+            if not Pregame.selectedPlayerAttr[playerID] then
+                Pregame.selectedPlayerAttr[playerID] = 'all'
+            end
+            if player then
+                player:SetSelectedHero(Pregame.selectedHeroes[playerID])
+            end
+        elseif game_state == DOTA_GAMERULES_STATE_PRE_GAME or game_state == DOTA_GAMERULES_STATE_GAME_IN_PROGRESS then
+            local player_skills = Pregame.selectedSkills[playerID]
+            local player_hero = Pregame.selectedHeroes[playerID]
+            local player_attr = Pregame.selectedPlayerAttr[playerID]
+            if not player_skills then
+                player_skills = {}
+                for i = 1, Pregame.optionStore['lodOptionCommonMaxSlots'] do
+                    local randomSkill = Pregame:findRandomSkill({}, i, playerID)
+                    player_skills[i] = randomSkill
+                end
+            end
+
+            if not player_hero then
+                player_hero = Pregame:getRandomHero()
+            end
+
+            if not player_attr then
+                player_attr = 'all'
+            end
+
+            local newBuild = util:DeepCopy(player_skills)
+            newBuild.hero = player_hero
+            newBuild.setAttr = player_attr
+
+            local all_heroes = FindUnitsInRadius(
+                PlayerResource:GetTeam(playerID),
+                Vector(0, 0, 0),
+                nil,
+                FIND_UNITS_EVERYWHERE,
+                DOTA_UNIT_TARGET_TEAM_FRIENDLY,
+                DOTA_UNIT_TARGET_HERO,
+                DOTA_UNIT_TARGET_FLAG_DEAD + DOTA_UNIT_TARGET_FLAG_INVULNERABLE + DOTA_UNIT_TARGET_FLAG_OUT_OF_WORLD + DOTA_UNIT_TARGET_FLAG_NOT_ILLUSIONS,
+                FIND_ANY_ORDER,
+                false
+            )
+            local hero_in_world
+            for _, hero in pairs(all_heroes) do
+                if hero and not hero:IsNull() then
+                    if hero.GetPlayerOwnerID ~= nil and hero.GetPlayerID ~= nil then
+                        if (hero:GetPlayerOwnerID() == playerID or hero:GetPlayerID() == playerID) and not hero:IsSpiritBearCustom() and not hero:IsClone() and not hero:IsTempestDouble() and not hero:IsMonkeyKingCloneCustom() then
+                            hero_in_world = hero
+                        end
+                    end
+                end
+            end
+            local assigned_hero
+            if player then
+                assigned_hero = player:GetAssignedHero()
+            end
+            local selected_hero = PlayerResource:GetSelectedHeroEntity(playerID)
+            -- If player has no hero at all -> give him one
+            if player and not hero_in_world and not assigned_hero and not selected_hero then
+                PrecacheUnitByNameAsync(player_hero, function ( )
+                    print("[Ingame:OnPlayerReconnect] Successfully precached "..player_hero)
+                    local new_hero = CreateHeroForPlayer(player_hero, player)
+                    player:SetAssignedHeroEntity(new_hero)
+                    SkillManager:ApplyBuild(new_hero, newBuild)
+                    network:hideHeroBuilder(player)
+                    network:setSelectedAbilities(playerID, player_skills)
+                    network:setSelectedHero(playerID, newBuild.hero)
+                    network:setSelectedAttr(playerID, newBuild.setAttr)
+                    Pregame:applyExtraAbility(new_hero)
+                    Pregame:fixSpawnedHero(new_hero)
+
+                    if new_hero:GetTeam() == DOTA_TEAM_BADGUYS then
+                        local ent = Entities:FindByClassname(nil, "info_player_start_badguys")
+                        new_hero:SetAbsOrigin(ent:GetAbsOrigin())
+                        new_hero:AddNewModifier(new_hero, nil, "modifier_phased", {duration = 2})
+                    elseif new_hero:GetTeam() == DOTA_TEAM_GOODGUYS then
+                        local ent = Entities:FindByClassname(nil, "info_player_start_goodguys")
+                        new_hero:SetAbsOrigin(ent:GetAbsOrigin())
+                        new_hero:AddNewModifier(new_hero, nil, "modifier_phased", {duration = 2})
+                    end
+                end, playerID)
+				return
+            end
+
+            local hero_in_the_world_name
+            local assigned_hero_name
+            local selected_hero_name
+            if hero_in_world then
+                hero_in_the_world_name = hero_in_world:GetUnitName()
+            end
+            if assigned_hero then
+                assigned_hero_name = assigned_hero:GetUnitName()
+            end
+            if selected_hero then
+                selected_hero_name = selected_hero:GetUnitName()
+            end
+            -- If all found heroes dont match, remove all of them and give the player one that does match
+            if hero_in_the_world_name ~= player_hero and assigned_hero_name ~= player_hero and selected_hero_name ~= player_hero then
+                if assigned_hero then
+                    UTIL_Remove(assigned_hero)
+                end
+                Timers:CreateTimer(function()
+                    if selected_hero then
+                        UTIL_Remove(selected_hero)
+                    end
+                end)
+                if player then
+                    PrecacheUnitByNameAsync(player_hero, function ( )
+                        print("[Ingame:OnPlayerReconnect] Successfully precached "..player_hero)
+                        Timers:CreateTimer(function()
+                            if hero_in_world then
+                                UTIL_Remove(hero_in_world)
+                            end
+                        end)
+                        local new_hero = CreateHeroForPlayer(player_hero, player)
+                        player:SetAssignedHeroEntity(new_hero)
+                        SkillManager:ApplyBuild(new_hero, newBuild)
+                        network:hideHeroBuilder(player)
+                        network:setSelectedAbilities(playerID, player_skills)
+                        network:setSelectedHero(playerID, newBuild.hero)
+                        network:setSelectedAttr(playerID, newBuild.setAttr)
+                        Pregame:applyExtraAbility(new_hero)
+                        Pregame:fixSpawnedHero(new_hero)
+
+                        if new_hero:GetTeam() == DOTA_TEAM_BADGUYS then
+                            local ent = Entities:FindByClassname(nil, "info_player_start_badguys")
+                            new_hero:SetAbsOrigin(ent:GetAbsOrigin())
+                            new_hero:AddNewModifier(new_hero, nil, "modifier_phased", {duration = 2})
+                        elseif new_hero:GetTeam() == DOTA_TEAM_GOODGUYS then
+                            local ent = Entities:FindByClassname(nil, "info_player_start_goodguys")
+                            new_hero:SetAbsOrigin(ent:GetAbsOrigin())
+                            new_hero:AddNewModifier(new_hero, nil, "modifier_phased", {duration = 2})
+                        end
+                    end, playerID)
+					return
+                end
+            end
+                
+            if hero_in_world then
+                if hero_in_the_world_name ~= player_hero then
+                    PrecacheUnitByNameAsync(player_hero, function ( )
+                        print("[Ingame:OnPlayerReconnect] Successfully precached "..player_hero)
+                        local new_hero = PlayerResource:ReplaceHeroWith(playerID, player_hero, 0, 0)
+                        --Timers:CreateTimer(function()
+                            --if hero_in_world then
+                                --UTIL_Remove(hero_in_world)
+                            --end
+                        --end)
+                        player:SetAssignedHeroEntity(new_hero)
+                        SkillManager:ApplyBuild(new_hero, newBuild)
+                        network:hideHeroBuilder(player)
+                        network:setSelectedAbilities(playerID, player_skills)
+                        network:setSelectedHero(playerID, newBuild.hero)
+                        network:setSelectedAttr(playerID, newBuild.setAttr)
+                        Pregame:applyExtraAbility(new_hero)
+                        Pregame:fixSpawnedHero(new_hero)
+
+                        if new_hero:GetTeam() == DOTA_TEAM_BADGUYS then
+                            local ent = Entities:FindByClassname(nil, "info_player_start_badguys")
+                            new_hero:SetAbsOrigin(ent:GetAbsOrigin())
+                            new_hero:AddNewModifier(new_hero, nil, "modifier_phased", {duration = 2})
+                        elseif new_hero:GetTeam() == DOTA_TEAM_GOODGUYS then
+                            local ent = Entities:FindByClassname(nil, "info_player_start_goodguys")
+                            new_hero:SetAbsOrigin(ent:GetAbsOrigin())
+                            new_hero:AddNewModifier(new_hero, nil, "modifier_phased", {duration = 2})
+                        end
+                    end, playerID)
+                else
+                    player:SetAssignedHeroEntity(hero_in_world)
+                    SkillManager:ApplyBuild(hero_in_world, newBuild)
+                    Pregame:applyExtraAbility(hero_in_world)
+                    Pregame:fixSpawnedHero(hero_in_world)
+                end
+            end
+        end
+    end)
 end
 
 function Ingame:OnHeroLeveledUp(keys)

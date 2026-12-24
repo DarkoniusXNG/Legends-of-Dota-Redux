@@ -304,7 +304,7 @@ if IsServer() then
 		end
 
 		-- Desolator does not grant charges to Tempest Doubles and Monkey King clones
-		if IsMonkeyKingCloneCustom(caster) or caster:IsTempestDouble() then
+		if caster:IsMonkeyKingCloneCustom() or caster:IsTempestDouble() then
 			return
 		end
 

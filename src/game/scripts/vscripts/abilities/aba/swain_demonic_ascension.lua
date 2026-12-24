@@ -243,7 +243,7 @@ if IsServer() then
     local ability = self:GetAbility()
 
     if not caster or caster:IsNull() or not ability or ability:IsNull() then
-	  return
+      return
     end
 
     local killer = event.attacker
@@ -257,11 +257,11 @@ if IsServer() then
       return
     end
 
-	if dead.IsRealHero == nil then
+    if dead.IsRealHero == nil then
       return
     end
 
-	if not dead:IsRealHero() then
+    if not dead:IsRealHero() then
       return
     end
 
@@ -270,8 +270,8 @@ if IsServer() then
       return
     end
 
-	local max_demonic_energy = ability:GetSpecialValueFor("max_demonic_energy") -- 50
-	self:SetStackCount(max_demonic_energy)
+    local max_demonic_energy = ability:GetSpecialValueFor("max_demonic_energy") -- 50
+    self:SetStackCount(max_demonic_energy)
   end
 end
 
