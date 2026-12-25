@@ -13,7 +13,7 @@ function mirage( keys )
 
   local illu_table = {
     outgoing_damage = outgoingDamage - 100,
-    incoming_damage = incomingDamage,
+    incoming_damage = incomingDamage - 100,
     bounty_base = 0,
     bounty_growth = 0,
     outgoing_damage_structure = outgoingDamage - 100,

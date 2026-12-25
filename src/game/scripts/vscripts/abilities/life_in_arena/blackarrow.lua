@@ -318,30 +318,36 @@ if IsServer() then
 		if parent:IsHero() then
 			local illu_table = {
 				outgoing_damage = outgoing_damage - 100,
-				incoming_damage = incoming_damage,
+				incoming_damage = incoming_damage - 100,
 				bounty_base = 0,
 				bounty_growth = 0,
 				outgoing_damage_structure = outgoing_damage - 100,
 				outgoing_damage_roshan = outgoing_damage - 100,
 				duration = duration,
 			}
-			local illusions = CreateIllusions(caster, parent, illu_table, 1, padding, false, false)
-			spawn = illusions[1]
+			spawn = CreateIllusions(caster, parent, illu_table, 1, padding, false, false)[1]
 			spawn:SetHealth(spawn:GetMaxHealth())
 			spawn:SetMana(spawn:GetMaxMana())
+			spawn:SetAbsOrigin(point)
+			spawn:AddNewModifier(caster, ability, "modifier_phased", {duration = 0.03})
 		else
 			spawn = CreateUnitByName(name, point, true, caster, caster, caster:GetTeamNumber())
 			spawn:SetOwner(caster:GetOwner())
+			-- overrirde GetPlayerOwnerID to mark ownership, SetPlayerID does not exist on creeps
+			spawn.GetPlayerOwnerID = function(spawn) return caster:GetPlayerID() end
 			spawn:SetControllableByPlayer(caster:GetPlayerID(), true)
+			spawn:AddNewModifier(caster, ability, "modifier_phased", {duration = 0.03})
 			spawn:AddNewModifier(caster, ability, "modifier_kill", {duration = duration})
-			spawn:AddNewModifier(caster, ability, "modifier_illusion", {duration = duration, outgoing_damage = outgoing_damage, incoming_damage = incoming_damage})
+			spawn:AddNewModifier(caster, ability, "modifier_illusion", {duration = duration, outgoing_damage = outgoing_damage-100, incoming_damage = incoming_damage-100})
 			spawn:MakeIllusion()
 		end
 
-		FindClearSpaceForUnit(spawn, point, false)
-		spawn:SetRenderColor(249, 127, 127)
+		if spawn then
+			--FindClearSpaceForUnit(spawn, point, false)
+			spawn:SetRenderColor(249, 127, 127)
 
-		-- Spawn sound
-		spawn:EmitSound("Hero_Medusa.MysticSnake.Return")
+			-- Spawn sound
+			spawn:EmitSound("Hero_Medusa.MysticSnake.Return")
+		end
 	end
 end

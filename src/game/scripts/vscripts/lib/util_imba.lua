@@ -1103,7 +1103,7 @@ end]]--
 
 			for i = 1, images_count do
 				local origin = unit:GetAbsOrigin() + table.remove( vRandomSpawnPos, 1 )
-				local illusion = IllusionManager:CreateIllusion(unit, self, origin, unit, {damagein=incomingDamage, damageout=outcomingDamage, unique=unit:entindex().."_rune_illusion_"..i, duration=duration})
+				local illusion = 
 			end
 			EmitSoundOnLocationForAllies(unit:GetAbsOrigin(), "Rune.Illusion", unit)
 		elseif rune_name == "invisibility" then

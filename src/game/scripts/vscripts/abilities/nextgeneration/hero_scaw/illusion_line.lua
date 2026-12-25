@@ -63,7 +63,7 @@ function CreateIllusionLine( keys )
 
 	local illu_table = {
 		outgoing_damage = outgoingDamage - 100,
-		incoming_damage = incomingDamage,
+		incoming_damage = incomingDamage - 100,
 		bounty_base = 0,
 		bounty_growth = 0,
 		outgoing_damage_structure = outgoingDamage - 100,
@@ -74,27 +74,10 @@ function CreateIllusionLine( keys )
 	Timers:CreateTimer(delay, function()
 		caster:RemoveNoDraw()
 		ability:ApplyDataDrivenModifier(caster, caster, "modifier_fire_spawn", {})
-		if not caster:IsChanneling() then
-			ExecuteOrderFromTable({
-				UnitIndex = caster:entindex(),
-				OrderType = DOTA_UNIT_ORDER_ATTACK_MOVE,
-				Position = casterVec,
-				Queue = false,
-			})
-		end
 
 		local illusions = CreateIllusions(caster, caster, illu_table, number_of_illusions, padding, false, false)
 
 		for j = 1, number_of_illusions do
-			--make sure this unit actually has stats
-			if illusions[j].GetStrength then
-				--copy over all the stat modifiers from the original hero
-				for _, v in pairs(caster:FindAllModifiersByName("modifier_stats_tome")) do
-					local instance = illusions[j]:AddNewModifier(caster, ability, "modifier_stats_tome", {stat = v.stat})
-					instance:SetStackCount(v:GetStackCount())
-				end
-			end
-
 			local illusion_location
 			if j ~= randomPos then
 				illusion_location = vec[j]
@@ -102,6 +85,8 @@ function CreateIllusionLine( keys )
 				illusion_location = vec[number_of_illusions + 1]
 			end
 			FindClearSpaceForUnit(illusions[j], illusion_location, false)
+			--illusions[j]:SetHealth(illusions[j]:GetMaxHealth())
+			--illusions[j]:SetMana(illusions[j]:GetMaxMana())
 			illusions[j]:SetForwardVector(forwardVec)
 			ability:ApplyDataDrivenModifier(caster, illusions[j], "modifier_fire_spawn", {})
 			illusions[j]:EmitSound("Hero_Jakiro.LiquidFire")

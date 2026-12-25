@@ -25,12 +25,14 @@ function invoker_retro_confuse_on_spell_start(keys)
 	-- Create the illusions.
 	local illu_table = {
 		outgoing_damage = 0,
-		incoming_damage = illusion_incoming_damage_percent,
+		incoming_damage = illusion_incoming_damage_percent - 100,
 		bounty_base = 0,
 		bounty_growth = 0,
 		outgoing_damage_structure = 0,
 		outgoing_damage_roshan = 0,
 		duration = illusion_duration,
+		fixed_day_vision = ability:GetSpecialValueFor("day_vision"),
+		fixed_night_vision = ability:GetSpecialValueFor("night_vision"),
 	}
 
 	-- Create normal illusion

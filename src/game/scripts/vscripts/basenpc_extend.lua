@@ -3,7 +3,7 @@ if CDOTA_BaseNPC then
 	function CDOTA_BaseNPC:IsSpiritBearCustom()
 		return string.find(self:GetUnitName(), "npc_dota_lone_druid_bear")
 	end
-	
+
 	function CDOTA_BaseNPC:IsMonkeyKingCloneCustom()
 		local monkey_king_soldier_modifiers = {
 			"modifier_monkey_king_fur_army_soldier_hidden",
@@ -310,6 +310,9 @@ if CDOTA_BaseNPC then
 				self:AddNewModifier(self, nil, perk_mod_name, {})
 			end
 		end
+
+		-- TODO: Consumable items buffs
+		-- TODO: Check Armlet buffs and similar
 
 		-- Check if illusion has the hero abilities in the same slots
 		local hasHeroAbilities = true

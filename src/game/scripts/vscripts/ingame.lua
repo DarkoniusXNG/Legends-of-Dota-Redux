@@ -284,7 +284,7 @@ function Ingame:OnPlayerReconnect(keys)
 					return
                 end
             end
-                
+
             if hero_in_world then
                 if hero_in_the_world_name ~= player_hero then
                     PrecacheUnitByNameAsync(player_hero, function ( )
@@ -2344,7 +2344,6 @@ function Ingame:FilterModifiers(filterTable)
     if modifier_name == "modifier_kill" and parent.IsIllusion and not parent:IsIllusion() then
         filterTable["duration"] = filterTable["duration"] * caster:GetSummonersBoost(modifierEventTable)
     end
-
 
     -- Bash Reflect
     ReflectBashes(filterTable)

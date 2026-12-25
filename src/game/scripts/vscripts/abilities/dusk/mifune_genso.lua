@@ -28,7 +28,7 @@ function mifune_genso:GenIllusion(caster, target, ability)
 
 	local illu_table = {
 		outgoing_damage = outgoingDamage - 100,
-		incoming_damage = incomingDamage,
+		incoming_damage = incomingDamage - 100,
 		bounty_base = 0,
 		bounty_growth = 0,
 		outgoing_damage_structure = outgoingDamage - 100,
@@ -37,6 +37,8 @@ function mifune_genso:GenIllusion(caster, target, ability)
 	}
 
 	local illusion = CreateIllusions(caster, caster, illu_table, 1, padding, true, true)[1]
+	--illusion:SetHealth(illusion:GetMaxHealth())
+	--illusion:SetMana(illusion:GetMaxMana())
 	FindClearSpaceForUnit(illusion, origin, false)
 
 	-- Particle
@@ -55,7 +57,8 @@ function mifune_genso:GenIllusion(caster, target, ability)
 	local order = {
 		UnitIndex = illusion:entindex(),
 		OrderType = DOTA_UNIT_ORDER_ATTACK_TARGET,
-		TargetIndex = target:entindex()
+		TargetIndex = target:entindex(),
+		Queue = false,
 	}
 
 	ExecuteOrderFromTable(order)

@@ -1,5 +1,5 @@
 function ShowCenterMessage(msg, dur, wave)
-	FireGameEvent("show_center_message",{message = msg,duration = dur}) 
+	FireGameEvent("show_center_message",{message = msg,duration = dur})
 	if wave then
 		Timers:CreateTimer(0.01, function() FireGameEvent("show_center_message_fix",{wave = wave}) return nil end)
 	end
@@ -22,10 +22,10 @@ end
 
 function GetItemInInventory(unit,itemName)
 	for i = 0, 5 do
-		local item = unit:GetItemInSlot(i) 
+		local item = unit:GetItemInSlot(i)
 		if item then
 			if item:GetName() == itemName then
-				return item 
+				return item
 			end
 		end
 	end
@@ -96,7 +96,7 @@ function SetCameraToPosForPlayer(playerID,vector)
 		end)
 	end
 
-	
+
 end
 
 function DistanceBetweenPoints(v1,v2)
@@ -124,7 +124,7 @@ function StartTimer(text, number, time)
     local m01 = minutes - (m10 * 10)
     local s10 = math.floor(seconds / 10)
     local s01 = seconds - (s10 * 10)
-    local broadcast_gametimer = 
+    local broadcast_gametimer =
         {
             timer_minute_10 = m10,
             timer_minute_01 = m01,
@@ -136,7 +136,7 @@ function StartTimer(text, number, time)
     CustomGameEventManager:Send_ServerToAllClients( "set_timer", broadcast_gametimer )
     Timers:CreateTimer("lia_timer_countdown",
         {
-            endTime = 1, 
+            endTime = 1,
             callback = CountdownTimer
         }
     )
@@ -145,14 +145,14 @@ end
 function CountdownTimer()
 	LiA.nCOUNTDOWNTIMER = LiA.nCOUNTDOWNTIMER - 1
 	local t = LiA.nCOUNTDOWNTIMER
-	if t > 0 then 
+	if t > 0 then
 		local minutes = math.floor(t / 60)
 	    local seconds = t - (minutes * 60)
 	    local m10 = math.floor(minutes / 10)
 	    local m01 = minutes - (m10 * 10)
 	    local s10 = math.floor(seconds / 10)
 	    local s01 = seconds - (s10 * 10)
-	    local broadcast_gametimer = 
+	    local broadcast_gametimer =
 	        {
 	            timer_minute_10 = m10,
 	            timer_minute_01 = m01,
@@ -160,10 +160,10 @@ function CountdownTimer()
 	            timer_second_01 = s01,
 	        }
 	    CustomGameEventManager:Send_ServerToAllClients( "countdown", broadcast_gametimer )
-	else 
+	else
 		CustomGameEventManager:Send_ServerToAllClients( "hide_timer", nil )
 		return 0
-	end 
+	end
 	return 1
 end
 
@@ -213,83 +213,10 @@ function IsFlagSet(number,flag)
 	return (number % (2*flag) >= flag)
 end
 
-function CreateIllusion(target,caster,origin,duration,outgoing_damage,incoming_damage)
-	local player = caster:GetPlayerOwner()
-
-	local illusion = CreateUnitByName(target:GetUnitName(), origin, true, caster, nil, caster:GetTeamNumber())
-	
-	illusion:AddNewModifier(caster, nil, "modifier_phased", { duration = 0.03 })
-	illusion:SetForwardVector(target:GetForwardVector())
-	illusion:SetControllableByPlayer(player:GetPlayerID(), true)
-	illusion:SetOwner(caster)
-	
-	if target:IsRealHero() then
-		illusion:SetPlayerID(player:GetPlayerID())
-		illusion:SetOwner(player)
-		local targetLevel = target:GetLevel()
-		for i=1,targetLevel-1 do
-			illusion:HeroLevelUp(false)
-		end
-		illusion:SetAbilityPoints(0)
-	end
-
-	
-	for abilitySlot = 0, target:GetAbilityCount() - 1 do
-		local ability = target:GetAbilityByIndex(abilitySlot)
-		if ability ~= nil then 
-			local abilityLevel = ability:GetLevel()
-			local abilityName = ability:GetAbilityName()
-			--print(abilityName,abilityLevel)
-			local illusionAbility = illusion:FindAbilityByName(abilityName)
-			if illusionAbility then
-				illusionAbility:SetLevel(abilityLevel)
-			end
-		end
-	end
-
-	if target:HasInventory() then
-		for itemSlot=0,5 do
-			local item = target:GetItemInSlot(itemSlot)
-			if item ~= nil then
-				local itemName = item:GetName()
-				local newItem = CreateItem(itemName, illusion, illusion)
-				illusion:AddItem(newItem)
-			end
-		end
-	end
-
-	if target:IsRealHero() then
-		illusion:SetBaseAgility(target:GetBaseAgility())
-		illusion:SetBaseIntellect(target:GetBaseIntellect())
-		illusion:SetBaseStrength(target:GetBaseStrength())
-		illusion:CalculateStatBonus(true)
-	end
-
-	if target:HasModifier("modifier_metamorphosis") then
-		local meta_ability = illusion:FindAbilityByName("pirate_metamorphosis")
-		meta_ability:ApplyDataDrivenModifier(illusion, illusion, "modifier_metamorphosis", nil)
-	end
-
-	if target:HasModifier("modifier_vampire_transformation") then
-		local meta_ability = illusion:FindAbilityByName("vampire_transformation")
-		meta_ability:ApplyDataDrivenModifier(illusion, illusion, "modifier_vampire_transformation", nil)
-	end
-
-	-- Set the unit as an illusion
-	-- modifier_illusion controls many illusion properties like +Green damage not adding to the unit damage, not being able to cast spells and the team-only blue particle
-	illusion:AddNewModifier(caster, nil, "modifier_illusion", { duration = duration, outgoing_damage = outgoingDamage, incoming_damage = incomingDamage })
-	
-	-- Without MakeIllusion the unit counts as a hero, e.g. if it dies to neutrals it says killed by neutrals, it respawns, etc.
-	illusion:MakeIllusion()
-
-	illusion:RemoveNoDraw()
-	return illusion
-end
-
 function CDOTA_Item:GetItemSlot()
 	local caster = self:GetCaster()
-	if not caster then 
-		return nil 
+	if not caster then
+		return nil
 	end
 
 

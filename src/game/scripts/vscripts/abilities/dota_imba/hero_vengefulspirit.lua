@@ -988,48 +988,27 @@ end
 
 function imba_vengefulspirit_nether_swap:OnOwnerDied()
 	local caster = self:GetCaster()
-	if self:GetLevel() > 0 and caster:HasScepter() and( not caster:IsIllusion() ) then
-		local super_illusion = CreateUnitByName(caster:GetUnitName(), caster:GetAbsOrigin(), true, caster, nil, caster:GetTeam())
-		super_illusion:AddNewModifier(caster, self, "modifier_illusion", {outgoing_damage = -(100 - self:GetSpecialValueFor("tooltip_illu_dmg_scepter")), incoming_damage = -(100 - self:GetSpecialValueFor("tooltip_illu_amp_scepter"))})
+	if self:GetLevel() > 0 and caster:HasScepter() and not caster:IsIllusion() and not caster:IsTempestDouble() and not caster:IsClone() and not caster:IsMonkeyKingCloneCustom() then
+		local number_of_illusions = 1
+		local padding = caster:GetHullRadius() -- usually 108
+		local scramble = false
+		local illu_table = {
+			outgoing_damage = self:GetSpecialValueFor("tooltip_illu_dmg_scepter") - 100,
+			incoming_damage = self:GetSpecialValueFor("tooltip_illu_amp_scepter") - 100,
+			bounty_base = 0,
+			bounty_growth = 0,
+			outgoing_damage_structure = self:GetSpecialValueFor("tooltip_illu_dmg_scepter") - 100,
+			outgoing_damage_roshan = self:GetSpecialValueFor("tooltip_illu_dmg_scepter") - 100,
+			illusion_effectiveness = 100,
+		}
+
+		local super_illusion = CreateIllusions(caster, caster, illu_table, number_of_illusions, padding, scramble, true)[1]
+		super_illusion:SetAbsOrigin(caster:GetAbsOrigin())
+		super_illusion:AddNewModifier(caster, self, "modifier_phased", {duration = 0.03})
+		super_illusion:SetForwardVector(caster:GetForwardVector())
+		super_illusion:SetHealth(super_illusion:GetMaxHealth())
+		super_illusion:SetMana(super_illusion:GetMaxMana())
 		super_illusion:AddNewModifier(caster, self, "modifier_vengefulspirit_hybrid_special", {}) -- speshul snowflek modifier from vanilla
-		super_illusion:SetRespawnsDisabled(true)
-		super_illusion:MakeIllusion()
-
-		super_illusion:SetControllableByPlayer(caster:GetPlayerID(), true)
-		super_illusion:SetPlayerID(caster:GetPlayerID())
-
-		local parent_level = caster:GetLevel()
-		for i=1, parent_level-1 do
-			super_illusion:HeroLevelUp(false)
-		end
-
-		super_illusion:SetAbilityPoints(0)
-		for abilitySlot = 0, super_illusion:GetAbilityCount() - 1 do
-			-- erase original ability
-			local ability_illusion = super_illusion:GetAbilityByIndex(abilitySlot)
-			if ability_illusion and not DONOTREMOVE[ability_illusion:GetAbilityName()] then
-				super_illusion:RemoveAbilityByHandle( ability_illusion )
-			end
-
-			-- copy original ability
-			local ability = caster:GetAbilityByIndex(abilitySlot)
-			if ability ~= nil and not DONOTREMOVE[ability:GetAbilityName()] then
-				local abilityLevel = ability:GetLevel()
-				local abilityName = ability:GetAbilityName()
-				local ability_copy = super_illusion:AddAbility( abilityName )
-				ability_copy:SetLevel( abilityLevel )
-			end
-		end
-
-		-- Recreate the items of the caster
-		for itemSlot=0,5 do
-			local item = caster:GetItemInSlot(itemSlot)
-			if item ~= nil then
-				local itemName = item:GetName()
-				local newItem = CreateItem(itemName, super_illusion, super_illusion)
-				super_illusion:AddItem(newItem)
-			end
-		end
 	end
 end
 -------------------------------------------

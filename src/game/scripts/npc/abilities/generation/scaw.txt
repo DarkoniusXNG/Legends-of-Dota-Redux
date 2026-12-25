@@ -635,12 +635,19 @@
     //=================================================================================================================
     "scawmar_scryers_circle"
     {
-        "BaseClass"             "ability_datadriven"
+        "BaseClass"						"ability_datadriven"
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
         "AbilityType"                   "ABILITY_TYPE_ULTIMATE"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY" // just for UI tooltip
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_HERO" // just for UI tooltip
+        "AbilityUnitDamageType"         "DAMAGE_TYPE_MAGICAL" // just for UI tooltip
         "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
         "AbilityTextureName"            "custom/scawmar_scryers_circle"
         "AbilityProcsMagicStick"        "1"
+
+		"ReduxFlags"                                                           "illusion"
+        "ReduxPerks"                                                           "illusion"
+		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand" // lag
 
         // Precache
         //-------------------------------------------------------------------------------------------------------------
@@ -656,17 +663,17 @@
 
         // Casting
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityCastPoint"              "0.3"
+        "AbilityCastPoint"              "0.3" // there is a cast point, because spell looks cooler if there is cast animation
         "AbilityCastRange"              "1400"
         "AOERadius"                     "%radius"
 
         // Time
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityCooldown"               "65 55 45"
+        "AbilityCooldown"               "55 50 45"
 
         // Cost
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityManaCost"               "300 400 500"
+        "AbilityManaCost"               "200 250 300"
 
         "AbilityValues"
         {
@@ -677,24 +684,11 @@
             }
             "illusion_count" "9"
             "illusion_damage_taken" "300"
-            "fire_bomb_delay" "3.5"
-            "fire_bomb_delay_tt" "4.0"
-            "fire_bomb_damage" "80 100 120"
-            "fire_bomb_radius"
-            {
-                "value"	"600"
-                //"affected_by_aoe_increase"	"1"
-            }
-            "spawn_delay" "0.25"
+            "fire_bomb_delay_tt" "3.0" // AbilityChannelTime in scryer_fire_bomb (2.5) + spawn_delay (0.25) + 0.1 (timers delay) + 0.1 (fire bomb DelayedAction delay) + 0.03 (1 frame)
+            "fire_bomb_damage" "80 100 120" // tooltip only, real value in scryer_fire_bomb
+            "spawn_delay" "0.25" // illusions are created after this delay
         }
-        "OnUpgrade"
-        {
-            "RunScript"
-            {
-                "ScriptFile"    "abilities/nextgeneration/hero_scaw/scryers_circle.lua"
-                "Function"      "LevelUpAbility"
-            }
-        }
+
         "OnSpellStart"
         {
             "RunScript"
@@ -796,7 +790,7 @@
         // Casting
         //-------------------------------------------------------------------------------------------------------------
         "AbilityCastPoint"              "0.0"
-        "AbilityChannelTime"                "3.5"
+        "AbilityChannelTime"                "2.5"
 
         // Time
         //-------------------------------------------------------------------------------------------------------------
@@ -804,10 +798,11 @@
 
         "AbilityValues"
         {
-            "radius" "600"
-            "illusion_count" "9"
-            "illusion_damage_taken" "300"
-            "fire_bomb_delay" "3.5"
+            "radius"
+            {
+                "value"	"600"
+                "affected_by_aoe_increase"	"1"
+            }
             "fire_bomb_damage" "80 100 120"
         }
         "OnSpellStart"

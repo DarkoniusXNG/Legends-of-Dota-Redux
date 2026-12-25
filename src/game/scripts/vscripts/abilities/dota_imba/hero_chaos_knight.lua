@@ -283,33 +283,22 @@ function modifier_chaos_knight_phantasm_cast:OnDestroy()
 
 	-- Spawn illusions
 	if chance <= extra_illusion_chance then
-		images_count = images_count +1
+		images_count = images_count + 1
 		EmitSoundOn("Hero_ChaosKnight.Phantasm.Plus", caster)
 	end
 
 	local illu_table = {
-		outgoing_damage = 100 - outgoingDamage,
-		incoming_damage = incomingDamage - 100,
+		outgoing_damage = outgoingDamage,
+		incoming_damage = incomingDamage,
 		bounty_base = 0,
 		bounty_growth = 0,
-		outgoing_damage_structure = 100 - outgoingDamage,
-		outgoing_damage_roshan = 100 - outgoingDamage,
+		outgoing_damage_structure = outgoingDamage,
+		outgoing_damage_roshan = outgoingDamage,
 		duration = duration,
+		illusion_effectiveness = 100,
 	}
 
 	caster.phantasm_illusions = CreateIllusions(caster, caster, illu_table, images_count, caster:GetHullRadius(), true, true)
-
-	for i = 1, #caster.phantasm_illusions do
-		local illusion = caster.phantasm_illusions[i]
-		--make sure this unit actually has stats
-        if illusion.GetStrength then
-            --copy over all the stat modifiers from the original hero
-            for _, v in pairs(caster:FindAllModifiersByName("modifier_stats_tome")) do
-                local instance = illusion:AddNewModifier(illusion, ability, "modifier_stats_tome", {stat = v.stat})
-                instance:SetStackCount(v:GetStackCount())
-            end
-        end
-	end
 
 	ParticleManager:DestroyParticle(self.phantasm_particle, true)
 	ParticleManager:ReleaseParticleIndex(self.phantasm_particle)

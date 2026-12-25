@@ -8668,7 +8668,7 @@
                 "LinkedSpecialBonus" "special_bonus_imba_vengefulspirit_2"
             }
             "swapback_duration" "1.5 2 2.5"
-            "tooltip_illu_dmg_scepter" "50"
+            "tooltip_illu_dmg_scepter" "100"
             "tooltip_illu_amp_scepter" "150"
             "cooldown_scepter" "10"
             "tree_radius" "300"

@@ -8072,7 +8072,7 @@ function Pregame:fixSpawningIssues()
             local mainHero = PlayerResource:GetSelectedHeroEntity(playerID)
 
             -- Fix up tempest doubles/etc
-            if self.spawnedHeroesFor[playerID] and mainHero and mainHero ~= spawnedUnit and not spawnedUnit:IsSpiritBearCustom() and not hero:IsMonkeyKingCloneCustom() then
+            if self.spawnedHeroesFor[playerID] and mainHero and mainHero ~= spawnedUnit and not spawnedUnit:IsSpiritBearCustom() and not spawnedUnit:IsMonkeyKingCloneCustom() then
                 local notOnIllusions = {
                     lone_druid_spirit_bear = true,
                     necronomicon_warrior_last_will_lod = true,
