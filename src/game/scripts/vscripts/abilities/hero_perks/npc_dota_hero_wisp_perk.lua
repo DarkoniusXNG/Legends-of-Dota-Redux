@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Io (Wisp)
---		Perk: Essence Aura free ability + 1% Spell Amp for each level put in a Light ability.
+--		Perk: +1% Spell Amp and +1 Mana Regen for each level put in a Light ability.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_wisp_perk = modifier_npc_dota_hero_wisp_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -27,17 +27,6 @@ end
 function modifier_npc_dota_hero_wisp_perk:OnCreated()
     self.bonusPerLevel = 1
 	if IsServer() then
-        local caster = self:GetCaster()
-        local bonus_ability = caster:FindAbilityByName("obsidian_destroyer_essence_aura_lod")
-
-        if bonus_ability then
-            bonus_ability:UpgradeAbility(false)
-        else 
-            bonus_ability = caster:AddAbility("obsidian_destroyer_essence_aura_lod")
-            --bonus_ability:SetStolen(true)
-            bonus_ability:SetActivated(true)
-            bonus_ability:SetLevel(1)
-        end
 		self:StartIntervalThink(0.1)
     end
 end
@@ -59,9 +48,14 @@ end
 function modifier_npc_dota_hero_wisp_perk:DeclareFunctions()
 	return {
 		MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE,
+		MODIFIER_PROPERTY_MANA_REGEN_CONSTANT,
 	}
 end
 
 function modifier_npc_dota_hero_wisp_perk:GetModifierSpellAmplify_Percentage()
+	return self:GetStackCount()
+end
+
+function modifier_npc_dota_hero_wisp_perk:GetModifierConstantManaRegen()
 	return self:GetStackCount()
 end
