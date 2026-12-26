@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Luna
---		Perk: Moon Glaives free ability + Ultimate abilities have their cooldowns reduced by 25% during the night.
+--		Perk: Ultimate abilities have their cooldowns reduced by 25% during the night.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_luna_perk = modifier_npc_dota_hero_luna_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -26,18 +26,6 @@ end
 
 function modifier_npc_dota_hero_luna_perk:OnCreated()
 	if IsServer() then
-		local caster = self:GetParent()
-		local bonus_ability = caster:FindAbilityByName("luna_moon_glaive")
-
-		if bonus_ability then
-			bonus_ability:UpgradeAbility(false)
-		else
-			bonus_ability = caster:AddAbility("luna_moon_glaive")
-			--bonus_ability:SetStolen(true)
-			bonus_ability:SetActivated(true)
-			bonus_ability:SetLevel(1)
-		end
-		
 		self:StartIntervalThink(0.5)
 	end
 end
