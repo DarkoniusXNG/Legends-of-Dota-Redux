@@ -9,8 +9,8 @@
 
 	"dark_seer_ion_shell"
 	{
-		//"ReduxFlags"                                                           "support"
-		"ReduxPerks"                                                           "light | lightning"
+		"ReduxFlags"                                                           "support" // support just because it can be cast on allies
+		"ReduxPerks"                                                           "light | lightning | support" // support just because it can be cast on allies
 		"ReduxCost"                                                            "10"
 		"ReduxBans"                                                            "batrider_sticky_napalm"
 	}
