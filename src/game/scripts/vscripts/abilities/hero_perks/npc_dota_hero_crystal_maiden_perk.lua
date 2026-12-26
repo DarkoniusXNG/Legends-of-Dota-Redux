@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Crystal Maiden
---		Perk: Arcane Aura free ability + 1% Spell Amp for each level put in a Ice ability.
+--		Perk: 1% Spell Amp for each level put in a Ice ability.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_crystal_maiden_perk = modifier_npc_dota_hero_crystal_maiden_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -27,17 +27,6 @@ end
 function modifier_npc_dota_hero_crystal_maiden_perk:OnCreated()
 	self.bonusPerLevel = 1
 	if IsServer() then
-		local caster = self:GetCaster()
-		local bonus_ability = caster:FindAbilityByName("crystal_maiden_brilliance_aura")
-
-		if bonus_ability then
-			bonus_ability:UpgradeAbility(false)
-		else 
-			bonus_ability = caster:AddAbility("crystal_maiden_brilliance_aura")
-			--bonus_ability:SetStolen(true)
-			bonus_ability:SetActivated(true)
-			bonus_ability:SetLevel(1)
-		end
 		self:StartIntervalThink(0.1)
 	end
 end
