@@ -19,7 +19,7 @@
 	"brewmaster_drunken_brawler"
 	{
 		"ReduxFlags"                                                           "crit | attack_modifier | semi_passive | tank"
-		"ReduxPerks"                                                           "attack_modifier"
+		"ReduxPerks"                                                           "attack_modifier | earth | fire | lightning"
 		"ReduxCost"                                                            "20"
 	}
 
