@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --      Hero: Templar Assassin
---      Perk: Psi Blades Free Ability + Templar Assassin turns invisible when not moving for 2 seconds. Breaks upon moving, attacking or casting a spell.
+--      Perk: Templar Assassin turns invisible when not moving for 2 seconds. Breaks upon moving, attacking or casting a spell.
 --------------------------------------------------------------------------------------------------------
 LinkLuaModifier("modifier_npc_dota_hero_templar_assassin_invis_break", "abilities/hero_perks/npc_dota_hero_templar_assassin_perk.lua", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_npc_dota_hero_templar_assassin_invis", "abilities/hero_perks/npc_dota_hero_templar_assassin_perk.lua", LUA_MODIFIER_MOTION_NONE)
@@ -27,30 +27,28 @@ function modifier_npc_dota_hero_templar_assassin_perk:GetTexture()
 	return "custom/npc_dota_hero_templar_assassin_perk"
 end
 --------------------------------------------------------------------------------------------------------
-function modifier_npc_dota_hero_templar_assassin_perk:OnCreated(keys)
+function modifier_npc_dota_hero_templar_assassin_perk:OnCreated()
 	if IsServer() then
 		local caster = self:GetCaster()
 		self.invisDelay = 2
 		caster:AddNewModifier(caster, nil, "modifier_npc_dota_hero_templar_assassin_invis_break", {duration = self.invisDelay})
-
-		local bonus_ability = caster:FindAbilityByName("templar_assassin_psi_blades")
-		if bonus_ability then
-			bonus_ability:UpgradeAbility(false)
-		else
-			bonus_ability = caster:AddAbility("templar_assassin_psi_blades")
-			--bonus_ability:SetStolen(true)
-			bonus_ability:SetActivated(true)
-			bonus_ability:SetLevel(1)
-		end
 	end
 end
 --------------------------------------------------------------------------------------------------------
 function modifier_npc_dota_hero_templar_assassin_perk:DeclareFunctions()
     return {
-        MODIFIER_EVENT_ON_UNIT_MOVED,
+        MODIFIER_PROPERTY_ATTACK_RANGE_BONUS,
+		MODIFIER_EVENT_ON_UNIT_MOVED,
         MODIFIER_EVENT_ON_ATTACK,
 		MODIFIER_EVENT_ON_ABILITY_EXECUTED,
     }
+end
+
+function modifier_npc_dota_hero_templar_assassin_perk:GetModifierAttackRangeBonus()
+	if self:GetParent():HasModifier("modifier_npc_dota_hero_templar_assassin_invis") then
+		return 200
+	end
+	return 0
 end
 --------------------------------------------------------------------------------------------------------
 if IsServer() then
@@ -104,21 +102,29 @@ end
 --      Modifier: modifier_npc_dota_hero_templar_assassin_invis
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_templar_assassin_invis = modifier_npc_dota_hero_templar_assassin_invis or class({})
---------------------------------------------------------------------------------------------------------
+
+function modifier_npc_dota_hero_templar_assassin_invis:IsHidden()
+    return false
+end
+
+function modifier_npc_dota_hero_templar_assassin_invis:IsPurgable()
+	return false
+end
+
+function modifier_npc_dota_hero_templar_assassin_invis:RemoveOnDeath()
+	return true
+end
+
 function modifier_npc_dota_hero_templar_assassin_invis:DeclareFunctions()
     return {
         MODIFIER_PROPERTY_INVISIBILITY_LEVEL
     }
 end
---------------------------------------------------------------------------------------------------------
-function modifier_npc_dota_hero_templar_assassin_invis:IsHidden()
-    return false
-end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_templar_assassin_invis:GetModifierInvisibilityLevel()
     return 1
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_templar_assassin_invis:CheckState()
 	return {
 		[MODIFIER_STATE_INVISIBLE] = true,
