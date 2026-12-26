@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Muerta
---		Perk: Gunslinger free ability + 3 attack damage for each point in an Undead ability.
+--		Perk: +3 attack damage for each point in an Undead ability.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_muerta_perk = modifier_npc_dota_hero_muerta_perk or class({})
 
@@ -27,17 +27,6 @@ end
 function modifier_npc_dota_hero_muerta_perk:OnCreated()
 	self.bonusPerLevel = 3
 	if IsServer() then
-		local caster = self:GetCaster()
-		local bonus_ability = caster:FindAbilityByName("muerta_gunslinger")
-
-		if bonus_ability then
-			bonus_ability:UpgradeAbility(false)
-		else 
-			bonus_ability = caster:AddAbility("muerta_gunslinger")
-			--bonus_ability:SetStolen(true)
-			bonus_ability:SetActivated(true)
-			bonus_ability:SetLevel(1)
-		end
 		self:StartIntervalThink(0.1)
 	end
 end
