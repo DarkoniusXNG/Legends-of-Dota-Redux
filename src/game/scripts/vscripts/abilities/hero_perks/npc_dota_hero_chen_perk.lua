@@ -33,7 +33,7 @@ function modifier_npc_dota_hero_chen_perk:GetModifierAura()
 end
 
 function modifier_npc_dota_hero_chen_perk:GetAuraRadius()
-	return 50000
+	return FIND_UNITS_EVERYWHERE
 end
 
 function modifier_npc_dota_hero_chen_perk:GetAuraSearchTeam()
@@ -81,11 +81,11 @@ function modifier_npc_dota_hero_chen_perk_aura_effect:DeclareFunctions()
 end
 
 function modifier_npc_dota_hero_chen_perk_aura_effect:GetModifierSpellAmplify_Percentage()
-	return 25
+	return 20
 end
 
 function modifier_npc_dota_hero_chen_perk_aura_effect:GetModifierPercentageCooldown()
-	return 25
+	return 20
 end
 
 function modifier_npc_dota_hero_chen_perk_aura_effect:GetModifierPercentageManacostStacking()
