@@ -1,11 +1,11 @@
-require('abilities/hero_perks/npc_dota_hero_troll_warlord_perk')
-require('abilities/hero_perks/npc_dota_hero_spirit_breaker_perk')
 require('abilities/hero_perks/npc_dota_hero_ancient_apparition_perk')
-require('abilities/hero_perks/npc_dota_hero_viper_perk')
-require('abilities/hero_perks/npc_dota_hero_silencer_perk')
-require('abilities/hero_perks/npc_dota_hero_venomancer_perk')
-require('abilities/hero_perks/npc_dota_hero_obsidian_destroyer_perk')
 require('abilities/hero_perks/npc_dota_hero_doom_bringer_perk')
+require('abilities/hero_perks/npc_dota_hero_faceless_void_perk')
+require('abilities/hero_perks/npc_dota_hero_silencer_perk')
+require('abilities/hero_perks/npc_dota_hero_spirit_breaker_perk')
+require('abilities/hero_perks/npc_dota_hero_troll_warlord_perk')
+require('abilities/hero_perks/npc_dota_hero_venomancer_perk')
+require('abilities/hero_perks/npc_dota_hero_viper_perk')
 
 function heroPerksModifierFilter(filterTable)
   local parent_index = filterTable["entindex_parent_const"]
@@ -20,7 +20,7 @@ function heroPerksModifierFilter(filterTable)
   local perks = {
     modifier_npc_dota_hero_ancient_apparition_perk = true,
     modifier_npc_dota_hero_doom_bringer_perk = true,
-    modifier_npc_dota_hero_obsidian_destroyer_perk = true,
+	modifier_npc_dota_hero_faceless_void_perk = true,
     modifier_npc_dota_hero_silencer_perk = true,
     modifier_npc_dota_hero_spirit_breaker_perk = true,
     modifier_npc_dota_hero_troll_warlord_perk = true,
@@ -35,8 +35,8 @@ function heroPerksModifierFilter(filterTable)
   perkAncientApparition(filterTable)
   -- Perk for Doom
   perkDoom(filterTable)
-  -- Perk for Outworld Devourer
-  perkOD(filterTable)
+  -- Perk for Faceless Void
+  perkFacelessVoid(filterTable)
   -- Perk for Venomancer
   perkVenomancer(filterTable)
   -- Perk for Silencer

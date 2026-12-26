@@ -92,6 +92,7 @@ function modifier_npc_dota_hero_ancient_apparition_perk_heal_freeze:OnIntervalTh
 		return
 	end
 
+	-- Find all modifier_npc_dota_hero_ancient_apparition_perk_heal_freeze debuffs applied by all Ancient Apparitions
 	local mods = parent:FindAllModifiersByName(self:GetName())
 	local number_of_mods = #mods
 	if number_of_mods == 0 then

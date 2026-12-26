@@ -37,9 +37,10 @@ function modifier_npc_dota_hero_viper_armor_debuff:GetAttributes()
 	return MODIFIER_ATTRIBUTE_MULTIPLE -- stacks with itself
 end
 
-function modifier_npc_dota_hero_viper_armor_debuff:GetTexture()
-	return "custom/npc_dota_hero_viper_perk"
-end
+-- not needed because it's hidden
+--function modifier_npc_dota_hero_viper_armor_debuff:GetTexture()
+	--return "custom/npc_dota_hero_viper_perk"
+--end
 
 function modifier_npc_dota_hero_viper_armor_debuff:DeclareFunctions()
 	return {
@@ -49,7 +50,7 @@ function modifier_npc_dota_hero_viper_armor_debuff:DeclareFunctions()
 end
 
 function modifier_npc_dota_hero_viper_armor_debuff:OnCreated(event)
-	self.armor_reduction = 2
+	self.armor_reduction = 2 -- dont forget to change OnTooltip in the counter modifier
 	--self.max_magic_resist_reduction = 10
 	if IsServer() then
 		self.linkedmod = event.linkedmod
@@ -60,10 +61,6 @@ function modifier_npc_dota_hero_viper_armor_debuff:OnCreated(event)
 	--self.armorValue = self:GetParent():GetPhysicalArmorValue(false)
 	--self.GetModifierPhysicalArmorBonus = function(self) return 0 - math.abs(self.armorValue * self.armor_reduction * 0.01) end
 end
-
---function modifier_npc_dota_hero_viper_armor_debuff:OnRefresh(event)
-
---end
 
 function modifier_npc_dota_hero_viper_armor_debuff:OnIntervalThink()
 	local parent = self:GetParent()
@@ -89,6 +86,67 @@ end
 	--return 0 - math.abs(self.magic_resist_reduction)
 --end
 
+--------------------------------------------------------------------------------------------------------
+LinkLuaModifier("modifier_npc_dota_hero_viper_armor_debuff_counter", "abilities/hero_perks/npc_dota_hero_viper_perk.lua", LUA_MODIFIER_MOTION_NONE)
+
+modifier_npc_dota_hero_viper_armor_debuff_counter = modifier_npc_dota_hero_viper_armor_debuff_counter or class({})
+
+function modifier_npc_dota_hero_viper_armor_debuff_counter:IsHidden()
+	return false
+end
+
+function modifier_npc_dota_hero_viper_armor_debuff_counter:IsDebuff()
+	return true
+end
+
+function modifier_npc_dota_hero_viper_armor_debuff_counter:IsPurgable()
+	return false
+end
+
+function modifier_npc_dota_hero_viper_armor_debuff_counter:RemoveOnDeath()
+	return true
+end
+
+function modifier_npc_dota_hero_viper_armor_debuff_counter:DeclareFunctions()
+	return {
+		MODIFIER_PROPERTY_TOOLTIP,
+	}
+end
+
+function modifier_npc_dota_hero_viper_armor_debuff_counter:OnCreated()
+	if IsServer() then
+		self:StartIntervalThink(0.1)
+	end
+end
+
+function modifier_npc_dota_hero_viper_armor_debuff_counter:OnIntervalThink()
+	local parent = self:GetParent()
+	if not parent or parent:IsNull() then
+		self:StartIntervalThink(-1)
+		self:Destroy()
+		return
+	end
+
+	-- Find all modifier_npc_dota_hero_viper_armor_debuff debuffs applied by all Vipers
+	local mods = parent:FindAllModifiersByName("modifier_npc_dota_hero_viper_armor_debuff")
+	local number_of_mods = #mods
+	if number_of_mods == 0 then
+		self:StartIntervalThink(-1)
+		self:Destroy()
+		return
+	end
+
+	self:SetStackCount(number_of_mods)
+end
+
+function modifier_npc_dota_hero_viper_armor_debuff_counter:OnTooltip()
+	return self:GetStackCount() * 2
+end
+
+function modifier_npc_dota_hero_viper_armor_debuff_counter:GetTexture()
+	return "custom/npc_dota_hero_viper_perk"
+end
+
 ---------------------------------------------------------------------------------------------------
 -- Does not trigger on re-apply / refresh!
 function perkViper(filterTable)
@@ -104,13 +162,17 @@ function perkViper(filterTable)
 	if parent:GetTeamNumber() == caster:GetTeamNumber() then return end
 	local ability = EntIndexToHScript( ability_index )
 	if ability then
-		if caster:HasModifier("modifier_npc_dota_hero_viper_perk") and ability:HasAbilityFlag("poison") then
+		if caster:HasModifier("modifier_npc_dota_hero_viper_perk") and ability:HasAbilityFlag("poison") and modifier_name ~= "modifier_npc_dota_hero_viper_armor_debuff" and modifier_name ~= "modifier_npc_dota_hero_viper_armor_debuff_counter" then
 			--local modifierDuration = filterTable["duration"]
 			--if modifierDuration == -1 then
 				--modifierDuration = 3
 			--end
 			-- we dont use duration so auras can work too
 			parent:AddNewModifier(caster, nil, "modifier_npc_dota_hero_viper_armor_debuff", {linkedmod = modifier_name})
+			-- Apply the counter for the UI
+			if not parent:HasModifier("modifier_npc_dota_hero_viper_armor_debuff_counter") then
+				parent:AddNewModifier(caster, nil, "modifier_npc_dota_hero_viper_armor_debuff_counter", {})
+			end
 		end
 	end
 end
