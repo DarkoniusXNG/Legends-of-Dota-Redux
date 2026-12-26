@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Abaddon
---      Perk: Curse of Avernus free level + 2% Outgoing Healing Amp for each level put in an Undead ability.
+--      Perk: 2% Outgoing Healing Amp for each level put in an Undead ability.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_abaddon_perk = modifier_npc_dota_hero_abaddon_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -27,17 +27,6 @@ end
 function modifier_npc_dota_hero_abaddon_perk:OnCreated()
 	self.bonusPerLevel = 2
 	if IsServer() then
-		local caster = self:GetCaster()
-		local bonus_ability = caster:FindAbilityByName("abaddon_frostmourne")
-
-		if bonus_ability then
-			bonus_ability:UpgradeAbility(false)
-		else 
-			bonus_ability = caster:AddAbility("abaddon_frostmourne")
-			--bonus_ability:SetStolen(true)
-			bonus_ability:SetActivated(true)
-			bonus_ability:SetLevel(1)
-		end
 		self:StartIntervalThink(0.1)
 	end
 end
