@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Brewmaster
---		Perk: 1% magic resist for for each level put in Earth ability + 1% Attack Speed for each level put in a Fire ability + 2% evasion for each level put in a Lightning ability.
+--		Perk: 1% magic resist for each level put in Earth ability + 1% Attack Speed for each level put in a Fire ability + 2% evasion for each level put in a Lightning ability.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_brewmaster_perk = modifier_npc_dota_hero_brewmaster_perk or class({})
 --------------------------------------------------------------------------------------------------------

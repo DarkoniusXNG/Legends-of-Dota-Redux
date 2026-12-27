@@ -1,21 +1,21 @@
 --------------------------------------------------------------------------------------------------------
 --      Hero: Wraith King
---      Perk: Mortal Strike free ability
+--      Perk: +3 STR for each point in an Undead ability.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_skeleton_king_perk = modifier_npc_dota_hero_skeleton_king_perk or class({})
 --------------------------------------------------------------------------------------------------------
 function modifier_npc_dota_hero_skeleton_king_perk:IsPassive()
     return true
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_skeleton_king_perk:IsHidden()
     return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_skeleton_king_perk:IsPurgable()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_skeleton_king_perk:RemoveOnDeath()
     return false
 end
@@ -25,17 +25,32 @@ function modifier_npc_dota_hero_skeleton_king_perk:GetTexture()
 end
 
 function modifier_npc_dota_hero_skeleton_king_perk:OnCreated()
+	self.bonusPerLevel = 3
 	if IsServer() then
-		local caster = self:GetCaster()
-		local bonus_ability = caster:FindAbilityByName("skeleton_king_mortal_strike")
-
-		if bonus_ability then
-			bonus_ability:UpgradeAbility(false)
-		else
-			bonus_ability = caster:AddAbility("skeleton_king_mortal_strike")
-			--bonus_ability:SetStolen(true)
-			bonus_ability:SetActivated(true)
-			bonus_ability:SetLevel(1)
-		end
+		self:StartIntervalThink(0.1)
 	end
+end
+
+function modifier_npc_dota_hero_skeleton_king_perk:OnIntervalThink()
+	if IsServer() then
+		local caster = self:GetParent()
+		local stacks = 0
+		for i = 0, caster:GetAbilityCount() - 1 do
+			local skill = caster:GetAbilityByIndex(i)
+			if skill and skill:HasAbilityFlag("undead") then
+				stacks = stacks + skill:GetLevel() * self.bonusPerLevel
+			end
+		end
+		self:SetStackCount(stacks)
+	end
+end
+
+function modifier_npc_dota_hero_skeleton_king_perk:DeclareFunctions()
+	return {
+		MODIFIER_PROPERTY_STATS_STRENGTH_BONUS,
+	}
+end
+
+function modifier_npc_dota_hero_skeleton_king_perk:GetModifierBonusStats_Strength()
+	return self:GetStackCount()
 end

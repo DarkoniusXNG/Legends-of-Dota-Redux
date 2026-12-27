@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Muerta
---		Perk: +3 attack damage for each point in an Undead ability.
+--		Perk: +3 INT for each point in an Undead ability.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_muerta_perk = modifier_npc_dota_hero_muerta_perk or class({})
 
@@ -47,10 +47,10 @@ end
 
 function modifier_npc_dota_hero_muerta_perk:DeclareFunctions()
 	return {
-		MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
+		MODIFIER_PROPERTY_STATS_INTELLECT_BONUS,
 	}
 end
 
-function modifier_npc_dota_hero_muerta_perk:GetModifierPreAttack_BonusDamage()
+function modifier_npc_dota_hero_muerta_perk:GetModifierBonusStats_Intellect()
 	return self:GetStackCount()
 end
