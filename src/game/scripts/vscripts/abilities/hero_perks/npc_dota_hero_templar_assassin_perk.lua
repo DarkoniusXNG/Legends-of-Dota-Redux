@@ -10,15 +10,15 @@ modifier_npc_dota_hero_templar_assassin_perk = modifier_npc_dota_hero_templar_as
 function modifier_npc_dota_hero_templar_assassin_perk:IsPassive()
     return true
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_templar_assassin_perk:IsHidden()
     return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_templar_assassin_perk:IsPurgable()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_templar_assassin_perk:RemoveOnDeath()
 	return false
 end
@@ -26,7 +26,7 @@ end
 function modifier_npc_dota_hero_templar_assassin_perk:GetTexture()
 	return "custom/npc_dota_hero_templar_assassin_perk"
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_templar_assassin_perk:OnCreated()
 	if IsServer() then
 		local caster = self:GetCaster()
@@ -34,7 +34,7 @@ function modifier_npc_dota_hero_templar_assassin_perk:OnCreated()
 		caster:AddNewModifier(caster, nil, "modifier_npc_dota_hero_templar_assassin_invis_break", {duration = self.invisDelay})
 	end
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_templar_assassin_perk:DeclareFunctions()
     return {
         MODIFIER_PROPERTY_ATTACK_RANGE_BONUS,
@@ -50,7 +50,7 @@ function modifier_npc_dota_hero_templar_assassin_perk:GetModifierAttackRangeBonu
 	end
 	return 0
 end
---------------------------------------------------------------------------------------------------------
+
 if IsServer() then
 	function modifier_npc_dota_hero_templar_assassin_perk:OnUnitMoved(keys)
 		if keys.unit and self:GetCaster() == keys.unit then
@@ -58,7 +58,7 @@ if IsServer() then
 			self:GetCaster():AddNewModifier(self:GetCaster(), nil, "modifier_npc_dota_hero_templar_assassin_invis_break", {duration = self.invisDelay})
 		end
 	end
-	--------------------------------------------------------------------------------------------------------
+
 	function modifier_npc_dota_hero_templar_assassin_perk:OnAttack(keys)
 		if keys.attacker and self:GetCaster() == keys.attacker then
 			self:GetCaster():RemoveModifierByName("modifier_npc_dota_hero_templar_assassin_invis")

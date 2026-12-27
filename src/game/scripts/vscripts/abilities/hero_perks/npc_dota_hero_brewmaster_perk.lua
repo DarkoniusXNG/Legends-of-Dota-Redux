@@ -7,15 +7,15 @@ modifier_npc_dota_hero_brewmaster_perk = modifier_npc_dota_hero_brewmaster_perk 
 function modifier_npc_dota_hero_brewmaster_perk:IsPassive()
 	return true
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_brewmaster_perk:IsHidden()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_brewmaster_perk:IsPurgable()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_brewmaster_perk:RemoveOnDeath()
 	return false
 end

@@ -7,15 +7,15 @@ modifier_npc_dota_hero_ancient_apparition_perk = modifier_npc_dota_hero_ancient_
 function modifier_npc_dota_hero_ancient_apparition_perk:IsPassive()
   return true
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_ancient_apparition_perk:IsHidden()
   return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_ancient_apparition_perk:IsPurgable()
   return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_ancient_apparition_perk:RemoveOnDeath()
   return false
 end

@@ -7,11 +7,11 @@ modifier_npc_dota_hero_chen_perk = modifier_npc_dota_hero_chen_perk or class({})
 function modifier_npc_dota_hero_chen_perk:IsPassive()
 	return true
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_chen_perk:IsHidden()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_chen_perk:IsPurgable()
 	return false
 end

@@ -7,15 +7,15 @@ modifier_npc_dota_hero_luna_perk = modifier_npc_dota_hero_luna_perk or class({})
 function modifier_npc_dota_hero_luna_perk:IsPassive()
 	return true
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_luna_perk:IsHidden()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_luna_perk:IsPurgable()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_luna_perk:RemoveOnDeath()
     return false
 end

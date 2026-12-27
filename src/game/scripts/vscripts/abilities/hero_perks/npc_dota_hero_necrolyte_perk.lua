@@ -7,19 +7,19 @@ modifier_npc_dota_hero_necrolyte_perk = modifier_npc_dota_hero_necrolyte_perk or
 function modifier_npc_dota_hero_necrolyte_perk:IsPassive()
 	return true
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_necrolyte_perk:IsHidden()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_necrolyte_perk:IsPurgable()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_necrolyte_perk:RemoveOnDeath()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_necrolyte_perk:GetTexture()
 	return "custom/npc_dota_hero_necrolyte_perk"
 end

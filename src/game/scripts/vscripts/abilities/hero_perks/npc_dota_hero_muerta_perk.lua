@@ -21,7 +21,7 @@ function modifier_npc_dota_hero_muerta_perk:RemoveOnDeath()
 end
 
 function modifier_npc_dota_hero_muerta_perk:GetTexture()
-	return "muerta_pierce_the_veil"
+	return "muerta_pierce_the_veil" -- "custom/npc_dota_hero_muerta_perk"
 end
 
 function modifier_npc_dota_hero_muerta_perk:OnCreated()

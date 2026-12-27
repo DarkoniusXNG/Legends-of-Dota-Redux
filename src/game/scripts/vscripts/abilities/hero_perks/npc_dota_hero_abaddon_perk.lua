@@ -7,15 +7,15 @@ modifier_npc_dota_hero_abaddon_perk = modifier_npc_dota_hero_abaddon_perk or cla
 function modifier_npc_dota_hero_abaddon_perk:IsPassive()
 	return true
 end
---------------------------------------------------------------------------------------------------------
-function modifier_npc_dota_hero_abaddon_perk:IsPurgable()
-	return false
-end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_abaddon_perk:IsHidden()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
+function modifier_npc_dota_hero_abaddon_perk:IsPurgable()
+	return false
+end
+
 function modifier_npc_dota_hero_abaddon_perk:RemoveOnDeath()
 	return false
 end

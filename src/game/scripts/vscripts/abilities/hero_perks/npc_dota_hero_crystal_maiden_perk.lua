@@ -7,15 +7,15 @@ modifier_npc_dota_hero_crystal_maiden_perk = modifier_npc_dota_hero_crystal_maid
 function modifier_npc_dota_hero_crystal_maiden_perk:IsPassive()
 	return true
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_crystal_maiden_perk:IsHidden()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_crystal_maiden_perk:IsPurgable()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_crystal_maiden_perk:RemoveOnDeath()
 	return false
 end

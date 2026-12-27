@@ -7,15 +7,15 @@ modifier_npc_dota_hero_chaos_knight_perk = modifier_npc_dota_hero_chaos_knight_p
 function modifier_npc_dota_hero_chaos_knight_perk:IsPassive()
 	return true
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_chaos_knight_perk:IsHidden()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_chaos_knight_perk:IsPurgable()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_chaos_knight_perk:RemoveOnDeath()
 	return false
 end
