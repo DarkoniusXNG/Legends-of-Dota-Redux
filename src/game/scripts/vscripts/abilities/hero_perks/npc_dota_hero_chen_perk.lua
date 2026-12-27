@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --    Hero: Chen
---    Perk: Chen's summons have 25% Spell Amp, 25% Cooldown Reduction and 25% Mana Cost Reduction while Chen is alive.
+--    Perk: Chen's summons have bonus Spell Amp, Cooldown Reduction and Mana Cost Reduction while Chen is alive.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_chen_perk = modifier_npc_dota_hero_chen_perk or class({})
 --------------------------------------------------------------------------------------------------------

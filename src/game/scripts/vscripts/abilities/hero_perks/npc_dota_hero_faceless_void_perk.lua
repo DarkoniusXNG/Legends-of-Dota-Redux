@@ -51,7 +51,7 @@ end
 
 -- not needed because it's hidden
 --function modifier_npc_dota_hero_faceless_void_time_debuff:GetTexture()
-	--return "custom/npc_dota_hero_faceless_void_perk" 
+	--return "custom/npc_dota_hero_faceless_void_perk"
 --end
 
 function modifier_npc_dota_hero_faceless_void_time_debuff:DeclareFunctions()

@@ -33,7 +33,27 @@ function modifier_angel_arena_archmage_anomaly_thinker:OnCreated( kv )
 		ParticleManager:ReleaseParticleIndex(self.FXIndex)
 	end
 	self.AlreadyHit = {}
-	self.blackList = {["shadow_shaman_shackles"] = true, ["enigma_demonic_conversion"] = true, ["witch_doctor_paralyzing_cask"] = true,}
+	self.blackList = {
+		chen_holy_persuasion = 1,
+		clinkz_death_pact = 1,
+		doom_bringer_devour = 1,
+		enigma_demonic_conversion = false, 
+		imba_tiny_tree_grab = 1,
+		imba_ursa_territorial_hunter = 1,
+		lich_death_charge = 1,
+		life_stealer_infest = 1,
+		lina_banana = 1, 
+		lina_banana_redux = 1,
+		lina_coconut = 1,
+		lina_coconut_redux = 1,
+		lina_grapefruit = 1,
+		lina_grapefruit_redux = 1,
+		night_stalker_midnight_feast = 1,
+		snapfire_gobble_up = 1,
+		tiny_tree_grab = 1,
+		treant_eyes_in_the_forest = 1,
+		witch_doctor_paralyzing_cask = false,
+	}
 	EmitSoundOn("Hero_Warlock.ShadowWord", self:GetParent())
 end
 
@@ -93,7 +113,7 @@ end
 function modifier_angel_arena_archmage_anomaly_thinker:OnAbilityFullyCast(params)
 	if params.unit:GetTeamNumber() == self:GetCaster():GetTeamNumber() and IsServer() and params.ability ~= self:GetAbility() then
 		local abName = params.ability:GetName()
-		if params.unit:HasAbility(abName) and not self.blackList[abName] then -- check if caster owns ability and it's unit target
+		if params.unit:HasAbility(abName) and not self.blackList[abName] and not params.ability:IsChannelledCustom() then -- check if caster owns ability and it's unit target
 			self.AlreadyHit = {}
 			if params.target then self.AlreadyHit[params.target] = true else return end
 			local enemies = FindUnitsInRadius(params.target:GetTeamNumber(), self:GetParent():GetAbsOrigin(), nil, self.aura_radius * 2, DOTA_UNIT_TARGET_TEAM_FRIENDLY, self.auraTargetType, self.auraTargetFlags, FIND_ANY_ORDER, false)

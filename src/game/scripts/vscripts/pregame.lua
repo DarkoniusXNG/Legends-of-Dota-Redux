@@ -2471,6 +2471,7 @@ function Pregame:isTrollCombo(build)
         ["dazzle_shadow_wave"] = "dazzle_bad_juju",
         ["lone_druid_true_form_battle_cry"] = "lone_druid_true_form",
         ["antimage_counterspell_ally"] = "antimage_counterspell",
+        ["weaver_time_lapse_ally"] = "weaver_time_lapse",
     }
     local maxSlots = self.optionStore['lodOptionCommonMaxSlots']
 

@@ -39,7 +39,7 @@ end
 function modifier_npc_dota_hero_chaos_knight_perk:GetModifierTotalDamageOutgoing_Percentage()
     if self:GetParent():IsIllusion() then
         return 25
-    else 
+    else
         return 0
     end
 end
