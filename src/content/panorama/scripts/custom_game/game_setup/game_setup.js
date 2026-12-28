@@ -5106,9 +5106,9 @@ function OnOptionChanged(table_name, key, data) {
 			onBalanceModeChanged();
 			break;
 
-		case "lodOptionBanningBalanceMode":
-			onBalanceModeBanList();
-			break;
+		// case "lodOptionBanningBalanceMode":
+		// 	onBalanceModeBanList();
+		// 	break;
 
 		case "lodOptionBalanceModePoints":
 			SetBalanceModePoints(data.v);
@@ -5310,7 +5310,7 @@ function onBalanceModeChanged() {
 	}
 }
 
-function onBalanceModeBanList() {}
+// function onBalanceModeBanList() {}
 
 // Changes which phase the player currently has selected
 function SetSelectedPhase(newPhase, noSound) {

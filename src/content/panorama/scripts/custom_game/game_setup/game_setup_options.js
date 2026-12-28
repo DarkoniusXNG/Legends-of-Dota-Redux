@@ -63,11 +63,11 @@ var basicOptions = {
                         about: 'lodMutatorBalanceMode',
                         values: {
                             enabled: {
-                                'lodOptionBanningBalanceMode': 1,
+                                // 'lodOptionBanningBalanceMode': 1,
                                 'lodOptionBalanceMode': 1
                             },
                             disabled: {
-                                'lodOptionBanningBalanceMode': 0,
+                                // 'lodOptionBanningBalanceMode': 0,
                                 'lodOptionBalanceMode': 0
                             }
                         }
@@ -1177,25 +1177,29 @@ var advancedOptions = {
                     {
                         text: 'lodOptionSkillsAndItems',
                         value: 2
-                    }
-                ]
-            },
-            {
-                name: 'lodOptionBanningBalanceMode',
-                des: 'lodOptionDesBanningBalanceMode',
-                about: 'lodOptionAboutBanningBalanceMode',
-                sort: 'toggle',
-                values: [
-                    {
-                        text: 'lodOptionNo',
-                        value: 0
                     },
                     {
-                        text: 'lodOptionYes',
-                        value: 1
+                        text: 'lodMutatorBanningBanInvis3',
+                        value: 3
                     }
                 ]
             },
+            // {
+            //     name: 'lodOptionBanningBalanceMode',
+            //     des: 'lodOptionDesBanningBalanceMode',
+            //     about: 'lodOptionAboutBanningBalanceMode',
+            //     sort: 'toggle',
+            //     values: [
+            //         {
+            //             text: 'lodOptionNo',
+            //             value: 0
+            //         },
+            //         {
+            //             text: 'lodOptionYes',
+            //             value: 1
+            //         }
+            //     ]
+            // },
             {
                 name: 'lodOptionDisablePerks',
                 des: 'lodOptionDesDisablePerks',

@@ -624,7 +624,6 @@ function Ingame:FilterExecuteOrder(filterTable)
         filterTable = memesOrderFilter(filterTable)
     end
 
-
     return true
 end
 
@@ -689,7 +688,7 @@ function Ingame:onStart()
         local heroes = HeroList:GetAllHeroes()
         for _, hero in pairs(heroes) do
             if hero then
-                if hero:IsRealHero() then
+                if hero:IsRealHero() and not hero:IsTempestDouble() and not hero:IsClone() and not hero:IsMonkeyKingCloneCustom() and not hero:IsSpiritBearCustom() then
                     local level = hero:GetLevel() - 1
                     local points = hero:GetAbilityPoints()
                     for i = 0, hero:GetAbilityCount() - 1 do
@@ -1638,14 +1637,28 @@ function Ingame:FilterModifyExperience(filterTable)
 
         if OptionManager:GetOption('sharedXP') == 1 then
             if filterTable.reason_const ~= DOTA_ModifyXP_Unspecified then
-                for i = 0, DOTA_MAX_TEAM do
-                    local pID = PlayerResource:GetNthPlayerIDOnTeam(team, i)
-                    if PlayerResource:IsValidPlayerID(pID) and PlayerResource:GetConnectionState(pID) == DOTA_CONNECTION_STATE_CONNECTED and PlayerResource:GetPlayer(pID) then
-                        local otherHero = PlayerResource:GetPlayer(pID):GetAssignedHero()
-
-                        otherHero:AddExperience(math.ceil(filterTable.experience / util:GetActivePlayerCountForTeam(team)), DOTA_ModifyXP_Unspecified, false, false)
+                local heroes = HeroList:GetAllHeroes()
+                for _, hero in pairs(heroes) do
+                    if hero and not hero:IsNull() then
+                        if hero:IsRealHero() and not hero:IsTempestDouble() and not hero:IsClone() and not hero:IsMonkeyKingCloneCustom() and not hero:IsSpiritBearCustom() then
+                            if hero:GetTeamNumber() == team then
+                                hero:AddExperience(math.ceil(filterTable.experience / util:GetActivePlayerCountForTeam(team)), DOTA_ModifyXP_Unspecified, false, false)
+                            end
+                        end
                     end
                 end
+                --[[ -- some bots have invalid player id or dont have a player entity
+                for i = 0, DOTA_MAX_TEAM do
+                    local pID = PlayerResource:GetNthPlayerIDOnTeam(team, i)
+                    if PlayerResource:IsValidPlayerID(pID) and PlayerResource:GetConnectionState(pID) == DOTA_CONNECTION_STATE_CONNECTED then
+                        local player = PlayerResource:GetPlayer(pID)
+                        if player then
+                            local otherHero = player:GetAssignedHero()
+                            otherHero:AddExperience(math.ceil(filterTable.experience / util:GetActivePlayerCountForTeam(team)), DOTA_ModifyXP_Unspecified, false, false)
+                        end
+                    end
+                end
+                ]]
 
                 return false
             end

@@ -515,7 +515,6 @@ function Pregame:init()
         self:setOption('lodOptionGamemode', 1)
         self:setOption('lodOptionBattleThirst', 0)
         self:setOption('lodOptionGameSpeedStartingLevel', 4, true)
-        --self:setOption('lodOptionGameSpeedStartingGold', 600, true)
         self:setOption('lodOptionGameSpeedStrongTowers', 1, true)
         self:setOption('lodOptionLimitPassives', 1, true)
         self:setOption('lodOptionAntiBash', 1, true)
@@ -574,7 +573,7 @@ function Pregame:init()
         self:setOption('lodOptionSlots', 6, true)
         self:setOption('lodOptionCommonMaxUlts', 2, true)
         self:setOption('lodOptionBalanceMode', 1, true)
-        self:setOption('lodOptionBanningBalanceMode', 1, true)
+        --self:setOption('lodOptionBanningBalanceMode', 1, true)
         self.useOptionVoting = true
 
         GameRules:SetCustomGameTeamMaxPlayers(DOTA_TEAM_GOODGUYS, 3)
@@ -672,7 +671,7 @@ function Pregame:loadDefaultSettings()
     self:setOption('lodOptionGlobalCast', 0, false)
 
     -- Balance Mode Ban List disabled by default
-    self:setOption('lodOptionBanningBalanceMode', 0, true)
+    --self:setOption('lodOptionBanningBalanceMode', 0, true)
     self:setOption('lodOptionBalanceMode', 0, false)
 
     -- Set banning
@@ -1767,8 +1766,10 @@ function Pregame:networkHeroes()
                 end
                 if v["ReduxCost"] then
                     if tonumber(v["ReduxCost"]) >= 120 then
-                        --flags["SuperOP"] = flags["SuperOP"] or {}
-                        --flags["SuperOP"][k] = 1
+                        if tonumber(v["ReduxCost"]) > 400 then
+                            flags["SuperOP"] = flags["SuperOP"] or {}
+                            flags["SuperOP"][k] = 1
+                        end
                         flags["OPSkillsList"] = flags["OPSkillsList"] or {}
                         flags["OPSkillsList"][k] = 1
                     end
@@ -2398,7 +2399,7 @@ function Pregame:loadTrollCombos()
     self.wtfAutoBan = self.flags.wtfautoban
     self.OPSkillsList = self.flags.OPSkillsList
     self.noHero = self.flags.nohero
-    self.SuperOP = self.flags.SuperOP or {} -- TODO: Check if super OP abilities are banned by default
+    self.SuperOP = self.flags.SuperOP or {}
     self.doNotRandom = self.flags.donotrandom
     self.underpowered = self.flags.underpowered
 
@@ -2723,13 +2724,13 @@ function Pregame:initOptionSelector()
             if value == 1 then
                 -- Enable balance mode bans and disable other lists
                 self:setOption('lodOptionBalanceMode', 1, true)
-                self:setOption('lodOptionBanningBalanceMode', 1, true)
+                --self:setOption('lodOptionBanningBalanceMode', 1, true)
                 self:setOption('lodOptionAdvancedOPAbilities', 0, true)
 
                 return true
             elseif value == 0 then
                 -- Disable balance mode bans and renable default bans
-                self:setOption('lodOptionBanningBalanceMode', 0, true)
+                --self:setOption('lodOptionBanningBalanceMode', 0, true)
                 self:setOption('lodOptionAdvancedOPAbilities', 1, true)
                 return true
             end
@@ -2747,7 +2748,7 @@ function Pregame:initOptionSelector()
             return true
         end,
 
-        -- Balance Mode ban list
+        -- Point Mode (Balance Mode)
         lodOptionBanningBalanceMode = function(value)
             if self.optionStore['lodOptionGamemode'] == 1 then return value == 1 end
 
@@ -2764,16 +2765,8 @@ function Pregame:initOptionSelector()
             return value == 0 or value == 1
         end,
 
-        -- Common use ban list
+        -- Ban single player or super op abilities
         lodOptionBanningUseBanList = function(value)
-               -- Timers:CreateTimer(function()
-                    -- Only allow if all players on one side (i.e. coop or singleplayer)
-                   -- if not util:isCoop() and GetMapName() ~= "all_allowed" then
-                    --    self:setOption('lodOptionBanningUseBanList', 1, true)
-                   -- end
-
-               -- end, DoUniqueString('disallowOP'), 0.1)
-
             return value == 0 or value == 1
         end,
 
@@ -3302,7 +3295,7 @@ function Pregame:initOptionSelector()
                 -- Balanced All Pick Mode
                 if optionValue == 1 then
                     self:setOption('lodOptionBanningHostBanning', 0, true)
-                    self:setOption('lodOptionBanningBalanceMode', 1, true)
+                    --self:setOption('lodOptionBanningBalanceMode', 1, true)
                     self:setOption('lodOptionAdvancedOPAbilities', 0, true)
                     self:setOption('lodOptionBanningBlockTrollCombos', 1, true)
                     self:setOption('lodOptionBalanceMode', 1, true)
@@ -3312,35 +3305,35 @@ function Pregame:initOptionSelector()
                 if optionValue == 2 then
                     -- Set gamemode to all pick
                     self:setOption('lodOptionCommonGamemode', 1, true)
-                    self:setOption('lodOptionBanningBalanceMode', 0, true)
+                    --self:setOption('lodOptionBanningBalanceMode', 0, true)
                     self:setOption('lodOptionAdvancedOPAbilities', 1, true)
                     self:setOption('lodOptionBalanceMode', 0, true)
                 end
 
                 -- Mirror Draft Pick Mode
                 if optionValue == 3 then
-                    self:setOption('lodOptionBanningBalanceMode', 0, true)
+                    --self:setOption('lodOptionBanningBalanceMode', 0, true)
                     self:setOption('lodOptionAdvancedOPAbilities', 0, true)
                     self:setOption('lodOptionBalanceMode', 0, true)
                 end
 
                 -- All Random Pick Mode
                 if optionValue == 4 then
-                    self:setOption('lodOptionBanningBalanceMode', 0, true)
+                    --self:setOption('lodOptionBanningBalanceMode', 0, true)
                     self:setOption('lodOptionAdvancedOPAbilities', 0, true)
                     self:setOption('lodOptionBalanceMode', 0, true)
                 end
 
                 -- Single Draft Pick Mode
                 if optionValue == 5 then
-                    self:setOption('lodOptionBanningBalanceMode', 0, true)
+                    --self:setOption('lodOptionBanningBalanceMode', 0, true)
                     self:setOption('lodOptionAdvancedOPAbilities', 0, true)
                     self:setOption('lodOptionBalanceMode', 0, true)
                 end
 
                 -- Booster Draft Pick Mode
                 if optionValue == 6 then
-                    self:setOption('lodOptionBanningBalanceMode', 0, true)
+                    --self:setOption('lodOptionBanningBalanceMode', 0, true)
                     self:setOption('lodOptionAdvancedOPAbilities', 0, true)
                     self:setOption('lodOptionBalanceMode', 0, true)
                     self:setOption('lodOptionBotsUniqueSkills', 2, true)
@@ -4208,7 +4201,7 @@ function Pregame:processOptions()
                         ['Advanced: Hide Enemy Picks'] = this.optionStore['lodOptionAdvancedHidePicks'],
                         ['Advanced: Unique Heroes'] = this.optionStore['lodOptionAdvancedUniqueHeroes'],
                         ['Advanced: Unique Skills'] = this.optionStore['lodOptionAdvancedUniqueSkills'],
-                        ['Bans: Points Mode Banning'] = this.optionStore['lodOptionBanningBalanceMode'],
+                        --['Bans: Points Mode Banning'] = this.optionStore['lodOptionBanningBalanceMode'],
                         ['Bans: Block Invis Abilities'] = this.optionStore['lodOptionBanningBanInvis'],
                         ['Bans: Block OP Abilities'] = this.optionStore['lodOptionAdvancedOPAbilities'],
                         ['Bans: Block Troll Combos'] = this.optionStore['lodOptionBanningBlockTrollCombos'],
@@ -7341,30 +7334,24 @@ function Pregame:levelUpAbilities(hero)
     local lvl = hero:GetLevel()
 
     local upgrades = 0
-    local talent_10_1
-    local talent_10_2
-    local talent_15_1
-    local talent_15_2
-    local talent_20_1
-    local talent_20_2
-    local talent_25_1
-    local talent_25_2
+    
+    local talents = {}
     for i = 0, hero:GetAbilityCount() - 1 do
         local ability = hero:GetAbilityByIndex(i)
         if ability then
             if IsTalentCustom(ability) then
-                talent_10_1 = ability
-                talent_10_2 = hero:GetAbilityByIndex(i+1)
-                talent_15_1 = hero:GetAbilityByIndex(i+2)
-                talent_15_2 = hero:GetAbilityByIndex(i+3)
-                talent_20_1 = hero:GetAbilityByIndex(i+4)
-                talent_20_2 = hero:GetAbilityByIndex(i+5)
-                talent_25_1 = hero:GetAbilityByIndex(i+6)
-                talent_25_2 = hero:GetAbilityByIndex(i+7)
-                break
+                table.insert(talents, ability)
             end
         end
     end
+    local talent_10_1 = talents[1]
+    local talent_10_2 = talents[2]
+    local talent_15_1 = talents[3]
+    local talent_15_2 = talents[4]
+    local talent_20_1 = talents[5]
+    local talent_20_2 = talents[6]
+    local talent_25_1 = talents[7]
+    local talent_25_2 = talents[8]
 
     if points >= 1 then
         for p=1,points do

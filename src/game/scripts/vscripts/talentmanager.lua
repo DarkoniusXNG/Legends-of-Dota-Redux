@@ -334,6 +334,7 @@ function RegisterTalents(x,data)
     Picked[PID] = true
 end
 
+-- unused
 function StartTrackingTalentLevels()
     Timers:CreateTimer(0.5,function()
         for i = 0,20 do

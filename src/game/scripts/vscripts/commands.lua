@@ -241,9 +241,9 @@ function Commands:OnPlayerChat(keys)
                 local talents = {}
 
                 for i = 0, hero:GetAbilityCount() - 1 do
-                    if hero:GetAbilityByIndex(i) then
-                        local ability = hero:GetAbilityByIndex(i)
-                        if ability and IsTalentCustom(ability) then
+                    local ability = hero:GetAbilityByIndex(i)
+                    if ability and not ability:IsNull() then
+                        if IsTalentCustom(ability) then
                             local abName = ability:GetName()
                             table.insert(talents, abName)
                             hero:RemoveAbility(abName)

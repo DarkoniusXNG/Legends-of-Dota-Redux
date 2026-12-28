@@ -206,7 +206,7 @@ function util:GetActivePlayerCountForTeam(team)
     local number = 0
     for x=0,DOTA_MAX_TEAM do
         local pID = PlayerResource:GetNthPlayerIDOnTeam(team,x)
-        if PlayerResource:IsValidPlayerID(pID) and (PlayerResource:GetConnectionState(pID) == 1 or PlayerResource:GetConnectionState(pID) == 2) then
+        if PlayerResource:IsValidPlayerID(pID) and (PlayerResource:GetConnectionState(pID) == DOTA_CONNECTION_STATE_NOT_YET_CONNECTED or PlayerResource:GetConnectionState(pID) == DOTA_CONNECTION_STATE_CONNECTED) then
             number = number + 1
         end
     end
@@ -217,7 +217,7 @@ function util:GetActiveHumanPlayerCountForTeam(team)
     local number = 0
     for x=0,DOTA_MAX_TEAM do
         local pID = PlayerResource:GetNthPlayerIDOnTeam(team,x)
-        if PlayerResource:IsValidPlayerID(pID) and not self:isPlayerBot(pID) and (PlayerResource:GetConnectionState(pID) == 1 or PlayerResource:GetConnectionState(pID) == 2) then
+        if PlayerResource:IsValidPlayerID(pID) and not self:isPlayerBot(pID) and (PlayerResource:GetConnectionState(pID) == DOTA_CONNECTION_STATE_NOT_YET_CONNECTED or PlayerResource:GetConnectionState(pID) == DOTA_CONNECTION_STATE_CONNECTED) then
             number = number + 1
         end
     end

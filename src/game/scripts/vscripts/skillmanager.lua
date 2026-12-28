@@ -648,7 +648,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
 						end
 					else
 						if not build[i+1] then
-							DebugPrint("ApplyBuild: Ability in build "..tostring(i+1).." is nil.")
+							DebugPrint("ApplyBuild: Ability in build "..tostring(i+1).." is nil. Ability in slot is: "..name_of_ab_in_slot)
 						else
 							DebugPrint("ApplyBuild: "..name_of_ab_in_slot.." is in correct slot")
 						end
@@ -669,7 +669,7 @@ function SkillManager:ApplyBuild(hero, build, autoLevelSkills)
 						hero:AddAbility(build[i+1]) -- Re-add it, it should fill the empty slot
 					end
 				else
-					DebugPrint("ApplyBuild: Ability in build "..tostring(i+1).." is nil.")
+					DebugPrint("ApplyBuild: Ability in build "..tostring(i+1).." is nil and it is supposed to be nil.")
 				end
 			end
 		end
