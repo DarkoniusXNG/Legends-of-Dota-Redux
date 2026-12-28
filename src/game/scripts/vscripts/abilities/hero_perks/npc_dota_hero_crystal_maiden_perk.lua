@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Crystal Maiden
---		Perk: 1% Spell Amp for each level put in a Ice ability.
+--		Perk: Spell Amp and Mana Regen for each level put in a Ice ability.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_crystal_maiden_perk = modifier_npc_dota_hero_crystal_maiden_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -48,9 +48,14 @@ end
 function modifier_npc_dota_hero_crystal_maiden_perk:DeclareFunctions()
 	return {
 		MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE,
+		MODIFIER_PROPERTY_MANA_REGEN_CONSTANT,
 	}
 end
 
 function modifier_npc_dota_hero_crystal_maiden_perk:GetModifierSpellAmplify_Percentage()
+	return self:GetStackCount()
+end
+
+function modifier_npc_dota_hero_crystal_maiden_perk:GetModifierConstantManaRegen()
 	return self:GetStackCount()
 end
