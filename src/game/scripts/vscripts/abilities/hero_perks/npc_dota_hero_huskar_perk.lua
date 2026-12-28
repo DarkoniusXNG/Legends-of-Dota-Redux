@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Huskar
---		Perk: Berserker's Blood free level + Bonus damage with Self Damaging spells
+--		Perk: Bonus damage with Self Damaging spells + magic resist and HP Regen for each level put in Active non-self damaging abilities
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_huskar_perk = modifier_npc_dota_hero_huskar_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -11,38 +11,41 @@ end
 function modifier_npc_dota_hero_huskar_perk:IsHidden()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_huskar_perk:IsPurgable()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_huskar_perk:RemoveOnDeath()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_huskar_perk:GetTexture()
 	return "custom/npc_dota_hero_huskar_perk"
 end
 
 function modifier_npc_dota_hero_huskar_perk:OnCreated()
+	self.bonusPerLevel = 1
 	if IsServer() then
-		local caster = self:GetCaster()
-		local bonus_ability = caster:FindAbilityByName("huskar_berserkers_blood")
-
-		if bonus_ability then
-			bonus_ability:UpgradeAbility(false)
-		else 
-			bonus_ability = caster:AddAbility("huskar_berserkers_blood")
-			--bonus_ability:SetStolen(true)
-			bonus_ability:SetActivated(true)
-			bonus_ability:SetLevel(1)
+		local caster = self:GetParent()
+		local stacks = 0
+		for i = 0, caster:GetAbilityCount() - 1 do
+			local skill = caster:GetAbilityByIndex(i)
+			if skill then
+				if not skill:HasAbilityFlag("self_damage") and not skill:IsPassive() then
+					stacks = stacks + skill:GetLevel() * self.bonusPerLevel
+				end
+			end
 		end
+		self:SetStackCount(stacks)
 	end
 end
 
 function modifier_npc_dota_hero_huskar_perk:DeclareFunctions()
     return {
         MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE,
+		MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS,
+		MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT,
     }
 end
 
@@ -57,4 +60,12 @@ if IsServer() then
 		end
 		return 0
 	end
+end
+
+function modifier_npc_dota_hero_huskar_perk:GetModifierMagicalResistanceBonus()
+	return self:GetStackCount()
+end
+
+function modifier_npc_dota_hero_huskar_perk:GetModifierConstantHealthRegen()
+	return self:GetStackCount()
 end

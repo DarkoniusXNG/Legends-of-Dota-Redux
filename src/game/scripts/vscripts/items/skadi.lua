@@ -377,6 +377,10 @@ function modifier_item_skadi_lod_debuff:IsPurgable()
 	return true
 end
 
+function modifier_item_skadi_lod_debuff:PiercesDebuffImmunity()
+	return true
+end
+
 function modifier_item_skadi_lod_debuff:OnCreated(event)
 	local ability = self:GetAbility()
 	if ability and not ability:IsNull() then

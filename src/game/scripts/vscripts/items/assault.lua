@@ -265,6 +265,10 @@ function modifier_item_assault_lod_aura_handler:IsPurgable()
 	return false
 end
 
+function modifier_item_assault_lod_aura_handler:PiercesDebuffImmunity()
+	return true
+end
+
 function modifier_item_assault_lod_aura_handler:OnCreated()
 	local ability = self:GetAbility()
 	if ability and not ability:IsNull() then

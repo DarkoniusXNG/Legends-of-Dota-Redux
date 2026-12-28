@@ -215,6 +215,10 @@ function modifier_item_desolator_lod_debuff:IsPurgable()
 	return true
 end
 
+function modifier_item_desolator_lod_debuff:PiercesDebuffImmunity()
+	return true
+end
+
 function modifier_item_desolator_lod_debuff:OnCreated(event)
 	local parent = self:GetParent()
 	if IsServer() then

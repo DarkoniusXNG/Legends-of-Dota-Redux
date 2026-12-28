@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Bounty Hunter
---		Perk: Bounty Hunter gains +1 Cast Range and +1 Attack Damage for every 600 gold he adds to his networth.
+--		Perk: Bounty Hunter gains Cast Range and Attack Damage for every 600 gold he adds to his networth.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_bounty_hunter_perk = modifier_npc_dota_hero_bounty_hunter_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -49,9 +49,9 @@ function modifier_npc_dota_hero_bounty_hunter_perk:DeclareFunctions()
 end
 
 function modifier_npc_dota_hero_bounty_hunter_perk:GetModifierCastRangeBonusStacking()
-	return self:GetStackCount()
+	return 10 * self:GetStackCount()
 end
 
 function modifier_npc_dota_hero_bounty_hunter_perk:GetModifierPreAttack_BonusDamage()
-	return self:GetStackCount()
+	return 3 * self:GetStackCount()
 end

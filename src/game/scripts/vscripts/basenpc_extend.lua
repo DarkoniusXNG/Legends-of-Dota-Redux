@@ -647,10 +647,63 @@ if CDOTA_BaseNPC then
 			end
 		end
 
-		-- TODO: Items on the ground
-		-- TODO: Items on Spirit Bear
-		-- TODO: neutral items
-		-- TODO: consumed items
+		if OptionManager:GetOption('neutralItems') ~= 0 then
+			local neutral_item = self:GetItemInSlot(DOTA_ITEM_NEUTRAL_ACTIVE_SLOT)
+			if neutral_item then
+				networth = networth + neutral_item:GetCost()
+			end
+		end
+
+		if OptionManager:GetOption('consumeItems') == 1 then
+			local consumed_items = {
+				"modifier_item_assault_lod_consumed",
+				"modifier_item_butterfly_lod_consumed",
+				"modifier_item_desolator_lod_consumed",
+				"modifier_item_greater_crit_lod_consumed",
+				"modifier_item_heart_lod_consumed",
+				"modifier_item_octarine_core_lod_consumed",
+				"modifier_item_skadi_lod_consumed",
+			}
+
+			for _, v in pairs(consumed_items) do
+				if self:HasModifier(v) then
+					local item_name = string.sub(v, 10, -14)
+					networth = networth + GetItemCost(item_name)
+				end
+			end
+		end
+
+		if GameRules:NumDroppedItems() ~= 0 then
+			local invalid_items = {
+				item_aegis = 1,
+				item_cheese = 1,
+				item_gem = 1,
+				item_horn_of_battle = 1,
+				item_horn_of_battle_greater = 1,
+				item_madstone_bundle = 1,
+				item_rapier = 1,
+				item_refresher_shard = 1,
+				item_roshans_banner = 1,
+				item_royale_with_cheese = 1,
+			}
+			for i = 0, GameRules:NumDroppedItems() - 1 do
+				local item_on_the_ground = GameRules:GetDroppedItem(i)
+				if item_on_the_ground then
+					local item = item_on_the_ground:GetContainedItem()
+					if item then
+						local name = item:GetName()
+						if not invalid_items[name] then
+							local purchaser = item:GetPurchaser()
+							if purchaser and purchaser == self then
+								networth = networth + item:GetCost()
+							end
+						end
+					end
+				end
+			end
+		end
+
+		-- TODO: Items on Spirit Bear and Couriers
 
 		return math.max(networth, PlayerResource:GetNetWorth(playerID))
 	end

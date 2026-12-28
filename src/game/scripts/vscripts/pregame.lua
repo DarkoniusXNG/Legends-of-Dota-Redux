@@ -650,7 +650,7 @@ function Pregame:loadDefaultSettings()
     self:setOption('lodOptionBalanceMode', 0, true)
     self:setOption('lodOptionBalanceModePoints', 120, true)
 
-    -- Consumeable Items
+    -- Consumable Items
     self:setOption('lodOptionConsumeItems', 1, false)
 
     -- Limit Passives
@@ -2911,7 +2911,7 @@ function Pregame:initOptionSelector()
             return value == 0 or value == 1
         end,
 
-        -- Consumeable Items
+        -- Consumable Items
         lodOptionConsumeItems = function(value)
             return value == 0 or value == 1
         end,
@@ -4206,7 +4206,7 @@ function Pregame:processOptions()
                         ['Bans: Block OP Abilities'] = this.optionStore['lodOptionAdvancedOPAbilities'],
                         ['Bans: Block Troll Combos'] = this.optionStore['lodOptionBanningBlockTrollCombos'],
                         ['Bans: Disable Perks'] = this.optionStore['lodOptionDisablePerks'],
-                        ['Bans: Consumeable Items'] = this.optionStore['lodOptionConsumeItems'],
+                        ['Bans: Consumable Items'] = this.optionStore['lodOptionConsumeItems'],
                         ['Bans: Limit Passives'] = this.optionStore['lodOptionLimitPassives'],
                         ['Bans: Host Banning'] = this.optionStore['lodOptionBanningHostBanning'],
                         ['Bans: Max Ability Bans'] = this.optionStore['lodOptionBanningMaxBans'],
@@ -6244,7 +6244,6 @@ function Pregame:findRandomSkill(build, slotNumber, playerID, optionalFilter)
                 end
             end
 
-
             if (IsPassiveCustomByName(abilityName) or self.flags["semi_passive"][abilityName] ~= nil) then
                 powerfulPassives = powerfulPassives + 1
             end
@@ -7370,95 +7369,87 @@ function Pregame:levelUpAbilities(hero)
                         end
                     end
                     attemptUpgrade( ability )
-
-                    -- Leveling the talents for bots
-                    local random = RandomInt(0, 1)
-                    if (ability == talent_10_1 or ability == talent_10_2) then
-                        if lvl >= 10 and talent_10_1:GetLevel() == 0 and talent_10_2:GetLevel() == 0 then
-                            if random == 0 then
-                                talent_10_1:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            else
-                                talent_10_2:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            end
-                        end
-                        if lvl >= 27 then
-                            if talent_10_1:GetLevel() == 0 then
-                                talent_10_1:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            elseif talent_10_2:GetLevel() == 0 then
-                                talent_10_2:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            end
-                        end
-                    end
-                    if (ability == talent_15_1 or ability == talent_15_2) then
-                        if lvl >= 15 and talent_15_1:GetLevel() == 0 and talent_15_2:GetLevel() == 0 then
-                            if random == 0 then
-                                talent_15_1:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            else
-                                talent_15_2:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            end
-                        end
-                        if lvl >= 28 then
-                            if talent_15_1:GetLevel() == 0 then
-                                talent_15_1:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            elseif talent_15_2:GetLevel() == 0 then
-                                talent_15_2:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            end
-                        end
-                    end
-                    if (ability == talent_20_1 or ability == talent_20_2) then
-                        if lvl >= 20 and talent_20_1:GetLevel() == 0 and talent_20_2:GetLevel() == 0 then
-                            if random == 0 then
-                                talent_20_1:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            else
-                                talent_20_2:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            end
-                        end
-                        if lvl >= 29 then
-                            if talent_20_1:GetLevel() == 0 then
-                                talent_20_1:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            elseif talent_20_2:GetLevel() == 0 then
-                                talent_20_2:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            end
-                        end
-                    end
-                    if (ability == talent_25_1 or ability == talent_25_2) then
-                        if lvl >= 25 and talent_25_1:GetLevel() == 0 and talent_25_2:GetLevel() == 0 then
-                            if random == 0 then
-                                talent_25_1:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            else
-                                talent_25_2:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            end
-                        end
-                        if lvl >= 30 then
-                            if talent_25_1:GetLevel() == 0 then
-                                talent_25_1:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            elseif talent_25_2:GetLevel() == 0 then
-                                talent_25_2:UpgradeAbility(false)
-                                --upgrades = upgrades + 1
-                            end
-                        end
-                    end
                 end
             end
         end
 
         hero:SetAbilityPoints(points - upgrades)
     end
+
+    -- Leveling the talents for bots (talents dont use skill/ability points)
+    local random = RandomInt(0, 1)
+	if talent_10_1 and talent_10_2 then
+		if lvl >= 10 and talent_10_1:GetLevel() == 0 and talent_10_2:GetLevel() == 0 and not hero.taken_at_10 then
+			if random == 0 then
+				talent_10_1:UpgradeAbility(false)
+				--talent_10_1:SetLevel(1)
+			else
+				talent_10_2:UpgradeAbility(false)
+				--talent_10_2:SetLevel(1)
+			end
+			hero.taken_at_10 = true
+		end
+		if lvl >= 27 then
+			if talent_10_1:GetLevel() == 0 then
+				talent_10_1:UpgradeAbility(false)
+				--talent_10_1:SetLevel(1)
+			elseif talent_10_2:GetLevel() == 0 then
+				talent_10_2:UpgradeAbility(false)
+				--talent_10_2:SetLevel(1)
+			end
+		end
+	end
+	if talent_15_1 and talent_15_2 then
+		if lvl >= 15 and talent_15_1:GetLevel() == 0 and talent_15_2:GetLevel() == 0 and not hero.taken_at_15 then
+			if random == 0 then
+				talent_15_1:UpgradeAbility(false)
+			else
+				talent_15_2:UpgradeAbility(false)
+			end
+			hero.taken_at_15 = true
+		end
+		if lvl >= 28 then
+			if talent_15_1:GetLevel() == 0 then
+				talent_15_1:UpgradeAbility(false)
+			elseif talent_15_2:GetLevel() == 0 then
+				talent_15_2:UpgradeAbility(false)
+			end
+		end
+	end
+    if talent_20_1 and talent_20_2 then
+		if lvl >= 20 and talent_20_1:GetLevel() == 0 and talent_20_2:GetLevel() == 0 and not hero.taken_at_20 then
+			if random == 0 then
+				talent_20_1:UpgradeAbility(false)
+			else
+				talent_20_2:UpgradeAbility(false)
+			end
+			hero.taken_at_20 = true
+		end
+		if lvl >= 29 then
+			if talent_20_1:GetLevel() == 0 then
+				talent_20_1:UpgradeAbility(false)
+			elseif talent_20_2:GetLevel() == 0 then
+				talent_20_2:UpgradeAbility(false)
+			end
+		end
+	end
+	if talent_25_1 and talent_25_2 then
+		if lvl >= 25 and talent_25_1:GetLevel() == 0 and talent_25_2:GetLevel() == 0 and not hero.taken_at_25 then
+			if random == 0 then
+				talent_25_1:UpgradeAbility(false)
+			else
+				talent_25_2:UpgradeAbility(false)
+			end
+			hero.taken_at_25 = true
+		end
+		if lvl >= 30 then
+			if talent_25_1:GetLevel() == 0 then
+				talent_25_1:UpgradeAbility(false)
+			elseif talent_25_2:GetLevel() == 0 then
+				talent_25_2:UpgradeAbility(false)
+			end
+		end
+	end
 end
 
 -- Spawns bots
