@@ -88,8 +88,8 @@
 	//=================================================================================================================
 	"keeper_of_the_light_will_o_wisp"
 	{
-		"ReduxFlags"                    "upgradeable"
-		"ReduxPerks"                    "light | enemymoving"
+		"ReduxFlags"                    "summon | upgradeable"
+		"ReduxPerks"                    "light | enemymoving | summon_non_ult"
 
 		"MaxLevel"						"4"
 

@@ -31,7 +31,8 @@
 	//=================================================================================================================
 	"meepo_divided_we_stand"
 	{
-		"ReduxFlags"		"doNotRandom | semi_passive"
+		"ReduxFlags"		"doNotRandom | semi_passive | summon"
+		//"ReduxPerks"        "summon_ult" // no summon_ult because it does not summon
 		"ReduxCost"			"500"
 		"ReduxBans"			"arc_warden_tempest_double | spell_lab_symbiotic"
 	}

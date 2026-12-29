@@ -21,7 +21,7 @@
 	"warlock_rain_of_chaos"
 	{
 		"ReduxFlags"                                                           "upgradeable | stun | summon | wtfAutoBan"
-		"ReduxPerks"                                                           "demon | fire"
+		"ReduxPerks"                                                           "demon | fire | summon_ult"
 		"ReduxCost"                                                            "30"
 		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // sitting in fountain and lag
 	}

@@ -23,7 +23,7 @@
 	"witch_doctor_death_ward"
 	{
 		"ReduxFlags"                                                           "summon | upgradeable"
-		"ReduxPerks"                                                           "audio | channeled | undead"
+		"ReduxPerks"                                                           "audio | channeled | summon_ult | undead"
 	}
 
 	"witch_doctor_voodoo_switcheroo"

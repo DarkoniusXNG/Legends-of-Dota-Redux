@@ -92,8 +92,8 @@ function modifier_npc_dota_hero_invoker_perk:AddCustomTransmitterData()
 		total_str = self.total_str,
 		total_agi = self.total_agi,
 		total_int = self.total_int,
-		total_spell_amp = self.total_spell_amp
-		total_cdr = self.total_cdr
+		total_spell_amp = self.total_spell_amp,
+		total_cdr = self.total_cdr,
 	}
 end
 

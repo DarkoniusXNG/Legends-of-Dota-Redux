@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Broodmother
---		Perk: Non-ultimate Summon abilities cast by Broodmother will have reduced cooldown and mana cost.
+--		Perk: All Summon abilities cast by Broodmother will have reduced cooldown and mana cost.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_broodmother_perk = modifier_npc_dota_hero_broodmother_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -34,7 +34,7 @@ end
 function modifier_npc_dota_hero_broodmother_perk:GetModifierPercentageCooldown(keys)
 	local ability = keys.ability
 	if ability then
-		if ability:HasAbilityFlag("summon_non_ult") then
+		if ability:HasAbilityFlag("summon_non_ult") or ability:HasAbilityFlag("summon_ult") then
 			return 25
 		end
 	end
@@ -44,7 +44,7 @@ end
 function modifier_npc_dota_hero_broodmother_perk:GetModifierPercentageManacostStacking(keys)
 	local ability = keys.ability
 	if ability then
-		if ability:HasAbilityFlag("summon_non_ult") then
+		if ability:HasAbilityFlag("summon_non_ult") or ability:HasAbilityFlag("summon_ult") then
 			return 25
 		end
 	end

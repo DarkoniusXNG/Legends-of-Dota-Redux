@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Puck
---		Perk: Puck does 25% more damage with Mobility abilities and non-Mobility abilities have reduced cooldown by 10%.
+--		Perk: Puck does more damage with Mobility abilities and non-Mobility abilities cast by Puck will have reduced cooldown.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_puck_perk = modifier_npc_dota_hero_puck_perk or class({})
 --------------------------------------------------------------------------------------------------------

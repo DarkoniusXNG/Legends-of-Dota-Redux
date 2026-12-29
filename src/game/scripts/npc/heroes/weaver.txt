@@ -3,7 +3,7 @@
 {
 	"weaver_the_swarm"
 	{
-		"ReduxFlags"                                                           "physical"
+		"ReduxFlags"                                                           "physical" // not really a summon
 		"ReduxPerks"                                                           "skillshot | physical"
 	}
 

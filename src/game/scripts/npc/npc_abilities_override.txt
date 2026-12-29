@@ -2157,6 +2157,7 @@
 	"visage_summon_familiars"
 	{
 		"ReduxFlags"                                                           "summon"
+		"ReduxPerks"                                                           "summon_ult"
 		"ReduxCost"                                                            "0"
 		"ReduxBans"                                                            "arc_warden_tempest_double | meepo_divided_we_stand"
 	}
@@ -2422,6 +2423,7 @@
 	"broodmother_spawn_spiderlings"
 	{
 		"ReduxFlags"                                                           "summon | wtfAutoBan"
+		"ReduxPerks"                                                           "summon_ult"
 		"ReduxCost"                                                            "10"
 		"ReduxBans"                                                            "tinker_rearm | arc_warden_tempest_double | meepo_divided_we_stand" // lag
 	}

@@ -57,7 +57,7 @@
 	"arc_warden_tempest_double"
 	{
 		"ReduxFlags"                                                           "summon"
-		"ReduxPerks"                                                           "lightning"
+		"ReduxPerks"                                                           "lightning | summon_ult"
 		"ReduxCost"                                                            "120"
 		"ReduxBans"                                                            "imba_omniknight_purification | tinker_rearm | meepo_divided_we_stand"
 	}

@@ -22,7 +22,7 @@
 	"dark_willow_bedlam"
 	{
 		"AbilityType"                                                          "ABILITY_TYPE_ULTIMATE"
-		//"ReduxFlags"                                                           "summon"
+		//"ReduxFlags"                                                           "summon" // not really a summon
 		//"ReduxPerks"                                                           "summon_ult"
 	}
 

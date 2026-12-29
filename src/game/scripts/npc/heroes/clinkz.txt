@@ -19,8 +19,8 @@
 
 	"clinkz_wind_walk"
 	{
-		"ReduxFlags"                                                           "mobility | invis"
-		"ReduxPerks"                                                           "mobility | invis | undead"
+		"ReduxFlags"                                                           "invis | mobility | summon"
+		"ReduxPerks"                                                           "invis | mobility | summon_ult | undead"
 		"ReduxCost"                                                            "40"
 	}
 

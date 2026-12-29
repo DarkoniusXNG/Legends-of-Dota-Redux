@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Dazzle
---		Perk: Support spells will have 25% cooldown reduction when cast by Dazzle.
+--		Perk: Support abilities cast by Dazzle will have reduced cooldown.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_dazzle_perk = modifier_npc_dota_hero_dazzle_perk or class({})
 --------------------------------------------------------------------------------------------------------
