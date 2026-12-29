@@ -5,7 +5,8 @@
 		"AbilityTextureName"	"custom/zhanhun"
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 
-		"ReduxFlags"														    "cooldown"
+		"ReduxFlags"														   "cooldown"
+		"ReduxPerks"                                                           "air"
 
 		"Modifiers"
 		{

@@ -86,7 +86,7 @@
 	"invoker_tornado_ad"
 	{
 		"ReduxFlags"                    "stun"
-		"ReduxPerks"                    "nature | skillshot"
+		"ReduxPerks"                    "air | skillshot"
 
 		"AbilityTextureName"            "invoker_tornado_ad_png"
 		"AbilityCastRange"				"2000"
@@ -128,7 +128,7 @@
 	"invoker_emp_ad"
 	{
 		"ReduxFlags"					"mana"
-		"ReduxPerks"					"drain" // skillshot
+		"ReduxPerks"					"drain | lightning" // skillshot
 
 		"AbilityTextureName"            "invoker_emp_ad_png"
 		"AbilityCastRange"				"950"

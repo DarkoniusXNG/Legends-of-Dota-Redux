@@ -10,6 +10,11 @@
         "AbilityUnitDamageType"                                                "DAMAGE_TYPE_PHYSICAL"
         "SpellImmunityType"                                                    "SPELL_IMMUNITY_ENEMIES_NO"
         "AbilityTextureName"                                                   "custom/zulf_typhoon_OP"
+
+        "ReduxFlags"                                                           "stun"
+        "ReduxPerks"                                                           "air | channeled | enemymoving"
+        "ReduxCost"                                                            "120"
+
         "AnimationPlaybackRate"                                                "0.5"
         "AbilityProcsMagicStick"                                               "1"
         "HasScepterUpgrade"                                                    "1"
@@ -18,6 +23,7 @@
         "AbilityCooldown"                                                      "40"
         "AbilityChannelTime"                                                   "4.0"
         "AbilityManaCost"                                                      "175 250 325"
+
         "AbilityValues"
         {
             "cast_delay" "0.1"
@@ -148,8 +154,5 @@
                 }
             }
         }
-        "ReduxFlags"                                                           "stun"
-        "ReduxPerks"                                                           "channeled | enemymoving"
-        "ReduxCost"                                                            "120"
     }
 }

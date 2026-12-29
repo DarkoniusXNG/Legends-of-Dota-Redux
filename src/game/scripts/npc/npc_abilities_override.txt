@@ -762,7 +762,7 @@
 	"tornado_tempest"
 	{
 		"ReduxFlags"                                                           "doNotRandom"
-		"ReduxPerks"                                                           "neutral | aura | nature" // not support because it affects enemies
+		"ReduxPerks"                                                           "air | neutral | aura" // not support because it affects enemies
 		"ReduxCost"                                                            "500" // makes you invulnerable
 
 		"MaxLevel"						"4"
@@ -1280,7 +1280,7 @@
 	"enraged_wildkin_tornado" // dmg of this ability is defined in tornado_tempest
 	{
 		"ReduxFlags"                                                           "doNotRandom"
-		"ReduxPerks"                                                           "neutral | channeled | nature"
+		"ReduxPerks"                                                           "air | neutral | channeled"
 
 		"MaxLevel"						"4"
 
@@ -1291,7 +1291,7 @@
 	"enraged_wildkin_hurricane"
 	{
 		"ReduxFlags"	"support"
-		"ReduxPerks"	"neutral | enemymoving | support | nature"
+		"ReduxPerks"	"air | neutral | enemymoving | support"
 
 		"MaxLevel"						"4"
 
@@ -2728,7 +2728,7 @@
 	}
 	"item_wind_waker"
 	{
-		"ReduxPerks"                                                           "support | nature"
+		"ReduxPerks"                                                           "air | support"
 	}
 
 	"item_mask_of_madness"

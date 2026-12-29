@@ -13,7 +13,7 @@
 		"AbilityTextureName"			"custom/erra_morbid_blade"
 
 		"ReduxFlags"					"physical"
-		"ReduxPerks"					"blades | physical"
+		"ReduxPerks"					"air | blades | physical"
 		
 		// Casting
 		//-------------------------------------------------------------------------------------------------------------

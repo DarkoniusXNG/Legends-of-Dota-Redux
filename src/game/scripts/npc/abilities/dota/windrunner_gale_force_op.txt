@@ -23,7 +23,7 @@
 		}
 		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
 
-        "ReduxPerks"                                                           "enemymoving | ranger | nature"
+        "ReduxPerks"                                                           "air | enemymoving | nature"
         "ReduxCost"                                                            "120"
         "ReduxBans"                                                            "windrunner_gale_force"
 	}

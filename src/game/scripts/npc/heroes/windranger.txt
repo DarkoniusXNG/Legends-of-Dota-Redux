@@ -15,7 +15,7 @@
 	"windrunner_windrun"
 	{
 		"ReduxFlags"                                                           "mobility"
-		"ReduxPerks"                                                           "mobility | ranger"
+		"ReduxPerks"                                                           "air | mobility"
 		"ReduxCost"                                                            "10"
 	}
 
@@ -28,7 +28,7 @@
 
 	"windrunner_gale_force"
 	{
-		"ReduxPerks"            "enemymoving | ranger | nature"
+		"ReduxPerks"            "air | enemymoving | nature"
 
 		"MaxLevel"                      "4"
 		"AbilityCastRange"              "1200 1700 2200 2700"
@@ -55,7 +55,7 @@
 		"Innate"                                                               "0"
 
 		"ReduxFlags"                                                           "mobility | doNotRandom"
-		"ReduxPerks"                                                           "mobility | ranger"
+		"ReduxPerks"                                                           "air | mobility"
 
 		"AbilityValues"
 		{
@@ -75,7 +75,7 @@
 		"AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
 
 		"ReduxFlags"                                                           "mobility"
-		"ReduxPerks"                                                           "mobility | ranger"
+		"ReduxPerks"                                                           "air | mobility"
 		"ReduxCost"                                                            "10"
 	}
 

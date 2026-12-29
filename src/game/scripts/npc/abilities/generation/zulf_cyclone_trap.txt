@@ -7,6 +7,10 @@
         "AbilityUnitTargetTeam"                                                "DOTA_UNIT_TARGET_TEAM_ENEMY"
         "AbilityUnitTargetType"                                                "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
         "AbilityTextureName"                                                   "custom/zulf_cyclone_trap2"
+
+        "ReduxFlags"                                                           "stun"
+        "ReduxPerks"                                                           "air | trap"
+
         "AbilityProcsMagicStick"                                               "1"
         "AbilityCastPoint"                                                     "0.4 0.4 0.4 0.4"
         "AbilityCastRange"                                                     "750 1000 1250 1500"
@@ -183,7 +187,5 @@
                 }
             }
         }
-        "ReduxFlags"                                                           "stun"
-        "ReduxPerks"                                                           "trap"
     }
 }

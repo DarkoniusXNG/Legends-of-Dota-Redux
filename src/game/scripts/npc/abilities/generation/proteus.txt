@@ -33,7 +33,7 @@
         "AbilityProcsMagicStick"        "1"
 
         "ReduxFlags"                    "support"
-        "ReduxPerks"                    "enemymoving | nature | support"
+        "ReduxPerks"                    "air | enemymoving | support"
 
         // Casting
         //-------------------------------------------------------------------------------------------------------------

@@ -7,11 +7,16 @@
         "AbilityUnitTargetTeam"                                                "DOTA_UNIT_TARGET_TEAM_CUSTOM"
         "AbilityUnitTargetType"                                                "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
         "AbilityTextureName"                                                   "custom/zulf_jet_stream"
+
+        "ReduxFlags"                                                           "mobility"
+        "ReduxPerks"                                                           "air | mobility"
+
         "AbilityProcsMagicStick"                                               "1"
-        "AbilityCastPoint"                                                     "0.2 0.2 0.2 0.2"
+        "AbilityCastPoint"                                                     "0.2"
         "AbilityCastRange"                                                     "1500 2000 2500 3000"
         "AbilityCooldown"                                                      "35 30 25 20"
         "AbilityManaCost"                                                      "140"
+
         "AbilityValues"
         {
             "length" "1500 2000 2500 3000"
@@ -205,7 +210,5 @@
                 }
             }
         }
-        "ReduxFlags"                                                           "mobility"
-        "ReduxPerks"                                                           "mobility"
     }
 }

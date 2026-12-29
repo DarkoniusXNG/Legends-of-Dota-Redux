@@ -7,16 +7,16 @@
 		"ReduxPerks"                                                           "attack_modifier | autocast_basic | ice | physical | ranger"
 	}
 
-	"drow_ranger_wave_of_silence"
+	"drow_ranger_wave_of_silence" // Gust
 	{
 		"ReduxFlags"                                                           "silence"
-		"ReduxPerks"                                                           "enemymoving | silence | ranger | skillshot"
+		"ReduxPerks"                                                           "air | enemymoving | silence | skillshot"
 	}
 
 	"drow_ranger_silence"
 	{
 		"ReduxFlags"                                                           "silence"
-		"ReduxPerks"                                                           "ranger | silence"
+		"ReduxPerks"                                                           "silence"
 	}
 
 	"drow_ranger_multishot"
@@ -34,7 +34,7 @@
 
 	"drow_ranger_glacier"
 	{
-		"ReduxPerks"	"ice"
+		"ReduxPerks"                                                           "ice"
 
 		"MaxLevel"						"4"
 

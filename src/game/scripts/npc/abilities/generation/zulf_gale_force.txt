@@ -3,15 +3,19 @@
 	"zulf_gale_force"
 	{
 		"BaseClass"				"ability_lua"
+		"ScriptFile"	  "abilities/zulf_gale_force.lua"
 		"AbilityBehavior" "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
 		"AbilityUnitDamageType" "DAMAGE_TYPE_PHYSICAL"
 		"AbilityTextureName" "zulf_gale_force"
+
+		"ReduxFlags"                                                           "disarm_break"
+        "ReduxPerks"                                                           "air"
+
 		"AbilityProcsMagicStick" "1"
 		"AbilityCastPoint" "0.1"
 		"AbilityCastRange" "%radius"
 		"AbilityCooldown" "16 14 12 10"
 		"AbilityManaCost" "90 80 70 60"
-		"ScriptFile"	  "abilities/zulf_gale_force.lua"
 
 		"precache" 
 		{
