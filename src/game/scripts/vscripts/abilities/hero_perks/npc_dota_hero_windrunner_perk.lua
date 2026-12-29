@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Windranger
---		Perk: Windranger gains +1% Spell Amp, +1% Cooldown Reduction and +1% Mana Cost Reduction for each level put in a Ranger ability.
+--		Perk: Windranger gains Spell Amp, Cooldown Reduction and Mana Cost Reduction for each level put in an Air or Ranger ability.
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_windrunner_perk = modifier_npc_dota_hero_windrunner_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -37,8 +37,10 @@ function modifier_npc_dota_hero_windrunner_perk:OnIntervalThink()
 		local stacks = 0
 		for i = 0, caster:GetAbilityCount() - 1 do
 			local skill = caster:GetAbilityByIndex(i)
-			if skill and skill:HasAbilityFlag("ranger") then
-				stacks = stacks + skill:GetLevel() * self.bonusPerLevel
+			if skill then
+				if skill:HasAbilityFlag("air") or skill:HasAbilityFlag("ranger") then
+					stacks = stacks + skill:GetLevel() * self.bonusPerLevel
+				end
 			end
 		end
 		self:SetStackCount(stacks)
