@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: KOTL
---		Perk: Aether Range free ability
+--		Perk: CDR and Cast Range for each level put in a Light ability
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_keeper_of_the_light_perk = modifier_npc_dota_hero_keeper_of_the_light_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -11,31 +11,51 @@ end
 function modifier_npc_dota_hero_keeper_of_the_light_perk:IsHidden()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_keeper_of_the_light_perk:IsPurgable()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_keeper_of_the_light_perk:RemoveOnDeath()
 	return false
 end
---------------------------------------------------------------------------------------------------------
+
 function modifier_npc_dota_hero_keeper_of_the_light_perk:GetTexture()
 	return "custom/npc_dota_hero_keeper_of_the_light_perk"
 end
 
 function modifier_npc_dota_hero_keeper_of_the_light_perk:OnCreated()
+	self.bonusPerLevel = 1
 	if IsServer() then
-		local caster = self:GetCaster()
-		local bonus_ability  = caster:FindAbilityByName("aether_range_lod")
+		self:StartIntervalThink(0.1)
+    end
+end
 
-		if bonus_ability  then
-			bonus_ability :UpgradeAbility(false)
-		else
-			bonus_ability  = caster:AddAbility("aether_range_lod")
-			--bonus_ability :SetStolen(true)
-			bonus_ability :SetActivated(true)
-			bonus_ability :SetLevel(1)
+function modifier_npc_dota_hero_keeper_of_the_light_perk:OnIntervalThink()
+	if IsServer() then
+		local caster = self:GetParent()
+		local stacks = 0
+		for i = 0, caster:GetAbilityCount() - 1 do
+			local skill = caster:GetAbilityByIndex(i)
+			if skill and skill:HasAbilityFlag("light") then
+				stacks = stacks + skill:GetLevel() * self.bonusPerLevel
+			end
 		end
+		self:SetStackCount(stacks)
 	end
+end
+
+function modifier_npc_dota_hero_keeper_of_the_light_perk:DeclareFunctions()
+	return {
+		MODIFIER_PROPERTY_CAST_RANGE_BONUS_STACKING,
+		MODIFIER_PROPERTY_COOLDOWN_PERCENTAGE,
+	}
+end
+
+function modifier_npc_dota_hero_keeper_of_the_light_perk:GetModifierCastRangeBonusStacking()
+	return 30 * self:GetStackCount()
+end
+
+function modifier_npc_dota_hero_keeper_of_the_light_perk:GetModifierPercentageCooldown()
+	return self:GetStackCount()
 end
