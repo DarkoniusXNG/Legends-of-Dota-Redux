@@ -312,7 +312,16 @@ if CDOTA_BaseNPC then
 		end
 
 		-- TODO: Consumable items buffs
-		-- TODO: Check Armlet buffs and similar
+		-- TODO: wanted modifiers
+
+		local forbidden_on_illusions = {
+			abyssal_underling_warrior_last_will = true,
+			arc_warden_tempest_double = true,
+			meepo_divided_we_stand = true, -- doesnt seem to change the lvl for this ability, must be some hardcoded bullshit
+			monkey_king_wukongs_command = true,
+			necronomicon_warrior_last_will_lod = true,
+			roshan_bash = true,
+		}
 
 		-- Check if illusion has the hero abilities in the same slots
 		local hasHeroAbilities = true
@@ -349,12 +358,165 @@ if CDOTA_BaseNPC then
 					self:RemoveAbilityFromIndex(abilitySlot)
 				end
 			end
-			-- Add all hero abilities to the illusion
+			-- Add all hero abilities to the illusion except forbidden ones and unneeded ones
 			for abilitySlot = 0, source:GetAbilityCount() - 1 do
 				local heroAbility = source:GetAbilityByIndex(abilitySlot)
 				if heroAbility then
 					if not DONOTREMOVE[heroAbility:GetAbilityName()] then -- illusions dont need those abilities
 						local abilityName = heroAbility:GetAbilityName()
+						local addedAbility = self:AddAbility(abilityName)
+						local abilityLevel = heroAbility:GetLevel()
+						if abilityLevel > 0 then
+							if addedAbility then
+								if not forbidden_on_illusions[abilityName] then
+									addedAbility:SetLevel(abilityLevel)
+									-- Make sure that they are in a same toggled state
+									if heroAbility:GetToggleState() ~= addedAbility:GetToggleState() and addedAbility:IsValidToggleAbilityForIllusions() then
+										addedAbility:ToggleAbility()
+									end
+								else
+									addedAbility:SetLevel(0)
+								end
+							end
+						end
+					end
+				end
+			end
+		else
+			-- Created Illusion has the same abilities as the hero. Fixing toggles only
+			for abilitySlot = 0, source:GetAbilityCount() - 1 do
+				local heroAbility = source:GetAbilityByIndex(abilitySlot)
+				local illusionAbility = self:GetAbilityByIndex(abilitySlot)
+				if heroAbility and illusionAbility then
+					-- Make sure they are the same lvl
+					if not forbidden_on_illusions[heroAbility:GetAbilityName()] then
+						illusionAbility:SetLevel(heroAbility:GetLevel())
+					else
+						illusionAbility:SetLevel(0)
+					end
+					-- Make sure that they are in a same toggled state
+					if illusionAbility:GetLevel() ~= 0 then
+						if heroAbility:GetToggleState() ~= illusionAbility:GetToggleState() and illusionAbility:IsValidToggleAbilityForIllusions() then
+							illusionAbility:ToggleAbility()
+						end
+					end
+				end
+			end
+		end
+	end
+
+	function CDOTA_BaseNPC:FixClone(source)
+		-- Stats fixes
+		if self.GetBaseStrength and source.GetBaseStrength then
+			self:ModifyStrength(source:GetBaseStrength() - self:GetBaseStrength())
+			self:ModifyIntellect(source:GetBaseIntellect() - self:GetBaseIntellect())
+			self:ModifyAgility(source:GetBaseAgility() - self:GetBaseAgility())
+
+			-- copy over all the Tome stat modifiers from the original hero
+			if not self:HasModifier("modifier_stats_tome") then
+				for _, v in pairs(source:FindAllModifiersByName("modifier_stats_tome")) do
+					local instance = self:AddNewModifier(self, v:GetAbility(), "modifier_stats_tome", {stat = v.stat})
+					instance:SetStackCount(v:GetStackCount())
+				end
+			end
+		end
+
+		-- Primary attribute fix - doesnt change the UI
+		if self.GetPrimaryAttribute and source.GetPrimaryAttribute then
+			if self:GetPrimaryAttribute() ~= source:GetPrimaryAttribute() then
+				self:SetPrimaryAttribute(source:GetPrimaryAttribute())
+			end
+		end
+
+		if self:IsClone() then
+			-- Level Up the clone to the same level as the source
+			if self:GetLevel() ~= source:GetLevel() and source:GetLevel() > self:GetLevel() then
+				for i = 1, source:GetLevel() - self:GetLevel() do
+					self:HeroLevelUp(false) -- false because we don't want to see level up effects
+				end
+			end
+
+			local forbidden_items = {
+				item_aegis = true,
+				item_bottle = true,
+				-- TODO: add consumables and other items that work
+			}
+			--cloned_item:SetItemState(1)
+			--cloned_item:SetLevel(0)
+			--cloned_item:SetActivated(false)
+
+			-- Recreate the items of the source to be the same on clone
+			for item_slot = DOTA_ITEM_SLOT_1, DOTA_ITEM_SLOT_9 do
+				local item = source:GetItemInSlot(item_slot)
+				if item then
+					local item_name = item:GetName()
+					if not self:HasItemInInventory(item_name) then
+						-- Clone the item
+						if not forbidden_items[item_name] then
+							local cloned_item = self:AddItemByName(item_name)
+							cloned_item:SetStacksWithOtherOwners(true)
+							cloned_item:SetPurchaser(nil)
+							if cloned_item:RequiresCharges() then
+								cloned_item:SetCurrentCharges(item:GetCurrentCharges())
+							end
+							-- Check the slot of the cloned item and change it if needed
+							if cloned_item and self:HasItemInInventory(item_name) and cloned_item:GetItemSlot() ~= item_slot then
+								self:SwapItems(cloned_item:GetItemSlot(), item_slot) -- cloned item is now in item_slot
+							end
+						end
+					else
+						-- Clone has the item
+						local item_on_clone = self:FindItemByName(item_name)
+						-- Change the slot if needed
+						if item_on_clone and item_on_clone:GetItemSlot() ~= item_slot then
+							self:SwapItems(item_on_clone:GetItemSlot(), item_slot) -- item_on_clone is now in item_slot
+						end
+					end
+				else
+					-- Remove the item if it exists
+					local item_on_clone = self:GetItemInSlot(item_slot)
+					if item_on_clone then
+						--item_on_clone:RemoveSelf()
+						self:RemoveItem(item_on_clone)
+					end
+				end
+			end
+		end
+
+		-- TODO: wanted modifiers
+		-- TODO: Consumable items buffs
+
+		local forbidden_on_clones = {
+			aabs_thunder_musket = true,
+			abyssal_underling_warrior_last_will = true,
+			arc_warden_tempest_double = true, -- This is to stop tempest doubles from getting the ability and using cooldown reduction to cast again
+			lone_druid_spirit_bear = true,
+			meepo_divided_we_stand = true, -- Meepo clones creates more Meepo clones, needs to be true
+			mirana_starfall_lod = true,    -- This is buggy with tempest doubles for some reason
+			monkey_king_wukongs_command = true,
+			necronomicon_warrior_last_will_lod = true,
+			roshan_bash = true,
+			skeleton_king_reincarnation = true,
+            warlock_rain_of_chaos = true,    -- This is buggy with tempest doubles for some reason
+		}
+
+		-- Check if we already fixed ability layout for this clone, no need to do it every time
+		if not self.already_fixed_ability_layout then
+			-- Created clone does not have the same abilities as the original hero. Fixing...
+			-- Remove all abilities first
+			for abilitySlot = 0, self:GetAbilityCount() - 1 do
+				local ab = self:GetAbilityByIndex(abilitySlot)
+				if ab then
+					self:RemoveAbility(ab:GetAbilityName())
+					self:RemoveAbilityFromIndex(abilitySlot)
+				end
+			end
+			-- Add all hero abilities to the clone except forbidden ones
+			for abilitySlot = 0, source:GetAbilityCount() - 1 do
+				local heroAbility = source:GetAbilityByIndex(abilitySlot)
+				if heroAbility then
+					local abilityName = heroAbility:GetAbilityName()
+					if not forbidden_on_clones[abilityName] then
 						local addedAbility = self:AddAbility(abilityName)
 						local abilityLevel = heroAbility:GetLevel()
 						if abilityLevel > 0 then
@@ -369,19 +531,34 @@ if CDOTA_BaseNPC then
 					end
 				end
 			end
+			self.already_fixed_ability_layout = true
 		else
-			-- Created Illusion has the same abilities as the hero. Fixing toggles only
-			for abilitySlot = 0, source:GetAbilityCount() - 1 do
-				local heroAbility = source:GetAbilityByIndex(abilitySlot)
-				local illusionAbility = self:GetAbilityByIndex(abilitySlot)
-				if heroAbility and illusionAbility then
-					-- Make sure that they are in a same toggled state
-					if heroAbility:GetToggleState() ~= illusionAbility:GetToggleState() and illusionAbility:IsValidToggleAbilityForIllusions() then
-						illusionAbility:ToggleAbility()
+			-- Fix ability lvls and toggles frequently
+			for abilitySlot = 0, self:GetAbilityCount() - 1 do
+				local cloneAbility = self:GetAbilityByIndex(abilitySlot)
+				if cloneAbility then
+					local abilityName = cloneAbility:GetAbilityName()
+					local abilityLevel = cloneAbility:GetLevel()
+					local sourceAbility = source:FindAbilityByName(abilityName)
+					if sourceAbility then
+						local sourceAbilityLevel = sourceAbility:GetLevel()
+						if sourceAbilityLevel ~= abilityLevel then
+							cloneAbility:SetLevel(sourceAbilityLevel)
+						end
+						-- Make sure that they are in a same toggled state
+						if sourceAbility:GetToggleState() ~= cloneAbility:GetToggleState() and cloneAbility:IsValidToggleAbilityForIllusions() then
+							cloneAbility:ToggleAbility()
+						end
 					end
 				end
 			end
 		end
+
+		-- Set the skill points to 0
+		self:SetAbilityPoints(0)
+		-- Preventing dropping and selling items in inventory
+		self:SetHasInventory(false)
+		self:SetCanSellItems(false)
 	end
 
 	function CDOTA_BaseNPC:HasAbilityWithFlag(flag)
@@ -532,10 +709,10 @@ if CDOTA_BaseNPC then
 	function CDOTA_BaseNPC:IsTransformedCustom()
 		local transformations = {
 			"modifier_abaddon_borrowed_time",                 -- transformation modifier and an ultimate
-			"modifier_abaddon_borrowed_time_damage_redirect", -- transformation modifier and an ultimate
 			"modifier_alchemist_chemical_rage",               -- transformation modifier and an ultimate
 			"modifier_brewmaster_primal_split_duration",
 			"modifier_bex_howling_mass",
+			"modifier_dark_willow_shadow_realm_buff",
 			"modifier_dragon_knight_dragon_form",             -- transformation modifier and an ultimate,
 			"modifier_earthspirit_petrify",
 			"modifier_keeper_of_the_light_spirit_form",       -- transformation modifier and an ultimate
@@ -543,26 +720,29 @@ if CDOTA_BaseNPC then
 			"modifier_lycan_shapeshift",                      -- transformation modifier and an ultimate
 			"modifier_lycan_shapeshift_speed",                -- transformation modifier and an ultimate
 			"modifier_lycan_wolf_bite_attack_range",
-			"modifier_lycan_wolf_bite_lifesteal",
 			"modifier_monkey_king_transform",
+			"modifier_monkey_king_transfiguration_hidden",
 			"modifier_morphling_replicate_manager",
 			"modifier_morphling_replicate_timer",
 			"modifier_muerta_pierce_the_veil_buff",
 			"modifier_night_stalker_darkness",                -- Nightstalker Dark Ascension (transformation modifier and an ultimate)
 			"modifier_nyx_assassin_burrow",
 			"modifier_pangolier_gyroshell",                   -- transformation modifier and an ultimate
+			"modifier_pangolier_rollup",
 			"modifier_phoenix_sun",
 			"modifier_shadow_shaman_fowl_play_damage_reduction",
 			"modifier_skeleton_king_reincarnation_scepter_active", -- Wraith King Wraith Form
 			"modifier_sven_gods_strength",                    -- transformation modifier and an ultimate
-			"modifier_sven_gods_strength_child",              -- transformation modifier and an ultimate
 			"modifier_terrorblade_metamorphosis",             -- transformation modifier
 			"modifier_terrorblade_metamorphosis_transform_aura_applier",  -- transformation modifier
 			"modifier_treant_super_bloom",
 			"modifier_troll_warlord_battle_trance",           -- transformation modifier and an ultimate
+			"modifier_undying_bite_zombie",
 			"modifier_undying_flesh_golem",                   -- transformation modifier and an ultimate
 			"modifier_undying_flesh_golem_plague_aura",       -- transformation modifier and an ultimate
 			"modifier_ursa_enrage",                           -- transformation modifier and an ultimate
+			"modifier_vengefulspirit_hybrid_special",
+			"modifier_metamorphic_mandible_active",           -- neutral item
 			--"modifier_batrider_firefly",
 			--"modifier_death_prophet_exorcism",
 			--"modifier_sand_king_epicenter",
@@ -594,7 +774,6 @@ if CDOTA_BaseNPC then
 		local strong_illus = {
 			"modifier_vengefulspirit_hybrid_special",
 			"modifier_chaos_knight_phantasmagoria",
-			"modifier_morphling_replicate_illusion",
 			"modifier_grimstroke_scepter_buff",
 			"modifier_item_riftshadow_prism_illusion",
 		}
@@ -603,7 +782,7 @@ if CDOTA_BaseNPC then
 				return true
 			end
 		end
-		return false
+		return self:IsStrongIllusion()
 	end
 
 	function CDOTA_BaseNPC:IsRoshanCustom()
@@ -777,10 +956,10 @@ if C_DOTA_BaseNPC then
 	function C_DOTA_BaseNPC:IsTransformedCustom()
 		local transformations = {
 			"modifier_abaddon_borrowed_time",                 -- transformation modifier and an ultimate
-			"modifier_abaddon_borrowed_time_damage_redirect", -- transformation modifier and an ultimate
 			"modifier_alchemist_chemical_rage",               -- transformation modifier and an ultimate
 			"modifier_brewmaster_primal_split_duration",
 			"modifier_bex_howling_mass",
+			"modifier_dark_willow_shadow_realm_buff",
 			"modifier_dragon_knight_dragon_form",             -- transformation modifier and an ultimate,
 			"modifier_earthspirit_petrify",
 			"modifier_keeper_of_the_light_spirit_form",       -- transformation modifier and an ultimate
@@ -788,26 +967,29 @@ if C_DOTA_BaseNPC then
 			"modifier_lycan_shapeshift",                      -- transformation modifier and an ultimate
 			"modifier_lycan_shapeshift_speed",                -- transformation modifier and an ultimate
 			"modifier_lycan_wolf_bite_attack_range",
-			"modifier_lycan_wolf_bite_lifesteal",
 			"modifier_monkey_king_transform",
+			"modifier_monkey_king_transfiguration_hidden",
 			"modifier_morphling_replicate_manager",
 			"modifier_morphling_replicate_timer",
 			"modifier_muerta_pierce_the_veil_buff",
 			"modifier_night_stalker_darkness",                -- Nightstalker Dark Ascension (transformation modifier and an ultimate)
 			"modifier_nyx_assassin_burrow",
 			"modifier_pangolier_gyroshell",                   -- transformation modifier and an ultimate
+			"modifier_pangolier_rollup",
 			"modifier_phoenix_sun",
 			"modifier_shadow_shaman_fowl_play_damage_reduction",
 			"modifier_skeleton_king_reincarnation_scepter_active", -- Wraith King Wraith Form
 			"modifier_sven_gods_strength",                    -- transformation modifier and an ultimate
-			"modifier_sven_gods_strength_child",              -- transformation modifier and an ultimate
 			"modifier_terrorblade_metamorphosis",             -- transformation modifier
 			"modifier_terrorblade_metamorphosis_transform_aura_applier",  -- transformation modifier
 			"modifier_treant_super_bloom",
 			"modifier_troll_warlord_battle_trance",           -- transformation modifier and an ultimate
+			"modifier_undying_bite_zombie",
 			"modifier_undying_flesh_golem",                   -- transformation modifier and an ultimate
 			"modifier_undying_flesh_golem_plague_aura",       -- transformation modifier and an ultimate
 			"modifier_ursa_enrage",                           -- transformation modifier and an ultimate
+			"modifier_vengefulspirit_hybrid_special",
+			"modifier_metamorphic_mandible_active",           -- neutral item
 			--"modifier_batrider_firefly",
 			--"modifier_death_prophet_exorcism",
 			--"modifier_sand_king_epicenter",
@@ -839,15 +1021,15 @@ if C_DOTA_BaseNPC then
 		local strong_illus = {
 			"modifier_vengefulspirit_hybrid_special",
 			"modifier_chaos_knight_phantasmagoria",
-			"modifier_morphling_replicate_illusion",
 			"modifier_grimstroke_scepter_buff",
+			"modifier_item_riftshadow_prism_illusion",
 		}
 		for _, v in pairs(strong_illus) do
 			if self:HasModifier(v) then
 				return true
 			end
 		end
-		return false
+		return self:IsStrongIllusion()
 	end
 
 	function C_DOTA_BaseNPC:IsRoshanCustom()

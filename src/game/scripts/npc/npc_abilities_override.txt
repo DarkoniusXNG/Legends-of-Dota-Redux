@@ -357,7 +357,7 @@
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
 
 		"ReduxFlags"                                                           "doNotRandom | semi_passive"
-		"ReduxPerks"                                                           "transformation"
+		//"ReduxPerks"                                                           "transformation" // does not change the model in any way
 		"ReduxCost"                                                            "120"
 		"ReduxBans"                                                            "lone_druid_true_form"
 
@@ -2395,8 +2395,8 @@
 
 	"phantom_lancer_juxtapose"
 	{
-		"ReduxFlags"                                                           "attack_modifier | upgradeable"
-		"ReduxPerks"                                                           "attack_modifier | undead"
+		"ReduxFlags"                                                           "attack_modifier | illusion"
+		"ReduxPerks"                                                           "attack_modifier | illusion | undead"
 		"ReduxCost"                                                            "120" // Made single player because it causes lag
 	}
 

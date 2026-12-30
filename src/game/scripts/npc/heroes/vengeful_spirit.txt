@@ -14,7 +14,7 @@
 	"vengefulspirit_command_aura"
 	{
 		"ReduxFlags"                                                           "illusion | support | upgradeable"
-		"ReduxPerks"                                                           "aura | illusion | support | undead"
+		"ReduxPerks"                                                           "aura | illusion | support | transformation | undead" // transformation because of scepter
 		"ReduxCost"                                                            "40"
 	}
 

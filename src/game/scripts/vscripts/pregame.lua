@@ -8051,159 +8051,188 @@ function Pregame:fixSpawningIssues()
             local mainHero = PlayerResource:GetSelectedHeroEntity(playerID)
 
             -- Fix up tempest doubles/etc
-            if self.spawnedHeroesFor[playerID] and mainHero and mainHero ~= spawnedUnit and not spawnedUnit:IsSpiritBearCustom() and not spawnedUnit:IsMonkeyKingCloneCustom() then
-                local notOnIllusions = {
-                    lone_druid_spirit_bear = true,
-                    necronomicon_warrior_last_will_lod = true,
-                    roshan_bash = true,
-                    arc_warden_tempest_double = true,    -- This is to stop tempest doubles from getting the ability and using cooldown reduction to cast again
-                    aabs_thunder_musket = true,
-                    mirana_starfall_lod = true,    -- This is buggy with tempest doubles for some reason
-                    warlock_rain_of_chaos = true,    -- This is buggy with tempest doubles for some reason
-                }
-
-                -- Apply the build
-                local build = this.selectedSkills[playerID] or {}
-                SkillManager:ApplyBuild(spawnedUnit, build)
-
-                -- Illusion and Tempest Double fixes
-
-                if not spawnedUnit:IsClone() then
-                    -- ILLUSION HAVING WRONG STATS FIX START --
-                    Timers:CreateTimer(function()
-                        local realHero
-						if IsValidEntity(spawnedUnit) then
-							if spawnedUnit.IsIllusion and spawnedUnit:IsIllusion() and spawnedUnit:IsHero() then
-								-- local allEntities = Entities:FindAllInSphere(spawnedUnit:GetAbsOrigin(), FIND_UNITS_EVERYWHERE)
-								-- local heroesWithSameName = {}
-								-- for _, unit in pairs(allEntities) do
-									-- if unit and not unit:IsNull() and unit.IsRealHero then
-										-- if unit:IsRealHero() and unit ~= spawnedUnit and unit:GetUnitName() == spawnedUnit:GetUnitName() then
-											-- table.insert(heroesWithSameName, unit) -- candidates
-										-- end
-									-- end
-								-- end
-								-- if #heroesWithSameName > 1 then
-									-- for _, unit in pairs(heroesWithSameName) do
-										-- if unit and unit.GetItemInSlot and unit:GetName() ~= "" and unit:GetLevel() == spawnedUnit:GetLevel() then
-											-- for j = DOTA_ITEM_SLOT_1, DOTA_ITEM_SLOT_9 do
-												-- if unit:GetItemInSlot(j) and spawnedUnit:GetItemInSlot(j) and unit:GetItemInSlot(j):GetAbilityName() == spawnedUnit:GetItemInSlot(j):GetAbilityName() then
-													-- realHero = unit
-													-- break
-												-- end
-											-- end
-										-- end
-									-- end
-								-- else
-									-- realHero = heroesWithSameName[1]
-								-- end
-
-								local candidates = {}
-								local illusion_mod = spawnedUnit:FindModifierByName("modifier_illusion")
-								if illusion_mod then
-									local caster = illusion_mod:GetCaster()
-									if caster then
-										if caster:GetUnitName() == spawnedUnit:GetUnitName() then
-											table.insert(candidates, caster)
-										end
-									end
-								end
-
-								local ally_heroes = FindUnitsInRadius(
-									spawnedUnit:GetTeamNumber(),
-									spawnedUnit:GetAbsOrigin(),
-									spawnedUnit,
-									FIND_UNITS_EVERYWHERE,
-									DOTA_UNIT_TARGET_TEAM_FRIENDLY,
-									DOTA_UNIT_TARGET_HERO,
-									DOTA_UNIT_TARGET_FLAG_DEAD + DOTA_UNIT_TARGET_FLAG_INVULNERABLE + DOTA_UNIT_TARGET_FLAG_OUT_OF_WORLD,
-									FIND_ANY_ORDER,
-									false
-								)
-								local enemy_heroes = FindUnitsInRadius(
-									spawnedUnit:GetTeamNumber(),
-									spawnedUnit:GetAbsOrigin(),
-									nil,
-									FIND_UNITS_EVERYWHERE,
-									DOTA_UNIT_TARGET_TEAM_ENEMY,
-									DOTA_UNIT_TARGET_HERO,
-									DOTA_UNIT_TARGET_FLAG_DEAD + DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES + DOTA_UNIT_TARGET_FLAG_INVULNERABLE + DOTA_UNIT_TARGET_FLAG_OUT_OF_WORLD,
-									FIND_ANY_ORDER,
-									false
-								)
-
-								-- Ally heroes
-								for _, unit in pairs(ally_heroes) do
-									if unit and not unit:IsNull() and unit.IsRealHero then
-										if unit:IsRealHero() and unit ~= spawnedUnit and unit:GetUnitName() == spawnedUnit:GetUnitName() and unit:GetLevel() == spawnedUnit:GetLevel() then
-											table.insert(candidates, unit)
-										end
-									end
-								end
-
-								-- Enemy heroes
-								for _, unit in pairs(enemy_heroes) do
-									if unit and not unit:IsNull() and unit.IsRealHero then
-										if unit:IsRealHero() and unit:GetUnitName() == spawnedUnit:GetUnitName() and unit:GetLevel() == spawnedUnit:GetLevel() then
-											table.insert(candidates, unit)
-										end
-									end
-								end
-
-								-- Compare inventories of the illusion and hero candidates
-								for _, unit in ipairs(candidates) do
-									if unit.GetItemInSlot then
-										local same_inventory = true
-										for j = DOTA_ITEM_SLOT_1, DOTA_ITEM_SLOT_9 do
-											local illusion_item = spawnedUnit:GetItemInSlot(j)
-											local hero_item = unit:GetItemInSlot(j)
-											if not illusion_item then
-												if hero_item then
-													same_inventory = false
-													break
-												end
-											elseif hero_item then
-												if hero_item:GetAbilityName() ~= illusion_item:GetAbilityName() then
-													same_inventory = false
-													break
-												end
-											else
-												same_inventory = false
-												break
-											end
-										end
-										if same_inventory then
-											realHero = unit
-											break
-										end
-									end
-								end
-
-								-- If we found the real hero, make illusion have same stats as original
-								if realHero then
-									-- Modify illusions stats so that they are the same as the owning hero
-									spawnedUnit:FixIllusion(realHero)
-								else
-									print("Cant find real hero, not changing a thing")
-								end
-							end
-						end
-                    end, DoUniqueString('FixIllusionSkills'), 0.1)
-
-                    Timers:CreateTimer(function()
-                        if IsValidEntity(spawnedUnit) then
-                            for k,abilityName in pairs(build) do
-                                if notOnIllusions[abilityName] then
-                                    local ab = spawnedUnit:FindAbilityByName(abilityName)
-                                    if ab then
-                                        ab:SetLevel(0)
-                                        ab:RemoveSelf()
+            if self.spawnedHeroesFor[playerID] and mainHero and mainHero ~= spawnedUnit and not spawnedUnit:IsSpiritBearCustom() then
+                -- Illusion, Clone and Tempest Double fixes
+                Timers:CreateTimer(function()
+                    if IsValidEntity(spawnedUnit) then
+                        if spawnedUnit:IsRealHero() and (spawnedUnit:IsMonkeyKingCloneCustom() or spawnedUnit:IsTempestDouble() or spawnedUnit:IsClone()) then
+                            --local build = this.selectedSkills[playerID] or {}
+                            --SkillManager:ApplyBuild(spawnedUnit, build)
+                            local realHero
+                            local candidates = {}
+                            local tempest_double_mod = spawnedUnit:FindModifierByName("modifier_arc_warden_tempest_double")
+                            if tempest_double_mod then
+                                DebugPrint("Tempest Double spawned "..spawnedUnit:GetUnitName().." "..tostring(spawnedUnit))
+                                local caster = tempest_double_mod:GetCaster()
+                                if caster then
+                                    table.insert(candidates, caster)
+                                end
+                            end
+                            local divided_we_stand_mod = spawnedUnit:FindModifierByName("modifier_meepo_divided_we_stand")
+                            if divided_we_stand_mod then
+                                DebugPrint("Clone spawned, has mod and is: "..spawnedUnit:GetUnitName().." "..tostring(spawnedUnit))
+                                local caster = divided_we_stand_mod:GetCaster()
+                                if caster then
+                                    table.insert(candidates, caster)
+                                    DebugPrint("clone has mod. Caster is: "..caster:GetUnitName().." "..tostring(caster))
+                                end
+                            elseif spawnedUnit:IsClone() and not spawnedUnit:IsMonkeyKingCloneCustom() and not spawnedUnit:IsTempestDouble() then
+                                DebugPrint("Clone spawned, doesnt have mod and is: "..spawnedUnit:GetUnitName().." "..tostring(spawnedUnit))
+                                local prime = spawnedUnit:GetCloneSource()
+                                if prime then
+                                    table.insert(candidates, prime)
+                                    DebugPrint("clone doesnt have mod. Prime is: "..prime:GetUnitName().." "..tostring(prime))
+                                end
+                            end
+                            local monkey_soldier_mod = spawnedUnit:FindModifierByName("modifier_monkey_king_fur_army_soldier")
+                            if monkey_soldier_mod then
+                                DebugPrint("Monkey King Soldier spawned "..spawnedUnit:GetUnitName().." "..tostring(spawnedUnit))
+                                local caster = monkey_soldier_mod:GetCaster()
+                                if caster then
+                                    table.insert(candidates, caster)
+                                end
+                            end
+                            local ally_heroes = FindUnitsInRadius(
+                                spawnedUnit:GetTeamNumber(),
+                                spawnedUnit:GetAbsOrigin(),
+                                spawnedUnit,
+                                FIND_UNITS_EVERYWHERE,
+                                DOTA_UNIT_TARGET_TEAM_FRIENDLY,
+                                DOTA_UNIT_TARGET_HERO,
+                                DOTA_UNIT_TARGET_FLAG_DEAD + DOTA_UNIT_TARGET_FLAG_INVULNERABLE + DOTA_UNIT_TARGET_FLAG_OUT_OF_WORLD,
+                                FIND_ANY_ORDER,
+                                false
+                            )
+                            -- Ally heroes - add heroes with the same player ID
+                            for _, unit in pairs(ally_heroes) do
+                                if unit and not unit:IsNull() and unit.IsRealHero then
+                                    if unit:IsRealHero() and unit ~= spawnedUnit and unit:GetPlayerID() == playerID and not unit:IsMonkeyKingCloneCustom() and not unit:IsTempestDouble() and not unit:IsClone() and not unit:IsSpiritBearCustom() then
+                                        table.insert(candidates, unit)
                                     end
                                 end
                             end
+
+                            realHero = candidates[1]
+
+                            -- If we found the real hero, make illusion have same stats as original
+                            if realHero then
+                                -- Fix clone stats and abilities
+                                spawnedUnit:FixClone(realHero)
+                            else
+                                print("Cant find real hero, not changing a thing")
+                            end
+                        elseif spawnedUnit:IsRealHero() and not spawnedUnit:IsCreepHero() and spawnedUnit.GetHeroID then
+                            if mainHero then
+                                DebugPrint("Meepo Clone candidate")
+                                -- We will assume it's a Divided We Stand clone that went rogue (doesnt have IsClone() or modifier_meepo_divided_we_stand)
+                                -- Adding this modifier doesnt seem to work
+                                spawnedUnit:AddNewModifier(mainHero, mainHero:FindAbilityByName("meepo_divided_we_stand"), "modifier_meepo_divided_we_stand", {})
+                                -- Fix not being a clone
+                                spawnedUnit.IsClone = function(spawnedUnit) return true end
+                                spawnedUnit.GetCloneSource = function(spawnedUnit) return mainHero end
+                                -- Fix clone stats and abilities
+                                spawnedUnit:FixClone(mainHero)
+                                -- Fix clone not updating with the hero changes
+                                spawnedUnit:AddNewModifier(mainHero, nil, "modifier_divided_we_stand_redux_fix", {})
+                            else
+                                print("Cant find real hero, not changing a thing")
+                            end
                         end
-                    end, DoUniqueString('fixBrokenSkills'), 0.15)
-                end
+                        -- ILLUSION HAVING WRONG STATS AND ABILITIES FIX START --
+                        if spawnedUnit.IsIllusion and spawnedUnit:IsIllusion() and spawnedUnit:IsHero() then
+                            local realHero
+                            local candidates = {}
+                            local illusion_mod = spawnedUnit:FindModifierByName("modifier_illusion")
+                            if illusion_mod then
+                                local caster = illusion_mod:GetCaster()
+                                if caster then
+                                    if caster:GetUnitName() == spawnedUnit:GetUnitName() then
+                                        table.insert(candidates, caster)
+                                    end
+                                end
+                            end
+
+                            local ally_heroes = FindUnitsInRadius(
+                                spawnedUnit:GetTeamNumber(),
+                                spawnedUnit:GetAbsOrigin(),
+                                spawnedUnit,
+                                FIND_UNITS_EVERYWHERE,
+                                DOTA_UNIT_TARGET_TEAM_FRIENDLY,
+                                DOTA_UNIT_TARGET_HERO,
+                                DOTA_UNIT_TARGET_FLAG_DEAD + DOTA_UNIT_TARGET_FLAG_INVULNERABLE + DOTA_UNIT_TARGET_FLAG_OUT_OF_WORLD,
+                                FIND_ANY_ORDER,
+                                false
+                            )
+                            local enemy_heroes = FindUnitsInRadius(
+                                spawnedUnit:GetTeamNumber(),
+                                spawnedUnit:GetAbsOrigin(),
+                                nil,
+                                FIND_UNITS_EVERYWHERE,
+                                DOTA_UNIT_TARGET_TEAM_ENEMY,
+                                DOTA_UNIT_TARGET_HERO,
+                                DOTA_UNIT_TARGET_FLAG_DEAD + DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES + DOTA_UNIT_TARGET_FLAG_INVULNERABLE + DOTA_UNIT_TARGET_FLAG_OUT_OF_WORLD,
+                                FIND_ANY_ORDER,
+                                false
+                            )
+
+                            -- Ally heroes - add heroes with same name and same lvl to candidates
+                            for _, unit in pairs(ally_heroes) do
+                                if unit and not unit:IsNull() and unit.IsRealHero then
+                                    if unit:IsRealHero() and unit ~= spawnedUnit and unit:GetUnitName() == spawnedUnit:GetUnitName() and unit:GetLevel() == spawnedUnit:GetLevel() then
+                                        table.insert(candidates, unit)
+                                    end
+                                end
+                            end
+
+                            -- Enemy heroes - add heroes with same name and same lvl to candidates
+                            for _, unit in pairs(enemy_heroes) do
+                                if unit and not unit:IsNull() and unit.IsRealHero then
+                                    if unit:IsRealHero() and unit:GetUnitName() == spawnedUnit:GetUnitName() and unit:GetLevel() == spawnedUnit:GetLevel() then
+                                        table.insert(candidates, unit)
+                                    end
+                                end
+                            end
+
+                            -- Compare inventories of the illusion and the candidates
+                            for _, unit in ipairs(candidates) do
+                                if unit.GetItemInSlot then
+                                    local same_inventory = true
+                                    for j = DOTA_ITEM_SLOT_1, DOTA_ITEM_SLOT_9 do
+                                        local illusion_item = spawnedUnit:GetItemInSlot(j)
+                                        local hero_item = unit:GetItemInSlot(j)
+                                        if not illusion_item then
+                                            if hero_item then
+                                                same_inventory = false
+                                                break
+                                            end
+                                        elseif hero_item then
+                                            if hero_item:GetAbilityName() ~= illusion_item:GetAbilityName() then
+                                                same_inventory = false
+                                                break
+                                            end
+                                        else
+                                            same_inventory = false
+                                            break
+                                        end
+                                    end
+                                    if same_inventory then
+                                        realHero = unit
+                                        break
+                                    end
+                                end
+                            end
+
+                            -- If we found the real hero, make illusion have same stats as original
+                            if realHero then
+                                -- Modify illusions stats so that they are the same as the owning hero
+                                spawnedUnit:FixIllusion(realHero)
+                            else
+                                print("Cant find real hero, not changing a thing")
+                            end
+                        end
+                        -- ILLUSION HAVING WRONG STATS AND ABILITIES FIX END --
+                    end
+                end, DoUniqueString('FixIllusionAndCloneSkills'), 0.1)
             end
         end
 

@@ -81,6 +81,7 @@ function Ingame:init()
     self.direTotalBalanceMoney        = 0
     self.shownCheats                  = {}
     self.heard                        = {}
+    self.divided_we_stand_fix_for     = {}
 
     self.botsInLateGameMode           = false
 
@@ -1346,7 +1347,8 @@ function Ingame:handleRespawnModifier()
 
         -- Ensure it is a hero
         if IsValidEntity(hero) then
-            if hero:IsHero() then
+            -- Ensure it is a hero that can respawn
+            if hero:IsRealHero() and not hero:IsMonkeyKingCloneCustom() and not hero:IsTempestDouble() and not hero:IsSpiritBearCustom() and not hero:IsCreepHero() and hero.GetHeroID then
                 -- Ensure we are not using aegis!
                 if hero:IsReincarnating() then
                     local reincarnation = hero:FindAbilityByName("skeleton_king_reincarnation")
@@ -1356,16 +1358,16 @@ function Ingame:handleRespawnModifier()
                             hero:SetTimeUntilRespawn(respawnTime)
                         end
                     else
-                        hero:SetTimeUntilRespawn(5)
+                        hero:SetTimeUntilRespawn(5) -- aegis reincarnate time
                     end
                     return
                 end
                 local playerID = hero:GetPlayerID()
-                local mainHero = PlayerResource:GetSelectedHeroEntity(playerID)
-                if hero == mainHero or (hero:HasAbility("meepo_divided_we_stand") and hero:GetUnitName() == mainHero:GetUnitName() and hero:IsClone()) then
-                    hero = mainHero
-                    Timers:CreateTimer(function()
-                        if IsValidEntity(hero) and not hero:IsAlive() then
+
+                Timers:CreateTimer(function()
+                    if IsValidEntity(hero) then
+                        -- Ensure that the hero is dead and a hero unit that can respawn, we repeat this check because some stuff returns true only after 1 frame
+                        if not hero:IsAlive() and hero:IsRealHero() and not hero:IsMonkeyKingCloneCustom() and not hero:IsTempestDouble() and not hero:IsSpiritBearCustom() and not hero:IsCreepHero() and hero.GetHeroID then
                             local timeLeft = hero:GetRespawnTime()
 
                             --hotfix start: stop heros from having crazy respawn times
@@ -1547,18 +1549,72 @@ function Ingame:handleRespawnModifier()
                                 end
                             end
                             -- Check if we have any meepo clones
-                            if hero:HasAbility('meepo_divided_we_stand') then
+                            DebugPrint("Ingame.divided_we_stand_fix_for[playerID] is: "..tostring(Ingame.divided_we_stand_fix_for[playerID]))
+                            if (hero:HasModifier("modifier_meepo_divided_we_stand") or hero:HasAbility("meepo_divided_we_stand") or hero:IsClone()) and not Ingame.divided_we_stand_fix_for[playerID] then
+                                DebugPrint("Hero with Divided We Stand died")
                                 local clones = Entities:FindAllByName(hero:GetClassname())
-
-                                for k, meepoClone in pairs(clones) do
-                                    if meepoClone:IsClone() and playerID == meepoClone:GetPlayerID() then
-                                        meepoClone:SetTimeUntilRespawn(timeLeft)
+                                DebugPrint("Classname is: "..hero:GetClassname())
+                                -- Fix Divided We Stand clones not dying and clone deaths not killing the main hero
+                                for _, clone in pairs(clones) do
+                                    if clone and not clone:IsNull() then
+                                        DebugPrint("Clone is not nil "..clone:GetUnitName())
+                                        if clone:IsRealHero() and playerID == clone:GetPlayerID() and not clone:IsMonkeyKingCloneCustom() and not clone:IsTempestDouble() then
+                                            DebugPrint("Found a clone candidate "..clone:GetUnitName())
+                                            -- Not sure if the real hero (meepo prime) also has modifier_meepo_divided_we_stand
+                                            if clone:IsClone() or clone:HasModifier("modifier_meepo_divided_we_stand") then
+                                                DebugPrint("Found a clone "..clone:GetUnitName())
+                                                if clone:IsAlive() then
+                                                    clone:ForceKill(true)
+                                                end
+                                                local clone_source = clone:GetCloneSource()
+                                                if clone_source then
+                                                    DebugPrint("Found a clone source "..clone_source:GetUnitName())
+                                                    if clone_source:IsAlive() then
+                                                        -- Real hero (Meepo Prime) is alive -> kill him
+                                                        clone_source:ForceKill(true)
+                                                    end
+                                                    if not clone_source:WillReincarnate() then
+                                                        clone_source:SetTimeUntilRespawn(timeLeft)
+                                                    end
+                                                else
+                                                    DebugPrint("Didnt find a clone source!")
+                                                    -- Make sure the main hero dies if we cant find the Meepo Prime (GetCloneSource) and set its respawn time
+                                                    local mainHero = PlayerResource:GetSelectedHeroEntity(playerID)
+                                                    if mainHero then
+                                                        DebugPrint("Found the main hero instead "..mainHero:GetUnitName())
+                                                        if mainHero:IsAlive() then
+                                                            mainHero:ForceKill(true)
+                                                        end
+                                                        if not mainHero:WillReincarnate() then
+                                                            mainHero:SetTimeUntilRespawn(timeLeft)
+                                                        end
+                                                    else
+                                                        DebugPrint("Didnt find the main hero either!")
+                                                    end
+                                                end
+                                            elseif clone:IsAlive() then
+                                                DebugPrint("This clone candidate is not a clone "..clone:GetUnitName())
+                                                -- Real hero (Meepo Prime) is alive -> kill him
+                                                clone:ForceKill(true)
+                                            end
+                                            if not clone:WillReincarnate() then
+                                                clone:SetTimeUntilRespawn(timeLeft)
+                                            end
+                                        end
                                     end
                                 end
+                                -- Prevent all this repeating for each clone
+                                if not Ingame.divided_we_stand_fix_for then
+                                    Ingame.divided_we_stand_fix_for = {}
+                                end
+                                Ingame.divided_we_stand_fix_for[playerID] = true
+                                Timers:CreateTimer(timeLeft - 0.1, function()
+                                    Ingame.divided_we_stand_fix_for[playerID] = false
+                                end)
                             end
                         end
-                    end, DoUniqueString('respawn'), 0.1)
-                end
+                    end
+                end, DoUniqueString('respawn'), 0.1)
             end
         end
     end, nil)
