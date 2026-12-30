@@ -25,7 +25,15 @@ function modifier_npc_dota_hero_huskar_perk:GetTexture()
 end
 
 function modifier_npc_dota_hero_huskar_perk:OnCreated()
-	self.bonusPerLevel = 1
+	self.magic_resist_per_stack = 1
+	self.hp_regen_per_stack = 1
+	self.bonus_damage_with_self_dmg_abilities = 20
+	if IsServer() then
+		self:StartIntervalThink(0.1)
+	end
+end
+
+function modifier_npc_dota_hero_huskar_perk:OnIntervalThink()
 	if IsServer() then
 		local caster = self:GetParent()
 		local stacks = 0
@@ -33,7 +41,7 @@ function modifier_npc_dota_hero_huskar_perk:OnCreated()
 			local skill = caster:GetAbilityByIndex(i)
 			if skill then
 				if not skill:HasAbilityFlag("self_damage") and not skill:IsPassive() then
-					stacks = stacks + skill:GetLevel() * self.bonusPerLevel
+					stacks = stacks + skill:GetLevel()
 				end
 			end
 		end
@@ -56,16 +64,16 @@ if IsServer() then
 			return 0
 		end
 		if ability:HasAbilityFlag("self_damage") and keys.target ~= self:GetParent() then
-			return 20
+			return self.bonus_damage_with_self_dmg_abilities
 		end
 		return 0
 	end
 end
 
 function modifier_npc_dota_hero_huskar_perk:GetModifierMagicalResistanceBonus()
-	return self:GetStackCount()
+	return self:GetStackCount() * self.magic_resist_per_stack
 end
 
 function modifier_npc_dota_hero_huskar_perk:GetModifierConstantHealthRegen()
-	return self:GetStackCount()
+	return self:GetStackCount() * self.hp_regen_per_stack
 end
