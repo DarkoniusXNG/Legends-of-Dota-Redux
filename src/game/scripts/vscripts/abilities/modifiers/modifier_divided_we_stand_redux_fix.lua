@@ -37,3 +37,5 @@ function modifier_divided_we_stand_redux_fix:OnIntervalThink()
 	-- Fix clone stats, abilities and items not updating
 	parent:FixClone(caster)
 end
+
+-- TODO: OnRespawn

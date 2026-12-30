@@ -7333,7 +7333,7 @@ function Pregame:levelUpAbilities(hero)
     local lvl = hero:GetLevel()
 
     local upgrades = 0
-    
+
     local talents = {}
     for i = 0, hero:GetAbilityCount() - 1 do
         local ability = hero:GetAbilityByIndex(i)
