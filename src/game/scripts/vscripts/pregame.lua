@@ -1062,9 +1062,8 @@ function Pregame:applyBuilds()
 end
 
 function Pregame:applyPrimaryAttribute(playerID, hero)
+    local toSet = hero:GetPrimaryAttribute()
     if self.selectedPlayerAttr[playerID] ~= nil then
-        local toSet = 0
-
         if self.selectedPlayerAttr[playerID] == 'str' then
             toSet = DOTA_ATTRIBUTE_STRENGTH
         elseif self.selectedPlayerAttr[playerID] == 'agi' then
@@ -1074,13 +1073,30 @@ function Pregame:applyPrimaryAttribute(playerID, hero)
 		elseif self.selectedPlayerAttr[playerID] == 'all' then
             toSet = DOTA_ATTRIBUTE_ALL
         end
-
-        Timers:CreateTimer(function()
-            if IsValidEntity(hero) then
-                hero:SetPrimaryAttribute(toSet)
+    else
+        DebugPrint("selectedPlayerAttr is nil")
+        local net_table = CustomNetTables:GetTableValue('selected_attr', tostring(playerID))
+        if net_table then
+            DebugPrint("net table exists")
+            DebugPrint(net_table.newAttr)
+            if net_table.newAttr then
+                if net_table.newAttr == 'str' then
+                    toSet = DOTA_ATTRIBUTE_STRENGTH
+                elseif net_table.newAttr == 'agi' then
+                    toSet = DOTA_ATTRIBUTE_AGILITY
+                elseif net_table.newAttr == 'int' then
+                    toSet = DOTA_ATTRIBUTE_INTELLECT
+                elseif net_table.newAttr == 'all' then
+                    toSet = DOTA_ATTRIBUTE_ALL
+                end
             end
-        end, DoUniqueString('primaryAttrFix'), 0.1)
+        end
     end
+    Timers:CreateTimer(function()
+        if IsValidEntity(hero) then
+            hero:SetPrimaryAttribute(toSet)
+        end
+    end, DoUniqueString('primaryAttrFix'), 0.1)
 end
 
 -- Thinker function to handle logic
@@ -8056,8 +8072,6 @@ function Pregame:fixSpawningIssues()
                 Timers:CreateTimer(function()
                     if IsValidEntity(spawnedUnit) then
                         if spawnedUnit:IsRealHero() and (spawnedUnit:IsMonkeyKingCloneCustom() or spawnedUnit:IsTempestDouble() or spawnedUnit:IsClone()) then
-                            --local build = this.selectedSkills[playerID] or {}
-                            --SkillManager:ApplyBuild(spawnedUnit, build)
                             local realHero
                             local candidates = {}
                             local tempest_double_mod = spawnedUnit:FindModifierByName("modifier_arc_warden_tempest_double")

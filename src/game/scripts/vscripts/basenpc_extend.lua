@@ -295,7 +295,7 @@ if CDOTA_BaseNPC then
 			end
 		end
 
-		-- Primary attribute fix
+		-- Primary attribute fix - doesnt change the UI
 		if self.GetPrimaryAttribute and source.GetPrimaryAttribute then
 			if self:GetPrimaryAttribute() ~= source:GetPrimaryAttribute() then
 				self:SetPrimaryAttribute(source:GetPrimaryAttribute())

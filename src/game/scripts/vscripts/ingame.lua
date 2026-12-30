@@ -1548,6 +1548,9 @@ function Ingame:handleRespawnModifier()
                                     end
                                 end
                             end
+                            if not Ingame.divided_we_stand_fix_for then
+                                Ingame.divided_we_stand_fix_for = {}
+                            end
                             -- Check if we have any meepo clones
                             DebugPrint("Ingame.divided_we_stand_fix_for[playerID] is: "..tostring(Ingame.divided_we_stand_fix_for[playerID]))
                             if (hero:HasModifier("modifier_meepo_divided_we_stand") or hero:HasAbility("meepo_divided_we_stand") or hero:IsClone()) and not Ingame.divided_we_stand_fix_for[playerID] then
