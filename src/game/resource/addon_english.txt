@@ -11365,7 +11365,7 @@
 "unique_mechanic_morphling" "Morphling gains 50% bonus movement speed and 500 cast range in the river."
 "unique_mechanic_naga_siren" "Naga Siren's <font color='#ffd966'>Illusions</font> take 25% less damage."
 "unique_mechanic_necrolyte" "Necrophos gains +3 HP Regen and +1 Mana Regen for each level put in an <font color='#ffd966'>Undead</font> ability."
-"unique_mechanic_nevermore" "Shadow Fiend gains +0.6% Spell amp and +0.6% Lifesteal for each level put in a Demonic ability and for each Necromastery soul."
+"unique_mechanic_nevermore" "Shadow Fiend gains +0.6% Spell amp and +0.6% Lifesteal for each level put in a <font color='#ffd966'>Demonic</font> ability and for each <font color='#ffd966'>Necromastery</font> soul."
 "unique_mechanic_night_stalker" "Night Stalker gains 30% Lifesteal and 20% Spell Lifesteal during the Night."
 "unique_mechanic_nyx_assassin" "Nyx Assassin gains 25% bonus movement speed when invisible."
 "unique_mechanic_obsidian_destroyer" "TBD"
