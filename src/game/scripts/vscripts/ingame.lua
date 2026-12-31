@@ -327,17 +327,70 @@ function Ingame:OnPlayerReconnect(keys)
 end
 
 function Ingame:OnHeroLeveledUp(keys)
-    -- Give abilitypoints to spend on the levels the game doesn't give.
-    local pID = keys.player - 1
-    local player = PlayerResource:GetPlayer(pID)
-    local hero = player:GetAssignedHero()
+	-- dota_player_gained_level
+	local level = keys.level
+	local playerID = keys.player_id or keys.PlayerID
+	local hero
+	if keys.hero_entindex then
+		hero = EntIndexToHScript(keys.hero_entindex)
+	else
+		local player = PlayerResource:GetPlayer(playerID)
+		if player then
+			hero = player:GetAssignedHero()
+		end
+	end
+	if not hero then
+		return
+	end
+	if not hero:IsRealHero() or hero:IsMonkeyKingCloneCustom() or hero:IsTempestDouble() or hero:IsClone() or hero:IsCreepHero() or hero:IsSpiritBearCustom() then
+		return
+	end
+	-- Add a skill point when a hero levels up
+	-- 7.40 patch grants 1 ability point every level and talents do not need them (10, 15, 20, 25, 27, 28, 29, 30)
+	--[[
+	local levels_without_ability_point = {17, 19, 21, 22, 23, 24, 26}	-- on these levels you should get a skill point
+	for i = 1, #levels_without_ability_point do
+		if level == levels_without_ability_point[i] then
+			local unspent_ability_points = hero:GetAbilityPoints()
+			hero:SetAbilityPoints(unspent_ability_points + 1)
+		end
+	end
+	]]
+	local unspent_ability_points = hero:GetAbilityPoints()
+	local spent_ability_points = 0
+	local total_points_needed = 0
 
-    local markedLevels = { [23] = true, [24] = true }
-    if markedLevels[keys.level] then
-        hero:SetAbilityPoints(hero:GetAbilityPoints() + 1)
-    end
+	for i = 0, hero:GetAbilityCount() - 1 do
+		local ab = hero:GetAbilityByIndex(i)
+		if ab then
+			if not IsInnateCustom(ab) and not IsTalentCustom(ab) and IsLearnableCustom(ab) then
+				spent_ability_points = spent_ability_points + ab:GetLevel()
+				total_points_needed = total_points_needed + ab:GetMaxLevel()
+			end
+		end
+	end
 
-    local function GetXPForLevel(x)
+	if OptionManager:GetOption('extraAbility') > 0 then
+		if Pregame.freeAbility then
+			local ab = hero:FindAbilityByName(Pregame.freeAbility)
+			if ab then
+				spent_ability_points = spent_ability_points - ab:GetMaxLevel()
+				total_points_needed = total_points_needed - ab:GetMaxLevel()
+			end
+		else
+			spent_ability_points = spent_ability_points - 4
+			total_points_needed = total_points_needed - 4
+		end
+	end
+
+	-- Failsafe if Valve changes it again
+	if unspent_ability_points + spent_ability_points < level and level >= total_points_needed then
+		hero:SetAbilityPoints(level - spent_ability_points)
+	end
+
+    -- This is outdated and doesnt work because there is no GameRules:SetUseCustomHeroXPValues(true)
+	--[[
+	local function GetXPForLevel(x)
         if x == 1 then
             return 100
         elseif x < 8 then
@@ -349,10 +402,8 @@ function Ingame:OnHeroLeveledUp(keys)
         end
     end
 
-    local level = hero:GetLevel()
-
     hero:SetCustomDeathXP(GetXPForLevel(level))
-    -- print(hero:GetUnitName(), level, hero:GetDeathXP(), GetXPForLevel( level ))
+	]]
 end
 
 function Ingame:OnPlayerPurchasedItem(keys)
@@ -682,30 +733,6 @@ function Ingame:onStart()
             Convars:SetBool("dota_all_vision", false)
         end, 'disable_all_vision_fix', 5.2)
     end
-
-    -- secondary fix for randomly not getting skill points for levels 18-24
-    -- the other method is inconsistant
-    Timers:CreateTimer(function()
-        local heroes = HeroList:GetAllHeroes()
-        for _, hero in pairs(heroes) do
-            if hero then
-                if hero:IsRealHero() and not hero:IsTempestDouble() and not hero:IsClone() and not hero:IsMonkeyKingCloneCustom() and not hero:IsSpiritBearCustom() then
-                    local level = hero:GetLevel() - 1
-                    local points = hero:GetAbilityPoints()
-                    for i = 0, hero:GetAbilityCount() - 1 do
-                        local ab = hero:GetAbilityByIndex(i)
-                        if ab then
-                            points = points + ab:GetLevel()
-                        end
-                    end
-                    if points < level then
-                        hero:SetAbilityPoints(level - points)
-                    end
-                end
-            end
-        end
-        return 25
-    end, 'giveMissingSkillPoints', 60)
 
     --Attempt to enable cheats
     Convars:SetBool("sv_cheats", true)
@@ -2120,7 +2147,7 @@ end
 function Ingame:UpgradeTower(tower)
     -- Fetch tower abilities
     for _, abName in pairs(tower.strongTowerAbilities) do
-        print(abName)
+        --print(abName)
         local upgradeAb = tower:FindAbilityByName(abName)
         if upgradeAb:GetLevel() < upgradeAb:GetMaxLevel() then
             upgradeAb:SetLevel(upgradeAb:GetLevel() + 1)

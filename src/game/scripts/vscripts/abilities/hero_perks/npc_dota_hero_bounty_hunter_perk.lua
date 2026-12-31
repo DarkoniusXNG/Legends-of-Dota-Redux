@@ -25,7 +25,8 @@ function modifier_npc_dota_hero_bounty_hunter_perk:GetTexture()
 end
 
 function modifier_npc_dota_hero_bounty_hunter_perk:OnCreated()
-	self.bonus_per_stack = 1
+	self.cast_range_per_stack = 10
+	self.attack_dmg_per_stack = 3
 	self.gold_threshold = 600
 	if IsServer() then
 		self:StartIntervalThink(0.1)
@@ -35,7 +36,7 @@ end
 function modifier_npc_dota_hero_bounty_hunter_perk:OnIntervalThink()
 	if IsServer() then
 		local caster = self:GetParent()
-		local stacks = self.bonus_per_stack * math.floor(caster:GetNetworthCustom() / self.gold_threshold)
+		local stacks = math.floor(caster:GetNetworthCustom() / self.gold_threshold)
 
 		self:SetStackCount(stacks)
 	end
@@ -49,9 +50,9 @@ function modifier_npc_dota_hero_bounty_hunter_perk:DeclareFunctions()
 end
 
 function modifier_npc_dota_hero_bounty_hunter_perk:GetModifierCastRangeBonusStacking()
-	return 10 * self:GetStackCount()
+	return self.cast_range_per_stack * self:GetStackCount()
 end
 
 function modifier_npc_dota_hero_bounty_hunter_perk:GetModifierPreAttack_BonusDamage()
-	return 3 * self:GetStackCount()
+	return self.attack_dmg_per_stack * self:GetStackCount()
 end

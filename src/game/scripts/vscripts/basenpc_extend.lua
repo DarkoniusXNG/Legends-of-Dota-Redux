@@ -312,15 +312,15 @@ if CDOTA_BaseNPC then
 		end
 
 		-- TODO: Consumable items buffs
-		-- TODO: wanted modifiers
+		-- TODO: wanted modifiers - maybe not needed
 
 		local forbidden_on_illusions = {
-			abyssal_underling_warrior_last_will = true,
-			arc_warden_tempest_double = true,
+			abyssal_underling_warrior_last_will = true, -- balance reason
+			arc_warden_tempest_double = true, -- to prevent bugs
 			meepo_divided_we_stand = true, -- doesnt seem to change the lvl for this ability, must be some hardcoded bullshit
-			monkey_king_wukongs_command = true,
-			necronomicon_warrior_last_will_lod = true,
-			roshan_bash = true,
+			monkey_king_wukongs_command = true, -- to prevent bugs
+			necronomicon_warrior_last_will_lod = true, -- balance reason
+			roshan_bash = true, -- balance reason
 		}
 
 		-- Check if illusion has the hero abilities in the same slots
@@ -330,17 +330,15 @@ if CDOTA_BaseNPC then
 			local heroAbility = source:GetAbilityByIndex(abilitySlot)
 			if heroAbility then
 				local heroAbilityName = heroAbility:GetAbilityName()
-				if not DONOTREMOVE[heroAbilityName] then
-					if illusionAbility then
-						local illusionAbilityName = illusionAbility:GetAbilityName()
-						if illusionAbilityName ~= heroAbilityName then
-							hasHeroAbilities = false
-							break
-						end
-					else
+				if illusionAbility then
+					local illusionAbilityName = illusionAbility:GetAbilityName()
+					if illusionAbilityName ~= heroAbilityName then
 						hasHeroAbilities = false
 						break
 					end
+				else
+					hasHeroAbilities = false
+					break
 				end
 			elseif illusionAbility then
 				hasHeroAbilities = false
@@ -358,32 +356,30 @@ if CDOTA_BaseNPC then
 					self:RemoveAbilityFromIndex(abilitySlot)
 				end
 			end
-			-- Add all hero abilities to the illusion except forbidden ones and unneeded ones
+			-- Add all hero abilities to the illusion and fix their lvl and toggle state
 			for abilitySlot = 0, source:GetAbilityCount() - 1 do
 				local heroAbility = source:GetAbilityByIndex(abilitySlot)
 				if heroAbility then
-					if not DONOTREMOVE[heroAbility:GetAbilityName()] then -- illusions dont need those abilities
-						local abilityName = heroAbility:GetAbilityName()
-						local addedAbility = self:AddAbility(abilityName)
-						local abilityLevel = heroAbility:GetLevel()
-						if abilityLevel > 0 then
-							if addedAbility then
-								if not forbidden_on_illusions[abilityName] then
-									addedAbility:SetLevel(abilityLevel)
-									-- Make sure that they are in a same toggled state
-									if heroAbility:GetToggleState() ~= addedAbility:GetToggleState() and addedAbility:IsValidToggleAbilityForIllusions() then
-										addedAbility:ToggleAbility()
-									end
-								else
-									addedAbility:SetLevel(0)
+					local abilityName = heroAbility:GetAbilityName()
+					local addedAbility = self:AddAbility(abilityName)
+					local abilityLevel = heroAbility:GetLevel()
+					if abilityLevel > 0 then
+						if addedAbility then
+							if not forbidden_on_illusions[abilityName] then
+								addedAbility:SetLevel(abilityLevel)
+								-- Make sure that they are in a same toggled state
+								if heroAbility:GetToggleState() ~= addedAbility:GetToggleState() and addedAbility:IsValidToggleAbilityForIllusions() then
+									addedAbility:ToggleAbility()
 								end
+							else
+								addedAbility:SetLevel(0)
 							end
 						end
 					end
 				end
 			end
 		else
-			-- Created Illusion has the same abilities as the hero. Fixing toggles only
+			-- Created Illusion has the same abilities as the hero. Fixing their lvls and toggle states
 			for abilitySlot = 0, source:GetAbilityCount() - 1 do
 				local heroAbility = source:GetAbilityByIndex(abilitySlot)
 				local illusionAbility = self:GetAbilityByIndex(abilitySlot)
@@ -481,23 +477,25 @@ if CDOTA_BaseNPC then
 					end
 				end
 			end
+
+			-- TODO: tp scroll slot and neutral item slot
 		end
 
 		-- TODO: wanted modifiers
 		-- TODO: Consumable items buffs
 
 		local forbidden_on_clones = {
-			aabs_thunder_musket = true,
-			abyssal_underling_warrior_last_will = true,
+			aabs_thunder_musket = true, -- TODO: fix this in code
+			abyssal_underling_warrior_last_will = true, -- balance reason
 			arc_warden_tempest_double = true, -- This is to stop tempest doubles from getting the ability and using cooldown reduction to cast again
-			lone_druid_spirit_bear = true,
-			meepo_divided_we_stand = true, -- Meepo clones creates more Meepo clones, needs to be true
-			mirana_starfall_lod = true,    -- This is buggy with tempest doubles for some reason
-			monkey_king_wukongs_command = true,
-			necronomicon_warrior_last_will_lod = true,
-			roshan_bash = true,
-			skeleton_king_reincarnation = true,
-            warlock_rain_of_chaos = true,    -- This is buggy with tempest doubles for some reason
+			lone_druid_spirit_bear = true, -- to prevent bugs
+			meepo_divided_we_stand = true, -- Meepo clones create more Meepo clones, needs to be true
+			mirana_starfall_lod = true, -- This is buggy with tempest doubles for some reason; TODO: fix this in code
+			monkey_king_wukongs_command = true, -- to prevent bugs
+			necronomicon_warrior_last_will_lod = true, -- balance reason
+			roshan_bash = true, -- balance reason
+			skeleton_king_reincarnation = true, -- to prevent bugs
+            warlock_rain_of_chaos = true, -- This is buggy with tempest doubles for some reason
 		}
 
 		-- Check if we already fixed ability layout for this clone, no need to do it every time
@@ -511,7 +509,7 @@ if CDOTA_BaseNPC then
 					self:RemoveAbilityFromIndex(abilitySlot)
 				end
 			end
-			-- Add all hero abilities to the clone except forbidden ones
+			-- Add all hero abilities to the clone except forbidden ones, fix their lvls and toggle states
 			for abilitySlot = 0, source:GetAbilityCount() - 1 do
 				local heroAbility = source:GetAbilityByIndex(abilitySlot)
 				if heroAbility then
@@ -533,7 +531,7 @@ if CDOTA_BaseNPC then
 			end
 			self.already_fixed_ability_layout = true
 		else
-			-- Fix ability lvls and toggles frequently
+			-- Fix ability lvls and toggle states frequently (every 0.1s)
 			for abilitySlot = 0, self:GetAbilityCount() - 1 do
 				local cloneAbility = self:GetAbilityByIndex(abilitySlot)
 				if cloneAbility then
@@ -598,7 +596,9 @@ if CDOTA_BaseNPC then
 			if base_hero_data then
 				if base_hero_data.Adjectives then
 					if base_hero_data.Adjectives[flag] then
-						return tonumber(base_hero_data.Adjectives[flag]) ~= 0
+						if tonumber(base_hero_data.Adjectives[flag]) ~= 0 then
+							return true
+						end
 					end
 				end
 			end

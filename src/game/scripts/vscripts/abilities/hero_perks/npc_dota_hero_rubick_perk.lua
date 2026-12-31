@@ -58,22 +58,23 @@ function modifier_npc_dota_hero_rubick_perk:DeclareFunctions()
     }
 end
 
-if IsServer() then
-	function modifier_npc_dota_hero_rubick_perk:GetModifierTotalDamageOutgoing_Percentage(keys)
-		local ability = keys.inflictor
-		if not ability or ability:IsNull() then
-			return 0
-		end
-		local target = keys.target
-		if not target or target:IsNull() then
-			return 0
-		end
-		local name = ability:GetAbilityName()
-		if target:FindAbilityByName(name) then
-			return self.bonus_damage_with_shared_abilities
-		end
+function modifier_npc_dota_hero_rubick_perk:GetModifierTotalDamageOutgoing_Percentage(keys)
+	local ability = keys.inflictor
+	if not ability or ability:IsNull() then
 		return 0
 	end
+	local target = keys.target
+	if not target or target:IsNull() then
+		return 0
+	end
+	if not target:IsBaseNPC() then
+		return 0
+	end
+	local name = ability:GetAbilityName()
+	if target:FindAbilityByName(name) then
+		return self.bonus_damage_with_shared_abilities
+	end
+	return 0
 end
 
 function modifier_npc_dota_hero_rubick_perk:GetModifierMagicalResistanceBonus()

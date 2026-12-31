@@ -628,4 +628,42 @@ if IsServer() then
 
 		return string.find(behavior, 'DOTA_ABILITY_BEHAVIOR_PASSIVE') and not string.find(behavior, 'DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE')
 	end
+
+	-- Returns true if a skill can be learned
+	function IsLearnableCustom(ability)
+		local ability_name
+		if type(ability) == "string" then
+			ability_name = ability
+			if ability_name == "" or ability_name == 'generic_hidden' or ability_name == "ability_base" then
+				return false
+			end
+		else
+			if not ability or ability:IsNull() then
+				print("IsLearnableCustom: Passed parameter does not exist!")
+				return false
+			end
+			if not ability.GetAbilityName then
+				print("IsLearnableCustom: Passed parameter is not an ability!")
+				return false
+			end
+			ability_name = ability:GetAbilityName()
+		end
+		local ability_data = GetAbilityKeyValuesByName(ability_name)
+		if not ability_data then
+			print("IsLearnableCustom: Ability "..ability_name.." does not exist!")
+			return false
+		end
+
+		local behavior = ability_data.AbilityBehavior
+		if not behavior then
+			print("IsLearnableCustom: Ability "..ability_name.." does not have a behavior!")
+			return false
+		end
+
+		if string.find(behavior, 'DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE') then
+			return false
+		end
+
+		return true
+	end
 end

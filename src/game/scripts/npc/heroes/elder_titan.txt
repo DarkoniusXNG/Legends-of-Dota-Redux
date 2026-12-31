@@ -23,8 +23,8 @@
 	//=================================================================================================================
 	"elder_titan_ancestral_spirit"
 	{
-		"ReduxFlags"        "mobility" // not really a summon
-		"ReduxPerks"        "mobility"
+		"ReduxFlags"        "mobility | summon"
+		"ReduxPerks"        "mobility" // not really a summon
 	}
 
 	//=================================================================================================================

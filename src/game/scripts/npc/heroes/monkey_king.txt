@@ -64,7 +64,7 @@
 		"ReduxFlags"		"aoe_attack | doNotRandom | summon | upgradeable"
 		"ReduxPerks"		"audio | summon_ult"
 		"ReduxBans"			"arc_warden_tempest_double | meepo_divided_we_stand" // lag
-		"ReduxCost"			"120" // Made single player ability because its laggy
+		"ReduxCost"			"120" // Made OP ability because its laggy
 	}
 
 	//=================================================================================================================

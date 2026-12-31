@@ -38,4 +38,31 @@ function modifier_divided_we_stand_redux_fix:OnIntervalThink()
 	parent:FixClone(caster)
 end
 
--- TODO: OnRespawn
+function modifier_divided_we_stand_redux_fix:DeclareFunctions()
+	return {
+		MODIFIER_EVENT_ON_RESPAWN,
+	}
+end
+
+-- When main hero respawns respawn clones and set their location near him.
+if IsServer() then
+	function modifier_divided_we_stand_redux_fix:OnRespawn(event)
+		local parent = self:GetParent()
+		local caster = self:GetCaster()
+
+		-- Check if main hero respawned (through reincarnation or buyback)
+		if event.unit ~= caster then
+			return
+		end
+
+		-- If clone isnt alive, respawn it
+		if not parent:IsAlive() then
+			parent:RespawnHero(false, false)
+		end
+
+		-- Move the clone to main hero location
+		FindClearSpaceForUnit(parent, caster:GetAbsOrigin(), true)
+		-- Unstuck the clone
+		parent:AddNewModifier(caster, nil, "modifier_phased", {duration = 0.1})
+	end
+end

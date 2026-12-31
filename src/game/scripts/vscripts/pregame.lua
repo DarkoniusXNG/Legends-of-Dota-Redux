@@ -4918,11 +4918,16 @@ function Pregame:onPlayerReady(eventSourceIndex, args)
             newBuild.setAttr = self.selectedPlayerAttr[playerID]
             local isSameBuild = true
             for i=1,maxCount do
-                local ability = hero:FindAbilityByName(newBuild[i])
-                if not ability then
-                    isSameBuild = false
-                    break
-                end
+                if newBuild[i] then
+					local ability = hero:FindAbilityByName(newBuild[i])
+					if not ability then
+						isSameBuild = false
+						break
+					end
+				else
+					isSameBuild = false
+					break
+				end
             end
             local attr = hero:GetPrimaryAttribute()
             attr = attr == DOTA_ATTRIBUTE_STRENGTH and 'str' or attr == DOTA_ATTRIBUTE_AGILITY and 'agi' or attr == DOTA_ATTRIBUTE_INTELLECT and 'int' or attr == DOTA_ATTRIBUTE_ALL and 'all'
@@ -7620,8 +7625,6 @@ function Pregame:applyExtraAbility( spawnedUnit )
             elseif random == 21 and not spawnedUnit:HasAbility('spell_lab_survivor_bash') then survivalToGive = "spell_lab_survivor_bash" ; givenAbility = true
             end
 
-
-
             -- If they randomly picked a flesh heap they already had, go through this list and try to give them one until they get one
             if not givenAbility then
                 if not spawnedUnit:HasAbility('spell_lab_survivor_cooldown') then survivalToGive = "spell_lab_survivor_cooldown"
@@ -7666,7 +7669,7 @@ function Pregame:applyExtraAbility( spawnedUnit )
             end
         end
 
-         if OptionManager:GetOption('extraAbility') == 20 then
+        if OptionManager:GetOption('extraAbility') == 20 then
             -- Give an essence shift based on heros primary attribute
             if spawnedUnit:IsRangedAttacker() then rangedTrickshot = "ebf_clinkz_trickshot_passive_ranged"
             end

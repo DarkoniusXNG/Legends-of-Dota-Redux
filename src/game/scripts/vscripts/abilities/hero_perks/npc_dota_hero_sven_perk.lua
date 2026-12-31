@@ -31,9 +31,15 @@ function modifier_npc_dota_hero_sven_perk:DeclareFunctions()
 end
 
 function modifier_npc_dota_hero_sven_perk:GetModifierTotalDamageOutgoing_Percentage(keys)
-    if keys.target and (keys.target:HasModifier("modifier_stunned") or keys.target:IsStunned()) then
+    local target = keys.target
+	if not target or target:IsNull() then
+		return 0
+	end
+	if not target:IsBaseNPC() then
+		return 0
+	end
+	if target:HasModifier("modifier_stunned") or target:IsStunned() then
         return 20
-    else
-        return 0
     end
+	return 0
 end

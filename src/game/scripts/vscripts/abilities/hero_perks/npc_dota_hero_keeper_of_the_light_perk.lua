@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: KOTL
---		Perk: CDR and Cast Range for each level put in a Light ability
+--		Perk: Kotl gains CDR and Cast Range for each level put in a Light ability
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_keeper_of_the_light_perk = modifier_npc_dota_hero_keeper_of_the_light_perk or class({})
 --------------------------------------------------------------------------------------------------------
@@ -25,7 +25,8 @@ function modifier_npc_dota_hero_keeper_of_the_light_perk:GetTexture()
 end
 
 function modifier_npc_dota_hero_keeper_of_the_light_perk:OnCreated()
-	self.bonusPerLevel = 1
+	self.cast_range_per_stack = 30
+	self.cdr_per_stack = 1
 	if IsServer() then
 		self:StartIntervalThink(0.1)
     end
@@ -37,8 +38,10 @@ function modifier_npc_dota_hero_keeper_of_the_light_perk:OnIntervalThink()
 		local stacks = 0
 		for i = 0, caster:GetAbilityCount() - 1 do
 			local skill = caster:GetAbilityByIndex(i)
-			if skill and skill:HasAbilityFlag("light") then
-				stacks = stacks + skill:GetLevel() * self.bonusPerLevel
+			if skill then
+				if skill:HasAbilityFlag("light") then
+					stacks = stacks + skill:GetLevel()
+				end
 			end
 		end
 		self:SetStackCount(stacks)
@@ -53,9 +56,9 @@ function modifier_npc_dota_hero_keeper_of_the_light_perk:DeclareFunctions()
 end
 
 function modifier_npc_dota_hero_keeper_of_the_light_perk:GetModifierCastRangeBonusStacking()
-	return 30 * self:GetStackCount()
+	return self.cast_range_per_stack * self:GetStackCount()
 end
 
 function modifier_npc_dota_hero_keeper_of_the_light_perk:GetModifierPercentageCooldown()
-	return self:GetStackCount()
+	return self.cdr_per_stack * self:GetStackCount()
 end

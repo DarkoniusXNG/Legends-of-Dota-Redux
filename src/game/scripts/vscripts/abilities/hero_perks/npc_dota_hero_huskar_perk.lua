@@ -1,6 +1,6 @@
 --------------------------------------------------------------------------------------------------------
 --		Hero: Huskar
---		Perk: Bonus damage with Self Damaging spells + magic resist and HP Regen for each level put in Active non-self damaging abilities
+--		Perk: Bonus damage with Self Damaging spells + Huskar gains Magic Resist and HP Regen for each level put in Active non-self damaging abilities
 --------------------------------------------------------------------------------------------------------
 modifier_npc_dota_hero_huskar_perk = modifier_npc_dota_hero_huskar_perk or class({})
 --------------------------------------------------------------------------------------------------------

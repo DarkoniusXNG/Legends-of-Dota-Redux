@@ -14,7 +14,7 @@ function angel_arena_archmage_anomaly:GetAOERadius()
 	return self:GetSpecialValueFor( "radius" )
 end
 --------------------------------------------------------------------------------------------------------
---		Modifier: modifier_angel_arena_archmage_anomaly				
+--		Modifier: modifier_angel_arena_archmage_anomaly
 --------------------------------------------------------------------------------------------------------
 if modifier_angel_arena_archmage_anomaly_thinker == nil then modifier_angel_arena_archmage_anomaly_thinker = class({}) end
 --------------------------------------------------------------------------------------------------------
@@ -37,12 +37,12 @@ function modifier_angel_arena_archmage_anomaly_thinker:OnCreated( kv )
 		chen_holy_persuasion = 1,
 		clinkz_death_pact = 1,
 		doom_bringer_devour = 1,
-		enigma_demonic_conversion = false, 
+		enigma_demonic_conversion = false,
 		imba_tiny_tree_grab = 1,
 		imba_ursa_territorial_hunter = 1,
 		lich_death_charge = 1,
 		life_stealer_infest = 1,
-		lina_banana = 1, 
+		lina_banana = 1,
 		lina_banana_redux = 1,
 		lina_coconut = 1,
 		lina_coconut_redux = 1,
