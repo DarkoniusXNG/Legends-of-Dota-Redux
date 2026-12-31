@@ -3540,7 +3540,7 @@ function Pregame:MultiplyNeutralUnit( unit, mult )
 
 	local unitName = unit:GetUnitName()
 
-	if unitName == "npc_dota_roshan" or unitName == "npc_dota_miniboss" or unitName == "npc_dota_neutral_mud_golem_split" or unitName == "npc_dota_dark_troll_warlord_skeleton_warrior" then
+	if unit:IsRoshanCustom() or unitName == "npc_dota_miniboss" or unitName == "npc_dota_neutral_mud_golem_split" or unitName == "npc_dota_dark_troll_warlord_skeleton_warrior" then
 		return
 	end
 

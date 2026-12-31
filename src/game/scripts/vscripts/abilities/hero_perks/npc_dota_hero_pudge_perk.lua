@@ -24,7 +24,7 @@ function modifier_npc_dota_hero_pudge_perk:GetTexture()
 	return "custom/npc_dota_hero_pudge_perk"
 end
 
-function modifier_npc_dota_hero_pudge_perk:OnCreated(keys)
+function modifier_npc_dota_hero_pudge_perk:OnCreated()
 	self.range = 250
 	self.str_per_stack = 0.1
 end
@@ -70,7 +70,7 @@ if IsServer() then
 			return
 		end
 
-		--Stacks don't increase when killing a buildings, wards or illusions
+		-- Stacks don't increase when killing a buildings, wards or illusions
 		if dead:IsTower() or dead:IsBarracks() or dead:IsBuilding() or dead:IsOther() or dead:IsIllusion() then
 			return
 		end
