@@ -80,7 +80,7 @@ if IsServer() then
 		local parentToDeadVector = dead_loc - parent_loc
 		local isDeadInRange = parentToDeadVector:Length2D() <= self.range
 
-		if isDeadInRange or killer == parent and not dead:IsHero() then
+		if (isDeadInRange or killer == parent) and not dead:IsHero() then
 			self:IncrementStackCount()
 		end
 	end
