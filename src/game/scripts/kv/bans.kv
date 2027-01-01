@@ -113,6 +113,20 @@
 			//"riki_blink_strike"                 "1" // not a toggle, charge based though
 			//"wisp_overcharge"                   "1" // not a toggle anymore
         }
+
+		// Self damage spells that are too oppresive to be used without cost (for Arcane Symbiosis)
+		"SelfDamageSpells"
+		{
+			"bloodseeker_blood_mist"  "1"
+			"dazzle_bad_juju"         "1"
+			"terrorblade_sunder"      "1"
+			"techies_custom_suicide"  "1"
+			"huskar_blood_magic"      "1"
+			"huskar_life_break"       "1"
+			"huskar_burning_spear"    "1"
+			"akron_explosion"         "1"
+			"blood_magic_oaa"         "1"
+		}
     }
 
     // These are groups of spells where none of these can be used together
@@ -401,7 +415,7 @@
 		"spectre_reality"                   "1" // wastes multicast cd
 		"spell_lab_bfg"                     "1"
 		"spell_lab_ggs"                     "1"
-		"spell_lab_symbiotic"               "1"
+		"spell_lab_symbiotic"               "1" // bugs out
 		"spell_lab_taxi"                    "1"
 		"techies_focused_detonate"          "1" // wastes multicast cd
 		"techies_reactive_tazer_stop"       "1" // wastes multicast cd
@@ -414,55 +428,6 @@
 		"visage_stone_form_self_cast"       "1" // wastes multicast cd
 		"windrunner_focusfire_cancel"       "1" // wastes multicast cd
 		"wisp_tether_break"                 "1" // wastes multicast cd
-    }
-
-    "noSpellEcho" {
-        "ability_wards"                 "1"
-        "ability_wards_op"                 "1"
-        "alchemist_unstable_concoction" "1"
-        "alchemist_unstable_concoction_throw"   "1"
-        "angel_arena_tome_agi"  "1"
-        "angel_arena_tome_agi_op"  "1"
-        "angel_arena_tome_gods"  "1"
-        "angel_arena_tome_gods_op"  "1"
-        "angel_arena_tome_int"  "1"
-        "angel_arena_tome_int_op"  "1"
-        "angel_arena_tome_lvlup"  "1"
-        "angel_arena_tome_lvlup_op"  "1"
-        "angel_arena_tome_med"  "1"
-        "angel_arena_tome_med_op"  "1"
-        "angel_arena_tome_str"  "1"
-        "angel_arena_tome_str_op"  "1"
-        "antimage_blink"    "1"
-        "arc_warden_tempest_double" "1"
-        "furion_teleportation" "1"
-        "hawkeye_ricochet"            "1"
-        "hoodwink_sharpshooter" "1"
-        "hoodwink_sharpshooter_release" "1"
-        "juggernaut_omni_slash" "1"
-        "lina_banana_redux"     "1"
-        "lina_coconut_redux"    "1"
-        "lina_grapefruit_redux" "1"
-        "master_magic"  "1"
-        "monkey_king_wukongs_command"            "1"
-        "phoenix_fire_spirits"  "1"
-        "phoenix_icarus_dive"   "1"
-        "phoenix_icarus_dive_stop"  "1"
-        "phoenix_launch_fire_spirit"    "1"
-        "phoenix_sun_ray"   "1"
-        "phoenix_sun_ray_stop"  "1"
-        "phoenix_sun_ray_toggle_move"   "1"
-        "phoenix_supernova" "1"
-        "queenofpain_blink" "1"
-        "rubick_telekinesis_land"   "1"
-        "shredder_chakram"  "1"
-        "shredder_chakram_2"    "1"
-        "shredder_chakram_return"   "1"
-        "shredder_return_chakram_2" "1"
-        "spell_lab_symbiotic"  "1"
-        "vengefulspirit_nether_swap"    "1"
-        "witch_doctor_paralyzing_cask"            "1"
-        //"android_pocket_factory"            "1"
     }
 
     // Abiltiies that won't have their cooldowns lowered by our patch

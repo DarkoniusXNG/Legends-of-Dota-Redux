@@ -61,6 +61,6 @@
 
     "ReduxFlags"                                          "dota_custom | physical"
     "ReduxPerks"                                          "physical | scientific | self_damage | explosive"
-    "ReduxBans"                                           "arc_warden_tempest_double | spell_lab_symbiotic"
+    "ReduxBans"                                           "arc_warden_tempest_double"
   }
 }

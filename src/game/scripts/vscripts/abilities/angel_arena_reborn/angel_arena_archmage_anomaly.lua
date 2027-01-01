@@ -50,6 +50,7 @@ function modifier_angel_arena_archmage_anomaly_thinker:OnCreated( kv )
 		lina_grapefruit_redux = 1,
 		night_stalker_midnight_feast = 1,
 		snapfire_gobble_up = 1,
+		spell_lab_symbiotic = 1,
 		tiny_tree_grab = 1,
 		treant_eyes_in_the_forest = 1,
 		witch_doctor_paralyzing_cask = false,

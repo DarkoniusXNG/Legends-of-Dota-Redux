@@ -45,6 +45,7 @@ function modifier_drunk_oaa:OnCreated()
     primal_beast_pulverize = 1,
     --rubick_spell_steal = 1,                              -- stealing boss spells
     snapfire_gobble_up = 1,                              -- instant kill, DOTA_UNIT_TARGET_TEAM_CUSTOM
+    spell_lab_symbiotic = 1,                             -- self grief
     tiny_tree_grab = 1,                                  -- bugged, DOTA_UNIT_TARGET_TEAM_CUSTOM
     treant_eyes_in_the_forest = 1,                       -- bugged
     --undying_tombstone_grab = 1,                          -- protecting enemy heroes lmao

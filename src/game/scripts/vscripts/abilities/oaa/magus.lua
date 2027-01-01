@@ -141,6 +141,7 @@ function modifier_magus_oaa:OnCreated()
     sohei_flurry_of_blows = 1,                           -- invulnerability and looping
     spectre_haunt = 1,                                   -- lag, trolling (doesn't need vision)
     spectre_reality = 1,                                 -- self grief
+    spell_lab_symbiotic = 1,                             -- self grief
     --storm_spirit_ball_lightning = 1,                   -- self grief
     techies_reactive_tazer_stop = 1,                     -- self grief
     templar_assassin_trap = 1,                           -- self grief

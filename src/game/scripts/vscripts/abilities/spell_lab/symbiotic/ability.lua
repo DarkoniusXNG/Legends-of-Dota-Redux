@@ -14,6 +14,13 @@ function spell_lab_symbiotic:GetBehavior()
 	return behav
 end
 
+function spell_lab_symbiotic:GetManaCost(level)
+	if self:GetCaster():HasModifier("spell_lab_symbiotic_modifier") then
+		return 0
+	end
+	return self.BaseClass.GetManaCost(self, level)
+end
+
 function spell_lab_symbiotic:OnSpellStart()
 	if self:GetCaster():HasModifier("spell_lab_symbiotic_modifier") then
 		self:EndSymbiosis()
@@ -50,7 +57,7 @@ function spell_lab_symbiotic:GetCustomCastErrorTarget(hTarget)
 end
 function spell_lab_symbiotic:StartSymbiosis(hTarget)
 	local caster = self:GetCaster()
-	if caster == hTarget then return end end
+	if caster == hTarget then return end
 	if caster:HasModifier("spell_lab_symbiotic_target") then return end
 	EmitSoundOnLocationWithCaster( caster:GetOrigin(), "Hero_Bane.Nightmare", caster )
 	local hModifier = hTarget:AddNewModifier( caster, self, "spell_lab_symbiotic_target", {} ) -- modifier on the target (host)

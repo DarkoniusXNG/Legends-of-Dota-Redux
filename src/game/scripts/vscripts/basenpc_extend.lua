@@ -186,6 +186,7 @@ if CDOTA_BaseNPC then
 			"modifier_imba_shallow_grave",
 			"modifier_imba_spiked_carapace",
 			"modifier_oracle_will_to_live",
+			"spell_lab_symbiotic_modifier",
 		}
 
 		local function RemoveTableOfModifiersFromUnit(unit, t)

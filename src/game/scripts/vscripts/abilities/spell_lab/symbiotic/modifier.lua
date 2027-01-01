@@ -160,7 +160,7 @@ if IsServer() then
 				-- Using spells when the host has no mana burns the hosts health, either the cost of the spell or 20% of max health, whichever is higher
 				local max_hp_cost = 20
 				local max_hp = self.hHost:GetMaxHealth()
-				local hpcost = math.max(spent_mana - mana, max_hp * max_hp_cost / 100)
+				local hpcost = math.max(spent_mana - current_mana, max_hp * max_hp_cost / 100)
 
 				-- If hero is below 25% of health, you cannot use hosts health
 				local health_threshold = 25

@@ -4,17 +4,20 @@
     {
         "BaseClass"                                                            "ability_lua"
         "ScriptFile"                                                           "abilities/spell_lab/symbiotic/ability.lua"
-        "AbilityTextureName"                                                   "custom/spell_lab_symbiotic"
-        "AbilityCooldown"                                                      "15" // cd when taking dmg is 3s, 0s while inside the host; starts ticking when leaving the host
-        "AbilityManaCost"                                                      "0"
-        "AbilityCastRange"                                                     "250"
-        "AbilityCastPoint"                                                     "0.2"
         "AbilityType"                                                          "ABILITY_TYPE_ULTIMATE"
         "AbilityBehavior"                                                      "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
         "AbilityUnitTargetTeam"                                                "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"                                                "DOTA_UNIT_TARGET_HERO"
         "SpellImmunityType"                                                    "SPELL_IMMUNITY_ENEMIES_YES"
+        "AbilityTextureName"                                                   "custom/spell_lab_symbiotic"
+
+        "AbilityCooldown"                                                      "15" // cd when taking dmg is 3s, 0s while inside the host; starts ticking when leaving the host
+        "AbilityManaCost"                                                      "150"
+        "AbilityCastRange"                                                     "250"
+        "AbilityCastPoint"                                                     "0.2"
+
         "HasScepterUpgrade"                                                    "1"
+
         "AbilityValues"
         {
             "mana_regen" "100 200 300"
@@ -33,7 +36,8 @@
         }
 
         "ReduxFlags"                                                           "mana | upgradeable | support | mobility | doNotRandom"
-        "ReduxBans"                                                            "storm_spirit_ball_lightning | life_stealer_assimilate | terrorblade_sunder"
+        "ReduxBans"                                                            "arc_warden_tempest_double | storm_spirit_ball_lightning | life_stealer_assimilate | legion_commander_duel | meepo_divided_we_stand | wisp_tether"
+        "ReduxBanCategory"                                                     "SelfDamageSpells"
         "ReduxPerks"                                                           "support | mobility"
         "ReduxCost"                                                            "40"
     }

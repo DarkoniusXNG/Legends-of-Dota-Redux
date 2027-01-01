@@ -46,7 +46,7 @@
 	"bex_tendril" // current Scepter
 	{
 		"ReduxFlags"                                                           "summon"
-		"ReduxPerks"                                                           "summon_non_ult"
+		"ReduxPerks"                                                           "summon_non_ult | trap"
 	}
 
 	"bex_tendril_strike"

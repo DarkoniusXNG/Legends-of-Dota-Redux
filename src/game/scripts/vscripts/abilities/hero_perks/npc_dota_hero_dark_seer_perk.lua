@@ -79,6 +79,7 @@ if IsServer() then
 			lina_grapefruit_redux = 1,                          -- DOTA_UNIT_TARGET_TREE
 			marci_companion_run = 1,                            -- doesnt work
 			snapfire_gobble_up = 1,								-- DOTA_UNIT_TARGET_CUSTOM
+			spell_lab_symbiotic = 1,                            -- self grief
 			tiny_tree_grab = 1,									-- DOTA_UNIT_TARGET_TREE
 			treant_eyes_in_the_forest = 1,						-- DOTA_UNIT_TARGET_TREE
 		}

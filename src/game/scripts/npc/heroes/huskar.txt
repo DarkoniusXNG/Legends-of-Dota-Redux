@@ -6,7 +6,6 @@
 		"ReduxFlags"                                                           "upgradeable | mobility"
 		"ReduxPerks"                                                           "self_damage | mobility | blood"
 		"ReduxCost"                                                            "120"
-		"ReduxBans"                                                            "spell_lab_symbiotic"
 	}
 
 	"huskar_inner_vitality"
@@ -27,7 +26,7 @@
 		"ReduxFlags"                                                           "attack_modifier"
 		"ReduxPerks"                                                           "attack_modifier | autocast_basic | fire | self_damage"
 		"ReduxCost"                                                            "10"
-		"ReduxBans"                                                            "batrider_sticky_napalm | spell_lab_symbiotic"
+		"ReduxBans"                                                            "batrider_sticky_napalm"
 	}
 
 	"huskar_inner_fire"

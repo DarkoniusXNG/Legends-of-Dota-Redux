@@ -71,6 +71,6 @@
         }
         "ReduxFlags"                                                           "tank"
         "ReduxPerks"                                                           "self_damage | explosive"
-        "ReduxBans"                                                            "spell_lab_symbiotic | spectre_dispersion"
+        "ReduxBans"                                                            "spectre_dispersion"
     }
 }

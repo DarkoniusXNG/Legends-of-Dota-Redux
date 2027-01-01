@@ -13,11 +13,10 @@
         "AbilityValues"
         {
             "delay" "0.5"
-            "damage_reduction" "50"
         }
         "Modifiers"
         {
-            "rubick_spell_echo_passive"
+            "rubick_spell_echo_passive_op"
             {
                 "IsHidden"                                             "1"
                 "Passive"                                              "1"
@@ -33,6 +32,6 @@
             }
         }
         "ReduxCost"                                                            "120"
-        "ReduxBans"                                                            "ogre_magi_multicast_lod | ebf_rubick_arcane_echo"
+        "ReduxBans"                                                            "ogre_magi_multicast_lod | ogre_magi_multicast | ebf_rubick_arcane_echo"
     }
 }

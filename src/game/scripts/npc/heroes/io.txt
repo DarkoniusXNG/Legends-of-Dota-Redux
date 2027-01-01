@@ -5,7 +5,7 @@
 	{
 		"ReduxFlags"                                                           "instant_attacks | support | mobility" // instant_attacks because of the talent
 		"ReduxPerks"                                                           "support | light | mobility"
-		"ReduxBans"                                                            "spell_lab_symbiotic | life_stealer_infest"
+		"ReduxBans"                                                            "life_stealer_infest"
 		"ReduxCost"                                                            "10"
 	}
 

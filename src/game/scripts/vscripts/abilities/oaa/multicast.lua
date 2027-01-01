@@ -179,7 +179,9 @@ function modifier_multicast_oaa:OnCreated()
     shadow_demon_shadow_poison_release = 1,              -- useless
     shadow_shaman_mass_serpent_ward = 1,                 -- lag, powerful
     shredder_chakram = 1,                                -- multiplies Chakrams
+    shredder_chakram_2 = 1,                              -- multiplies Chakrams
     shredder_return_chakram = 1,                         -- useless
+    shredder_return_chakram_2 = 1,                       -- useless
     --shredder_timber_chain = 1,                         -- bugs out?
     --silencer_global_silence = 1,                       -- powerful because of scepter?
     skeleton_king_bone_guard = 1,                        -- lag because of the talent that grants free skeletons
@@ -190,6 +192,7 @@ function modifier_multicast_oaa:OnCreated()
     sohei_flurry_of_blows = 1,                           -- self grief
     spectre_haunt = 1,                                   -- lag, trolling (doesn't need vision)
     spectre_reality = 1,                                 -- useless
+    spell_lab_symbiotic = 1,                             -- self grief
     storm_spirit_ball_lightning = 1,                     -- self grief (spends mana)
     techies_reactive_tazer_stop = 1,                     -- useless
     templar_assassin_trap = 1,                           -- self grief

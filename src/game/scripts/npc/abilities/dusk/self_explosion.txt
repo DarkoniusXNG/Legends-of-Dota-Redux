@@ -11,15 +11,15 @@
 		"AbilityChannelTime"												   "1.25"
 		"AbilityUnitDamageType"												"DAMAGE_TYPE_PURE"
 		"AbilityCastAnimation"												 "ACT_DOTA_DISABLED"
-		"AbilityDamage"														"150 230 310 390"
+		"AbilityManaCost"													  "125 135 145 155"
+
+		"ReduxPerks"														   "channeled | enemymoving | explosive | scientific"
 
 		"precache"
 		{
 			"particle"													 "particles/econ/generic/generic_aoe_explosion_sphere_1/generic_aoe_explosion_sphere_1.vpcf"
 		}
 
-		"AbilityManaCost"													  "125 135 145 155"
-		"SideShop"															 "1"
 		"OnSpellStart"
 		{
 			"ApplyModifier"
@@ -125,7 +125,7 @@
         {
             "duration" "1.5"
             "damage" "150 230 310 390"
-            "radius"				
+            "radius"
 			{
 				"value"	"600"
 				"affected_by_aoe_increase"	"1"
@@ -133,7 +133,5 @@
             "distance" "250"
             "height" "400"
         }
-		"ReduxBans"															"spell_lab_symbiotic"
-		"ReduxPerks"														   "scientific | trap | explosive"
 	}
 }
