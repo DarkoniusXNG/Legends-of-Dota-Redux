@@ -5,7 +5,7 @@
         "BaseClass"                                                            "ability_lua"
         "ScriptFile"                                                           "abilities/spell_lab/symbiotic/ability.lua"
         "AbilityTextureName"                                                   "custom/spell_lab_symbiotic"
-        "AbilityCooldown"                                                      "15.0 10.0 5.0"
+        "AbilityCooldown"                                                      "15" // cd when taking dmg is 3s, 0s while inside the host; starts ticking when leaving the host
         "AbilityManaCost"                                                      "0"
         "AbilityCastRange"                                                     "250"
         "AbilityCastPoint"                                                     "0.2"
@@ -17,22 +17,22 @@
         "HasScepterUpgrade"                                                    "1"
         "AbilityValues"
         {
-            "bonus" "0"
             "mana_regen" "100 200 300"
-            "vis_duration" "2.0 1.0 0.0"
+            "vis_duration" "1.5 1.0 0.5"
             "magic_armor" "-5"
             "physical_armor" "-2.0"
-            "update_rate" "0.03"
-            "range_scepter" "3000"
+            "update_rate" "0.1"
+            "range_scepter" "900"
             "stat_scepter" "5"
         }
 
         "precache"
         {
             "particle"                                                     "particles/spell_lab/symbiotic_overhead.vpcf"
+            "model"                                                        "models/items/bane/slumbering_terror/slumbering_terror_nightmare_model.vmdl"
         }
 
-        "ReduxFlags"                                                           "upgradeable | support | mobility | doNotRandom"
+        "ReduxFlags"                                                           "mana | upgradeable | support | mobility | doNotRandom"
         "ReduxBans"                                                            "storm_spirit_ball_lightning | life_stealer_assimilate | terrorblade_sunder"
         "ReduxPerks"                                                           "support | mobility"
         "ReduxCost"                                                            "40"

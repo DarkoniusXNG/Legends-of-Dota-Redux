@@ -3,11 +3,10 @@ if book_eldri_modifier == nil then
 end
 
 function book_eldri_modifier:DeclareFunctions()
-	local funcs = {
-	MODIFIER_EVENT_ON_SPENT_MANA,
-	MODIFIER_EVENT_ON_ABILITY_EXECUTED
+	return {
+		MODIFIER_EVENT_ON_SPENT_MANA,
+		--MODIFIER_PROPERTY_OVERRIDE_ATTACK_MAGICAL,
 	}
-	return funcs
 end
 
 function book_eldri_modifier:GetAttributes()
@@ -27,34 +26,33 @@ function book_eldri_modifier:OnRefresh( kv )
 	end
 end
 
-function book_eldri_modifier:OnSpentMana(kv)
-	if IsServer() then
-		if kv.unit == self:GetParent() then
+if IsServer() then
+	function book_eldri_modifier:OnSpentMana(event)
+		local cast_ability = event.ability
+		local caster = event.unit
+		local spent_mana = event.cost
+		local parent = self:GetParent()
+		if caster == parent then
+			-- 5% x stacks x spent mana
+			local dmg_and_mana_refund = spent_mana*self:GetStackCount()*0.05
+			-- Grant mana before the damage
+			parent:GiveMana(dmg_and_mana_refund)
+			--Apply damage
 			local damage = {
-				attacker = self:GetParent(),
-				damage = kv.cost*self:GetStackCount()*0.05,
+				attacker = parent,
+				damage = dmg_and_mana_refund,
 				damage_type = DAMAGE_TYPE_MAGICAL,
-				ability = kv.ability,
-				victim = self:GetParent()
+				ability = cast_ability,
+				victim = parent,
 			}
 			ApplyDamage( damage )
 		end
 	end
 end
 
-function book_eldri_modifier:OnAbilityExecuted(keys)
-	if IsServer() then
-			if keys.caster ~= nil then return end
-			if keys.caster == self:GetParent() then return end
-			if keys.ability ~= nil and keys.ability.GetManaCost ~= nil and keys.ability.GetLevel ~= nil then
-				self:GetParent():GiveMana(keys.ability:GetManaCost(keys.ability:GetLevel()-1)*self:GetStackCount()*0.05)
-			end
-	end
-end
-
-function book_eldri_modifier:GetOverrideAttackMagical()
-	return 1
-end
+--function book_eldri_modifier:GetOverrideAttackMagical()
+	--return 1
+--end
 
 function book_eldri_modifier:GetTexture()
 	return "elder_god"
