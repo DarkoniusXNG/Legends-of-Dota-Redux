@@ -458,6 +458,8 @@ local lategame_item_builds = {
 		"item_bloodthorn",
 		"item_ultimate_scepter",
 		"item_sange_and_yasha",
+		"item_octarine_core",
+		"item_aether_lens",
 	},
 	npc_dota_hero_bristleback = {
 		"item_blade_mail",
@@ -472,6 +474,8 @@ local lategame_item_builds = {
 		"item_bloodthorn",
 		"item_sange_and_yasha",
 		"item_skadi",
+		"item_assault",
+		"item_satanic",
 	},
 	npc_dota_hero_crystal_maiden = { -- support
 		"item_glimmer_cape",
@@ -486,6 +490,7 @@ local lategame_item_builds = {
 		"item_octarine_core",
 		"item_ultimate_scepter",
 		"item_sheepstick",
+		"item_aether_lens",
 	},
 	npc_dota_hero_death_prophet = { -- caster carry
 		"item_black_king_bar",
@@ -494,6 +499,8 @@ local lategame_item_builds = {
 		"item_bloodstone",
 		"item_pipe",
 		"item_crellas_crozier",
+		"item_assault",
+		"item_heart",
 	},
 	npc_dota_hero_dragon_knight = {
 		"item_black_king_bar",
@@ -511,6 +518,7 @@ local lategame_item_builds = {
 		"item_disperser",
 		"item_skadi",
 		"item_sange_and_yasha",
+		"item_hurricane_pike",
 	},
 	npc_dota_hero_earthshaker = {
 		"item_black_king_bar",
@@ -518,6 +526,7 @@ local lategame_item_builds = {
 		"item_octarine_core",
 		"item_shivas_guard",
 		"item_ultimate_scepter", -- changes ability behaviour
+		"item_yasha_and_kaya",
 	},
 	npc_dota_hero_jakiro = { -- support
 		"item_glimmer_cape",
@@ -525,6 +534,7 @@ local lategame_item_builds = {
 		"item_ultimate_scepter",
 		"item_sheepstick",
 		"item_octarine_core",
+		"item_devastator",
 	},
 	npc_dota_hero_juggernaut = { -- rightclick carry
 		"item_sange_and_yasha",
@@ -542,6 +552,9 @@ local lategame_item_builds = {
 		"item_heart",
 		"item_shivas_guard",
 		"item_octarine_core",
+		"item_greater_crit",
+		"item_refresher",
+		"item_assault",
 	},
 	npc_dota_hero_lich = { -- support
 		"item_glimmer_cape",
@@ -549,12 +562,15 @@ local lategame_item_builds = {
 		"item_lotus_orb",
 		"item_sheepstick",
 		"item_ultimate_scepter", -- changes ability behaviour
+		"item_aether_lens",
+		"item_octarine_core",
 	},
 	npc_dota_hero_lina = {
 		"item_black_king_bar",
 		"item_hydras_breath",
 		"item_greater_crit",
 		"item_satanic",
+		"item_devastator",
 	},
 	npc_dota_hero_lion = { -- support
 		"item_glimmer_cape",
@@ -628,6 +644,9 @@ local lategame_item_builds = {
 		"item_satanic",
 		"item_refresher",
 		"item_ultimate_scepter",
+		"item_greater_crit",
+		"item_assault",
+		"item_butterfly",
 	},
 	npc_dota_hero_sand_king = {
 		"item_blade_mail",
@@ -635,6 +654,8 @@ local lategame_item_builds = {
 		"item_heart",
 		"item_shivas_guard",
 		"item_octarine_core",
+		"item_abyssal_blade",
+		"item_greater_crit",
 	},
 	npc_dota_hero_skeleton_king = { -- rightclick carry
 		"item_radiance",
@@ -642,6 +663,7 @@ local lategame_item_builds = {
 		"item_assault",
 		"item_blade_mail",
 		"item_desolator",
+		"item_heart",
 	},
 	npc_dota_hero_skywrath_mage = { -- support
 		"item_aether_lens",
@@ -1119,7 +1141,7 @@ local forbidden_strength = {
 local forbidden_rightclick_carry = {
 	item_aeon_disk = 1,
 	item_aether_lens = 1,
-	item_blade_mail = 1,
+	--item_blade_mail = 1,
 	item_bloodslinger = 1,
 	item_bloodstone = 1,
 	item_caduceus = 1,
