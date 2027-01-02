@@ -1,3 +1,5 @@
+local damagedone
+
 -- Rip and Tear functions are here because I need to pass the damage value over from Unholy Ecstasy.
 function UnholyEcstasy (keys)
 	local caster = keys.caster
@@ -43,7 +45,7 @@ function BonusMana(keys)
 	local target = keys.target
 	target:GiveMana(damagedone)
 
-	amount = math.floor(damagedone)
+	local amount = math.floor(damagedone)
 
 	target:PopupNumbers(target, "mana_add", Vector(0, 204, 255), 2.0, amount, POPUP_SYMBOL_PRE_PLUS, nil)
 end
@@ -56,29 +58,15 @@ function BonusDamage(keys)
 
 	if not target:IsMagicImmune() then 
 		local damage_table = {}
-			damage_table.ability = ability
-			damage_table.victim = target
-			damage_table.attacker = caster
-			damage_table.damage = damagedone
-			damage_table.damage_type = DAMAGE_TYPE_MAGICAL
-		
+		damage_table.ability = ability
+		damage_table.victim = target
+		damage_table.attacker = caster
+		damage_table.damage = damagedone
+		damage_table.damage_type = DAMAGE_TYPE_MAGICAL
 
-			amount = damagedone
-		    amount = amount - (amount * target:Script_GetMagicalArmorValue(ability))
+		local amount = ApplyDamage(damage_table)
 
-		    local lens_count = 0
-		    for i=0,5 do
-		        local item = caster:GetItemInSlot(i)
-		        if item ~= nil and item:GetName() == "item_aether_lens" then
-		            lens_count = lens_count + 1
-		        end
-		    end
-    		amount = amount * (1 + (.08 * lens_count))
-  		    amount = math.floor(amount)
-
-  		    target:PopupNumbers(target, "crit", Vector(153, 0, 0), 2.0, amount, nil, POPUP_SYMBOL_POST_DROP)
-
-		ApplyDamage(damage_table)
+		target:PopupNumbers(target, "crit", Vector(153, 0, 0), 2.0, amount, nil, POPUP_SYMBOL_POST_DROP)
 
 		caster:RemoveModifierByName("Unholy_Ecstasy_Bonus_Damage")
 	end

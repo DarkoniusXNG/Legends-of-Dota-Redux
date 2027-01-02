@@ -76,18 +76,6 @@ function TaxReturn( keys )
 
 --[[		local amount = goldModify * dmgPerGold
 
-		    amount = amount - (amount * target:Script_GetMagicalArmorValue(ability))
-
-		    local lens_count = 0
-		    for i=0,5 do
-		        local item = caster:GetItemInSlot(i)
-		        if item ~= nil and item:GetName() == "item_aether_lens" then
-		            lens_count = lens_count + 1
-		        end
-		    end
-		    amount = amount * (1 + (.08 * lens_count))
-
-    		amount = math.floor(amount)
     		PopupNumbers(target, "damage", Vector(153, 0, 204), 2.0, amount, nil, POPUP_SYMBOL_POST_EYE)]]
 
 

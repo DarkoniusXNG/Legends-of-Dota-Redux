@@ -7917,15 +7917,17 @@ function Pregame:fixSpawnedHero( spawnedUnit )
                         local normalDagger = spawnedUnit:FindItemByName("item_blink")
                         if not devDagger and not normalDagger then
                             Say(spawnedUnit:GetPlayerOwner(), "-dagger", false)
-
                         elseif not devDagger and normalDagger then
                             normalDagger:RemoveSelf()
                             Say(spawnedUnit:GetPlayerOwner(), "-dagger", false)
                         end
-
+                        local devDagon = spawnedUnit:FindItemByName("item_devDagon")
+                        if not devDagon then
+                            Say(spawnedUnit:GetPlayerOwner(), "-dagon", false)
+                        end
                     end
                 end
-        end, DoUniqueString('giveDagger'), 1)
+        end, DoUniqueString('giveDaggerAndDagon'), 1)
     end
 
     -- Handle free scepter stuff

@@ -948,7 +948,7 @@
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"                      "5125" // same as AbilityGoldCost
+		"ItemCost"                      "5125" // same as AbilityGoldCost, important for selling
 		"ItemPurchasable"               "0"
 		"ItemStackable"                 "0"
 		"ItemPermanent"                 "0"
@@ -985,7 +985,7 @@
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"                      "5900" // same as AbilityGoldCost
+		"ItemCost"                      "5900" // same as AbilityGoldCost, important for selling
 		"ItemPurchasable"               "0"
 		"ItemStackable"                 "0"
 		"ItemPermanent"                 "0"
@@ -1152,7 +1152,7 @@
 
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "5200" // same as AbilityGoldCost
+        "ItemCost"                      "5200" // same as AbilityGoldCost, important for selling
         "ItemPurchasable"               "0"
 		"ItemStackable"                 "0"
 		"ItemPermanent"                 "0"
@@ -1182,7 +1182,7 @@
 
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "5100" // same as AbilityGoldCost
+        "ItemCost"                      "5100" // same as AbilityGoldCost, important for selling
         "ItemPurchasable"               "0"
 		"ItemStackable"                 "0"
 		"ItemPermanent"                 "0"
@@ -1197,8 +1197,38 @@
 			"bonus_mana_regen"			"6"
         }
     }
+	
+	"item_aether_lens_consumable"
+    {
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "BaseClass"                     "item_lua"
+        "ScriptFile"                    "items/aether_lens.lua"
+		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
+        "AbilityTextureName"            "item_aether_lens"
 
-    "item_monkey_king_bar_consumable"
+        "AbilityGoldCost"               "2100"
+
+        // Item Info
+        //-------------------------------------------------------------------------------------------------------------
+        "ItemCost"                      "2100" // same as AbilityGoldCost, important for selling
+        "ItemPurchasable"               "0"
+		"ItemStackable"                 "0"
+		"ItemPermanent"                 "0"
+
+        // Special
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityValues"
+        {
+			"bonus_mana"				"300"
+			"bonus_mana_regen"			"2.5"
+			"cast_range_bonus"			"200"
+        }
+    }
+
+    "item_monkey_king_bar_consumable" // not implemented
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
@@ -1255,7 +1285,7 @@
 
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "5000" // same as AbilityGoldCost
+        "ItemCost"                      "5000" // same as AbilityGoldCost, important for selling
         "ItemPurchasable"               "0"
 		"ItemStackable"                 "0"
 		"ItemPermanent"                 "0"
@@ -1466,7 +1496,7 @@
         "ItemCastOnPickup"              "1"
     }
 
-    "item_aeon_disk_consumable"
+    "item_aeon_disk_consumable" // not implemented
     {
         "BaseClass"                     "item_lua"
 		"ScriptFile"                    "items/aeon_disk.lua"
